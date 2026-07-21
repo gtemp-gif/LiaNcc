@@ -1,4 +1,6 @@
 using System.Diagnostics;
+using System.Text;
+using System.Xml.Linq;
 using LiaNcc.FE.Models;
 using LiaNcc.FE.Services.Interfaces;
 using LiaNcc.Models.Entities;
@@ -183,6 +185,135 @@ namespace LiaNcc.FE.Controllers
         public IActionResult Legal()
         {
             return View();
+        }
+
+        [HttpGet("robots.txt")]
+        public IActionResult Robots()
+        {
+            var sitemapUrl = $"{Request.Scheme}://{Request.Host}/sitemap.xml";
+            var sb = new StringBuilder();
+            sb.AppendLine("User-agent: *");
+            sb.AppendLine("Allow: /");
+            sb.AppendLine();
+            sb.AppendLine($"Sitemap: {sitemapUrl}");
+
+            return Content(sb.ToString(), "text/plain", Encoding.UTF8);
+        }
+
+        [HttpGet("sitemap.xml")]
+        public async Task<IActionResult> Sitemap()
+        {
+            var baseUrl = $"{Request.Scheme}://{Request.Host}";
+            XNamespace ns = "http://www.sitemaps.org/schemas/sitemap/0.9";
+            XNamespace xhtml = "http://www.w3.org/1999/xhtml";
+
+            var urlset = new XElement(ns + "urlset",
+                new XAttribute(XNamespace.Xmlns + "xhtml", xhtml.NamespaceName)
+            );
+
+            // 1. Home Page alternates and entries
+            var homeAlternates = new Dictionary<string, string>
+            {
+                { "it", $"{baseUrl}/" },
+                { "en", $"{baseUrl}/?culture=en" },
+                { "x-default", $"{baseUrl}/" }
+            };
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/", "daily", "1.0", homeAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/?culture=en", "daily", "1.0", homeAlternates));
+
+            // 2. Fleet Page alternates and entries
+            var fleetAlternates = new Dictionary<string, string>
+            {
+                { "it", $"{baseUrl}/Home/Fleet" },
+                { "en", $"{baseUrl}/Home/Fleet?culture=en" },
+                { "x-default", $"{baseUrl}/Home/Fleet" }
+            };
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/Fleet", "weekly", "0.8", fleetAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/Fleet?culture=en", "weekly", "0.8", fleetAlternates));
+
+            // 3. Tours Page alternates and entries
+            var toursAlternates = new Dictionary<string, string>
+            {
+                { "it", $"{baseUrl}/Home/Tours" },
+                { "en", $"{baseUrl}/Home/Tours?culture=en" },
+                { "x-default", $"{baseUrl}/Home/Tours" }
+            };
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/Tours", "weekly", "0.8", toursAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/Tours?culture=en", "weekly", "0.8", toursAlternates));
+
+            // 4. Active Tours Detail pages
+            try
+            {
+                var activeTours = await _toursApi.GetActiveAsync();
+                if (activeTours != null)
+                {
+                    foreach (var tour in activeTours)
+                    {
+                        if (string.IsNullOrWhiteSpace(tour.Slug)) continue;
+
+                        var tourAlternates = new Dictionary<string, string>
+                        {
+                            { "it", $"{baseUrl}/Home/TourDetail?slug={tour.Slug}" },
+                            { "en", $"{baseUrl}/Home/TourDetail?slug={tour.Slug}&culture=en" },
+                            { "x-default", $"{baseUrl}/Home/TourDetail?slug={tour.Slug}" }
+                        };
+
+                        urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/TourDetail?slug={tour.Slug}", "weekly", "0.7", tourAlternates));
+                        urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/TourDetail?slug={tour.Slug}&culture=en", "weekly", "0.7", tourAlternates));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                await _appLogger.LogErrorAsync("SEO", "SitemapGeneration", "Error retrieving active tours for sitemap", ex);
+            }
+
+            // 5. Legal Page alternates and entries
+            var legalAlternates = new Dictionary<string, string>
+            {
+                { "it", $"{baseUrl}/note-legali" },
+                { "en", $"{baseUrl}/note-legali?culture=en" },
+                { "x-default", $"{baseUrl}/note-legali" }
+            };
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/note-legali", "monthly", "0.3", legalAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/note-legali?culture=en", "monthly", "0.3", legalAlternates));
+
+            var doc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), urlset);
+
+            var sbXml = new StringBuilder();
+            using (var writer = new System.IO.StringWriter(sbXml))
+            {
+                doc.Save(writer);
+            }
+
+            return Content(sbXml.ToString(), "application/xml", Encoding.UTF8);
+        }
+
+        private XElement CreateUrlElement(
+            XNamespace ns,
+            XNamespace xhtml,
+            string loc,
+            string changefreq,
+            string priority,
+            Dictionary<string, string> alternates)
+        {
+            var urlElement = new XElement(ns + "url",
+                new XElement(ns + "loc", loc),
+                new XElement(ns + "changefreq", changefreq),
+                new XElement(ns + "priority", priority),
+                new XElement(ns + "lastmod", DateTime.UtcNow.ToString("yyyy-MM-dd"))
+            );
+
+            foreach (var alt in alternates)
+            {
+                urlElement.Add(new XElement(xhtml + "link",
+                    new XAttribute("rel", "alternate"),
+                    new XAttribute("hreflang", alt.Key),
+                    new XAttribute("href", alt.Value)
+                ));
+            }
+
+            return urlElement;
         }
     }
 }
