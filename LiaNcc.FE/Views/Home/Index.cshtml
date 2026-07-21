@@ -3,6 +3,7 @@
 @model HomeViewModel
 @{
     ViewData["Title"] = Model.Page?.MetaTitle ?? "Home";
+    ViewData["MetaDescription"] = Model.Page?.MetaDescription;
     Layout = "_Layout";
     var companyProfile = Model.Company;
     var heroSection = Model.Page?.PageSections.FirstOrDefault(s => s.Name == "Hero");

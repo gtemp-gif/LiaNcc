@@ -13,6 +13,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/x-icon" href="~/img/favicon_io/favicon.ico" />
     <title>@ViewData["Title"] - LIA NCC</title>
+    @if (ViewData["MetaDescription"] != null && !string.IsNullOrWhiteSpace(ViewData["MetaDescription"]?.ToString()))
+    {
+        <meta name="description" content="@ViewData["MetaDescription"]" />
+    }
+    else
+    {
+        if (currentCulture == "it")
+        {
+            <meta name="description" content="LIA NCC - Servizio di Noleggio con Conducente d'eccellenza. Noleggio auto di lusso con autista privato per transfer, tour ed eventi in totale comfort e sicurezza." />
+        }
+        else
+        {
+            <meta name="description" content="LIA NCC - Premium Chauffeur and Private Driver Service. Luxury car rental with private driver for transfers, tours, and events in total comfort and safety." />
+        }
+    }
 
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
