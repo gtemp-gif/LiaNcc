@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text;
+using System.Xml;
 using System.Xml.Linq;
 using LiaNcc.FE.Models;
 using LiaNcc.FE.Services.Interfaces;
@@ -280,13 +281,22 @@ namespace LiaNcc.FE.Controllers
 
             var doc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), urlset);
 
-            var sbXml = new StringBuilder();
-            using (var writer = new System.IO.StringWriter(sbXml))
+            var settings = new XmlWriterSettings
             {
-                doc.Save(writer);
-            }
+                Encoding = Encoding.UTF8,
+                Indent = true,
+                OmitXmlDeclaration = false
+            };
 
-            return Content(sbXml.ToString(), "application/xml", Encoding.UTF8);
+            using (var stream = new System.IO.MemoryStream())
+            {
+                using (var writer = XmlWriter.Create(stream, settings))
+                {
+                    doc.Save(writer);
+                }
+                var xmlString = Encoding.UTF8.GetString(stream.ToArray());
+                return Content(xmlString, "application/xml", Encoding.UTF8);
+            }
         }
 
         private XElement CreateUrlElement(
