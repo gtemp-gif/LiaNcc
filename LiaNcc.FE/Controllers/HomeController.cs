@@ -176,6 +176,27 @@ namespace LiaNcc.FE.Controllers
             return View();
         }
 
+        [HttpGet("ncc-matera")]
+        public async Task<IActionResult> NccMatera()
+        {
+            var culture = CurrentCulture;
+            var model = new HomeViewModel();
+
+            try
+            {
+                var activeServices = await _servicesApi.GetActiveAsync(culture);
+                model.Services = activeServices.Where(s => s.IsBookable).ToList();
+            }
+            catch (Exception ex)
+            {
+                await _appLogger.LogErrorAsync("SEO", "LoadServicesForLandingPage", "Error loading bookable services", ex);
+            }
+
+            try { model.Company = await _companyApi.GetCompanyProfileAsync(culture); } catch { }
+
+            return View(model);
+        }
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
@@ -278,6 +299,16 @@ namespace LiaNcc.FE.Controllers
             };
             urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/note-legali", "monthly", "0.3", legalAlternates));
             urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/note-legali?culture=en", "monthly", "0.3", legalAlternates));
+
+            // 6. NCC Matera Landing Page alternates and entries
+            var nccMateraAlternates = new Dictionary<string, string>
+            {
+                { "it", $"{baseUrl}/ncc-matera" },
+                { "en", $"{baseUrl}/ncc-matera?culture=en" },
+                { "x-default", $"{baseUrl}/ncc-matera" }
+            };
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/ncc-matera", "weekly", "0.9", nccMateraAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/ncc-matera?culture=en", "weekly", "0.9", nccMateraAlternates));
 
             var doc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), urlset);
 

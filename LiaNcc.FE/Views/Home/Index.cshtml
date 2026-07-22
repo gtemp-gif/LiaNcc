@@ -2,8 +2,17 @@
 @inject IViewLocalizer Localizer
 @model HomeViewModel
 @{
-    ViewData["Title"] = Model.Page?.MetaTitle ?? "Home";
-    ViewData["MetaDescription"] = Model.Page?.MetaDescription;
+    var currentCulture = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName;
+    if (currentCulture == "en")
+    {
+        ViewData["Title"] = "Lia NCC | Matera Chauffeur, Bari Airport Transfer, Private Driver Basilicata";
+        ViewData["MetaDescription"] = "Chauffeur and private driver service in Matera and Basilicata. Transfers to/from Bari and Brindisi airports, private tours, professional driver available 24/7.";
+    }
+    else
+    {
+        ViewData["Title"] = "Lia NCC | NCC Matera, Transfer Aeroporto Bari, Noleggio con Conducente Basilicata";
+        ViewData["MetaDescription"] = "Servizio NCC a Matera e in Basilicata. Transfer da e per gli aeroporti di Bari e Brindisi, tour privati, autista professionale e noleggio con conducente disponibile 24 ore su 24.";
+    }
     Layout = "_Layout";
     var companyProfile = Model.Company;
     var heroSection = Model.Page?.PageSections.FirstOrDefault(s => s.Name == "Hero");
@@ -17,12 +26,14 @@
 
 <section class="relative h-screen flex items-center justify-center text-center px-6 overflow-hidden">
     <div class="absolute inset-0 z-0">
-        <img alt="Lussuosa berlina nera" class="w-full h-full object-cover cinematic-img" src="https://www.liancc.it/LiaNccFiles/hero.png" />
+        <img alt="@(currentCulture == "en" ? "Luxury black sedan - Chauffeur Service in Basilicata" : "Lussuosa berlina nera - Servizio NCC in Basilicata")" class="w-full h-full object-cover cinematic-img" src="https://www.liancc.it/LiaNccFiles/hero.png" />
         <div class="absolute inset-0 hero-mask"></div>
     </div>
     <div class="relative z-10 max-w-5xl">
         <span class="font-bold text-primary tracking-[0.4em] uppercase text-xs mb-6 block">@(heroSection?.Title ?? Localizer["PremiumExperience"].Value)</span>
-        <h1 class="text-4xl md:text-5xl font-medium text-white mb-8 tracking-tight uppercase" style="letter-spacing: 3px;">@(heroSection?.Description ?? Localizer["PrivateTransportTitle"].Value)</h1>
+        <h1 class="text-4xl md:text-5xl font-medium text-white mb-8 tracking-tight uppercase" style="letter-spacing: 3px;">
+            @(currentCulture == "en" ? "Matera & Basilicata Chauffeur – Airport Transfers and Private Tours" : "NCC Matera e Basilicata – Transfer Aeroporti e Tour Privati")
+        </h1>
         <div class="flex flex-col sm:flex-row gap-6 justify-center">
             @foreach (var cta in heroSection?.CallToActions ?? Enumerable.Empty<CallToAction>())
             {
@@ -58,7 +69,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
             <div class="lg:col-span-5 relative w-full max-w-[480px] mx-auto lg:mx-0">
-                <img alt="Chi Siamo - Lia NCC"
+                <img alt="@(currentCulture == "en" ? "Chauffeur Service Matera - About Us Lia NCC" : "Auto NCC a Matera - Chi Siamo Lia NCC")"
                      class="w-full h-auto z-10 relative"
                      src="@(!string.IsNullOrEmpty(companyProfile?.AboutImageUrl) ? MediaUrlBuilder.Build(companyProfile?.AboutImageUrl) : "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=2070&auto=format&fit=crop")" />
             </div>
@@ -106,13 +117,13 @@
             @foreach (var service in Model.FeaturedServices.Take(3))
             {
                 <div class="charcoal-border p-8 hover:border-[#D4AF37] transition-all duration-500 bg-black group cursor-pointer">
-                    <img alt="@service.Name" class="w-full h-48 object-cover mb-6 grayscale group-hover:grayscale-0 transition-all duration-700" src="@MediaUrlBuilder.Build(service.CoverImageUrl)" />
+                    <img alt="@service.Name - @(currentCulture == "en" ? "Chauffeur Service Matera" : "Servizio NCC a Matera")" class="w-full h-48 object-cover mb-6 grayscale group-hover:grayscale-0 transition-all duration-700" src="@MediaUrlBuilder.Build(service.CoverImageUrl)" />
                     <h3 class="text-2xl font-semibold mb-2 text-[24px] font-medium">@service.Name</h3>
                     <p class="text-gray-500 mb-6 font-light text-[15px]">@service.Description</p>
                     <div class="text-[#D4AF37] font-bold text-xl flex justify-between items-center w-full mt-4">
                         @if (service.IsBookable)
                         {
-                            <a class="service-book-btn btn-secondary !px-6 !py-2 !text-[10px] ml-4" data-service="@service.Id" href="#booking-form">@Localizer["BookNow"]</a>
+                            <a class="service-book-btn btn-secondary !px-6 !py-2 !text-[10px] ml-4" data-service="@service.Id" href="#booking-form">@(currentCulture == "en" ? "Book Chauffeur Service" : "Prenota Servizio NCC")</a>
                         }
                     </div>
                 </div>
@@ -122,7 +133,7 @@
             @foreach (var service in Model.FeaturedServices.Skip(3))
             {
                 <div class="charcoal-border p-8 flex flex-col md:flex-row items-center gap-8 group hover:border-[#D4AF37] transition-all bg-black cursor-pointer overflow-hidden">
-                    <img alt="@service.Name" class="w-full md:w-48 h-32 object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="@MediaUrlBuilder.Build(service.CoverImageUrl)" />
+                    <img alt="@service.Name - @(currentCulture == "en" ? "Bari Airport Transfer" : "Transfer Aeroporto Bari con Lia NCC")" class="w-full md:w-48 h-32 object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="@MediaUrlBuilder.Build(service.CoverImageUrl)" />
                     <div>
                         <h3 class="text-2xl font-semibold mb-2 text-[24px] font-medium">@service.Name</h3>
                         <p class="text-gray-500 font-light text-[15px]">@service.Description</p>
@@ -146,13 +157,13 @@
             @foreach (var tour in Model.FeaturedTours.Take(3))
             {
                 <a class="relative h-[500px] group overflow-hidden block" asp-action="TourDetail" asp-controller="Home" asp-route-slug="@tour.Slug">
-                    <img alt="@tour.Name" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="@MediaUrlBuilder.Build(tour.CoverImageUrl)" />
+                    <img alt="@tour.Name - @(currentCulture == "en" ? "Private Tour with Lia NCC" : "Tour Privato con Lia NCC")" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="@MediaUrlBuilder.Build(tour.CoverImageUrl)" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
                     <div class="absolute bottom-10 left-10 right-10">
                         <span class="text-[#D4AF37] font-bold text-[10px] tracking-[0.3em] uppercase">@tour.CategoryName</span>
                         <h3 class="text-3xl font-semibold mt-2 leading-tight text-[24px] font-medium">@tour.Name</h3>
                         <div class="mt-4 overflow-hidden h-0 group-hover:h-8 transition-all duration-500 opacity-0 group-hover:opacity-100 flex items-center gap-2 text-[#D4AF37]">
-                            <span class="text-xs uppercase tracking-widest font-bold">@Localizer["ViewDetails"]</span>
+                            <span class="text-xs uppercase tracking-widest font-bold">@(currentCulture == "en" ? "Discover Private Tour" : "Scopri il Tour Privato")</span>
                             <span class="material-symbols-outlined text-sm">arrow_forward</span>
                         </div>
                     </div>
@@ -176,7 +187,7 @@
             {
                 <div class="charcoal-border bg-black overflow-hidden group">
                     <div class="relative h-64 overflow-hidden">
-                        <img alt="@vehicle.Name" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="@MediaUrlBuilder.Build(vehicle.GalleryImages.FirstOrDefault()?.ImageUrl)" />
+                        <img alt="Auto NCC @vehicle.Name - Lia NCC Basilicata" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="@MediaUrlBuilder.Build(vehicle.GalleryImages.FirstOrDefault()?.ImageUrl)" />
                         <div class="absolute top-4 right-4 bg-black/80 px-4 py-2 border border-[#D4AF37]">
                             <span class="text-[#D4AF37] font-bold text-[9px] tracking-widest uppercase">@Localizer["AvailableNow"]</span>
                         </div>
@@ -275,6 +286,58 @@
                 </button>
                 <div id="booking-message" class="hidden mt-4 p-4 text-center font-bold"></div>
             </form>
+        </div>
+    </div>
+</section>
+
+<section class="py-24 px-6 md:px-16 bg-[#050505] border-t border-[#1A1A1A]">
+    <div class="w-full max-w-7xl mx-auto">
+        <div class="mb-12 text-left">
+            <h2 class="text-3xl md:text-4xl font-semibold text-white mb-4 section-title text-[24px] font-medium">
+                @(currentCulture == "en" ? "Lia NCC - Chauffeur and Transfer Services" : "Lia NCC - Servizio di Noleggio con Conducente")
+            </h2>
+            <div class="w-24 h-1 bg-[#D4AF37]"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 text-gray-400 font-light text-[15px] leading-relaxed">
+            @if (currentCulture == "en")
+            {
+                <div class="space-y-6">
+                    <p>
+                        <strong>Lia NCC</strong> is the premier professional transportation and private driver service in the Basilicata and Puglia regions. We specialize in high-quality <strong>noleggio con conducente</strong> (chauffeur services), ensuring maximum comfort, discretion, and punctuality for every journey. Whether you are traveling for business, leisure, or special events, our elite fleet of modern Mercedes-Benz vehicles is at your complete disposal 24 hours a day.
+                    </p>
+                    <p>
+                        Our core specialty is our reliable <strong>transfer aeroporto Bari</strong> and <strong>transfer aeroporto Brindisi</strong> services. We offer seamless connections between major airports and the historic city of Matera, Potenza, and surrounding destinations. Your professional <strong>autista privato</strong> will monitor your flight status and greet you in the arrivals hall with a customized name sign, handling your luggage and guaranteeing a stress-free journey to your destination.
+                    </p>
+                </div>
+                <div class="space-y-6">
+                    <p>
+                        Beyond airport transfers, we offer tailored <strong>servizio NCC</strong> solutions for exclusive corporate travel, private ceremonies, and bespoke tourism. Experience the enchanting beauty of southern Italy through our tailored private tours, designed around your schedule and interests. We regularly connect and serve the most renowned locations in the region, including the unique Sassi of <strong>Matera</strong>, the historical center of <strong>Potenza</strong>, our headquarters in <strong>Grassano</strong>, the coastal cities of <strong>Bari</strong> and <strong>Brindisi</strong>, the ancient streets of <strong>Altamura</strong>, the iconic trulli of <strong>Alberobello</strong>, and the beautiful beaches and archaeological sites of <strong>Metaponto</strong>.
+                    </p>
+                    <p>
+                        Choosing our <strong>NCC Basilicata</strong> service means relying on certified professional drivers who possess extensive local knowledge, fluent English communication skills, and a commitment to exceptional luxury standards. Book your private transfer or custom tour with Lia NCC today and travel in absolute safety, elegance, and comfort.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="space-y-6">
+                    <p>
+                        <strong>Lia NCC</strong> rappresenta il punto di riferimento d'eccellenza per il trasporto privato e il servizio di <strong>autista privato</strong> in Basilicata e Puglia. Offriamo soluzioni di <strong>noleggio con conducente</strong> di classe superiore, garantendo massima puntualità, riservatezza e comfort per qualsiasi tipologia di tragitto. Che si tratti di un viaggio d'affari, di un trasferimento turistico o di eventi speciali, la nostra flotta d'élite composta da vetture Mercedes-Benz di ultima generazione è pronta a soddisfare ogni esigenza di mobilità 24 ore su 24.
+                    </p>
+                    <p>
+                        La nostra specializzazione principale risiede nel servizio di collegamento rapido e sicuro con i principali scali aeroportuali, in particolare offrendo servizi puntuali di <strong>transfer aeroporto Bari</strong> e <strong>transfer aeroporto Brindisi</strong> da e per la città dei Sassi e l'intera regione. Grazie al nostro <strong>servizio NCC</strong>, potrete evitare l'attesa dei taxi e lo stress del parcheggio: un conducente professionale vi accoglierà direttamente nell'area arrivi con un cartello personalizzato, offrendovi assistenza completa per i bagagli e guidandovi in totale sicurezza a destinazione.
+                    </p>
+                </div>
+                <div class="space-y-6">
+                    <p>
+                        Oltre ai collegamenti aeroportuali, la flotta di <strong>NCC Matera</strong> è a vostra disposizione per tour privati esclusivi alla scoperta delle meraviglie storiche, paesaggistiche ed enogastronomiche del Mezzogiorno. Colleghiamo regolarmente e con la massima flessibilità le località più celebri del nostro territorio, tra cui l'affascinante città sotterranea di <strong>Matera</strong>, il capoluogo <strong>Potenza</strong>, la sede operativa di <strong>Grassano</strong>, le vivaci città portuali di <strong>Bari</strong> e <strong>Brindisi</strong>, la ricca di storia <strong>Altamura</strong>, i famosi trulli di <strong>Alberobello</strong> e le spiagge dorate della costa ionica a <strong>Metaponto</strong>.
+                    </p>
+                    <p>
+                        Scegliere il nostro servizio <strong>NCC Basilicata</strong> significa affidarsi a professionisti dotati di regolare licenza, profonda conoscenza del territorio e un approccio incentrato sulla cura dei dettagli e sull'eleganza del servizio. Contattateci oggi stesso per richiedere un preventivo personalizzato per il vostro prossimo transfer o per pianificare un tour indimenticabile a bordo delle nostre vetture di lusso.
+                    </p>
+                </div>
+            }
         </div>
     </div>
 </section>

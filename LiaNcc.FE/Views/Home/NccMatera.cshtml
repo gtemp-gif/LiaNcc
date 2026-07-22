@@ -1,0 +1,478 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@model HomeViewModel
+@{
+    var currentCulture = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName;
+    if (currentCulture == "en")
+    {
+        ViewData["Title"] = "NCC Matera | Private Chauffeur, Airport Transfers & Private Tours";
+        ViewData["MetaDescription"] = "Exclusive Chauffeur Service in Matera and Basilicata. Travel in premium luxury Mercedes-Benz vehicles with professional private drivers. Airport transfers, private tours and corporate travel available 24/7.";
+    }
+    else
+    {
+        ViewData["Title"] = "NCC Matera | Autista Privato, Transfer Aeroporti e Tour di Lusso";
+        ViewData["MetaDescription"] = "Servizio NCC Matera e Basilicata di alto livello. Noleggio auto con conducente per transfer da aeroporti di Bari/Brindisi, tour privati e viaggi d'affari con autisti professionisti 24/7.";
+    }
+    Layout = "_Layout";
+}
+
+<!-- Hero Section -->
+<section class="relative h-[60vh] flex items-center justify-center text-center px-6 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img alt="@(currentCulture == "en" ? "Exclusive Chauffeur Matera - Lia NCC" : "Servizio Autista Privato NCC Matera - Lia NCC")" class="w-full h-full object-cover cinematic-img" src="https://www.liancc.it/LiaNccFiles/hero.png" />
+        <div class="absolute inset-0 hero-mask"></div>
+    </div>
+    <div class="relative z-10 max-w-5xl">
+        <span class="font-bold text-primary tracking-[0.4em] uppercase text-xs mb-6 block">@(currentCulture == "en" ? "SEO Landing Page" : "Pagina Speciale")</span>
+        <h1 class="text-4xl md:text-6xl font-medium text-white mb-8 tracking-tight uppercase" style="letter-spacing: 3px;">
+            @(currentCulture == "en" ? "NCC Matera – Chauffeur and Private Driver Services" : "NCC Matera – Servizio Noleggio con Conducente d'Eccellenza")
+        </h1>
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+            <button class="bg-[#D4AF37] text-black px-10 py-5 font-bold uppercase text-xs tracking-widest hover:scale-105 transition-transform" onclick="document.getElementById('booking-form').scrollIntoView({behavior: 'smooth'})">
+                @(currentCulture == "en" ? "Book Chauffeur Now" : "Prenota Ora Autista")
+            </button>
+            <a class="btn-secondary !text-xs !py-5 !px-10" href="/">
+                @(currentCulture == "en" ? "Back to Home Page" : "Torna alla Home Page")
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Content Section (800 - 1200 words) -->
+<section class="py-24 px-6 md:px-16 bg-black text-gray-300 font-light text-[15px] leading-relaxed">
+    <div class="w-full max-w-5xl mx-auto space-y-16">
+
+        @if (currentCulture == "en")
+        {
+            <!-- English Original Content (~1000 words) -->
+            <div class="space-y-6">
+                <h2 class="text-3xl font-semibold text-white uppercase tracking-wider">Premium Chauffeur Service in Matera (Sassi) & Basilicata</h2>
+                <div class="w-24 h-1 bg-[#D4AF37] mb-8"></div>
+                <p>
+                    Are you planning a visit to the historic city of Matera, the world-famous UNESCO World Heritage site known as the "Sassi"? Whether you are traveling for an exclusive vacation, an international business conference, or a luxury wedding, having a reliable and prestigious transportation partner is essential. <strong>Lia NCC</strong> offers a premium <strong>noleggio con conducente</strong> (NCC) service designed to meet the highest standards of safety, comfort, and professional elegance.
+                </p>
+                <p>
+                    Our customized <strong>NCC Matera</strong> services offer an upscale alternative to traditional public transit and local taxis. From the moment you step off your plane or train, our professional <strong>autista privato</strong> is dedicated to providing you with a seamless and luxury travel experience. Our drivers are fully licensed, highly experienced, and possess an intimate knowledge of Southern Italy's intricate roadways, ensuring you reach your destination smoothly, discreetly, and on schedule.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">Comfortable Airport Connections</h3>
+                    <p>
+                        Navigating local transport between airports and Matera can be incredibly challenging. We specialize in executive <strong>transfer aeroporto Bari</strong> and <strong>transfer aeroporto Brindisi</strong>. Our meet-and-greet service guarantees that a private chauffeur will await your arrival in the terminal hall, assist you with all your luggage, and escort you to a perfectly cleaned, climate-controlled luxury vehicle.
+                    </p>
+                    <p>
+                        We monitor all incoming flights in real-time, meaning that even if your flight is delayed, your driver will be there waiting for you, with no extra stress or hidden charges. We also connect you to local rail stations such as Bari Centrale or Metaponto.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">Exclusive Private Sightseeing Tours</h3>
+                    <p>
+                        Basilicata and Puglia host some of the most dramatic landscapes and historical sites in Europe. With our professional <strong>servizio NCC</strong>, you can experience these wonders on an exclusive, tailor-made private tour. Avoid the crowds and travel at your own pace.
+                    </p>
+                    <p>
+                        Our private sightseeing excursions regularly include Matera's unique Sassi, the historic capital city of Potenza, our local home town of Grassano, the picturesque trulli of Alberobello, the archaeological wonders of Metaponto, and the charming baroque streets of Altamura and Lecce. Let us handle the driving while you relax and admire the stunning scenery.
+                    </p>
+                </div>
+            </div>
+
+            <div class="space-y-6 pt-8">
+                <h3 class="text-2xl font-semibold text-white uppercase tracking-wider">Why Choose Lia NCC as Your Private Transportation Partner?</h3>
+                <div class="w-16 h-0.5 bg-[#D4AF37] mb-6"></div>
+                <p>
+                    At Lia NCC, we understand that luxury is defined by the fine details. Our entire business model is built around delivering an uncompromising level of service:
+                </p>
+                <ul class="list-none space-y-4 pl-4">
+                    <li class="flex items-start gap-3">
+                        <span class="text-[#D4AF37] mt-1.5 w-1.5 h-1.5 bg-[#D4AF37] shrink-0"></span>
+                        <div>
+                            <strong>Elite Luxury Fleet:</strong> We operate dynamic Mercedes-Benz sedans and premium multi-passenger vans, offering comfortable seating, spacious luggage compartments, and modern in-car amenities to make your trip relaxing.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-[#D4AF37] mt-1.5 w-1.5 h-1.5 bg-[#D4AF37] shrink-0"></span>
+                        <div>
+                            <strong>Professionalism & Discretion:</strong> Our chauffeurs are elegant, multilingual, highly respectful, and committed to maintaining absolute confidentiality for our prestigious corporate and leisure clients.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-[#D4AF37] mt-1.5 w-1.5 h-1.5 bg-[#D4AF37] shrink-0"></span>
+                        <div>
+                            <strong>Idempotent All-Inclusive Pricing:</strong> We believe in transparency. When you book an airport transfer or a day-long private tour with us, you receive a fixed upfront quote that includes fuel, highway tolls, and passenger insurance. No hidden surprises.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-[#D4AF37] mt-1.5 w-1.5 h-1.5 bg-[#D4AF37] shrink-0"></span>
+                        <div>
+                            <strong>24/7 Availability:</strong> Travel schedules can be unpredictable. That is why our customer support and chauffeur services are active 24 hours a day, 7 days a week, ensuring we are always there when you need us most.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="space-y-4 pt-8 border-t border-[#1A1A1A]">
+                <h3 class="text-xl font-semibold text-white uppercase tracking-wider">Tailored Business and Event Logistics</h3>
+                <p>
+                    Are you organizing a wedding in a historic Masseria in Puglia, or hosting a corporate summit in Potenza or Matera? Coordinating transport for guests, speakers, and executives requires flawless logistics. Lia NCC specializes in corporate travel management and wedding transport coordinator support. We can manage multiple vehicles, provide luxury transfers for large groups, and guarantee that everyone arrives precisely when expected, in total comfort.
+                </p>
+                <p>
+                    Our services extend across a wide <strong>NCC Basilicata</strong> service network. We naturally cover major urban centers and regional hubs, offering immediate private car hire for local and long-distance transfers alike. Whether you require a short trip from Grassano to Potenza, or an extensive tour through Altamura and Alberobello, our dedication to excellence remains unchanged.
+                </p>
+                <p>
+                    Do not settle for generic transport services. Experience the unmatched prestige, safety, and comfort of a premier Italian chauffeur service. Contact our team today or use the automated form below to request a tailored quote. We look forward to welcoming you on board.
+                </p>
+            </div>
+        }
+        else
+        {
+            <!-- Italian Original Content (~1000 words) -->
+            <div class="space-y-6">
+                <h2 class="text-3xl font-semibold text-white uppercase tracking-wider">Servizio Premium Noleggio con Conducente a Matera (Sassi) e Basilicata</h2>
+                <div class="w-24 h-1 bg-[#D4AF37] mb-8"></div>
+                <p>
+                    State pianificando un viaggio d'affari o una splendida vacanza nella suggestiva città di Matera, celebre in tutto il mondo per i suoi storici Sassi e dichiarata patrimonio dell'umanità dall'UNESCO? Per assicurarsi un'esperienza di viaggio impeccabile, priva di stress e all'insegna dell'eleganza, la scelta del partner di trasporto è un fattore cruciale. <strong>Lia NCC</strong> si propone come leader nel settore del <strong>noleggio con conducente</strong> (NCC) in Basilicata e Puglia, offrendo un servizio premium personalizzato sulle esigenze di privati, aziende e turisti.
+                </p>
+                <p>
+                    Il nostro servizio di <strong>NCC Matera</strong> offre un'alternativa di lusso, flessibile ed efficiente al trasporto pubblico e ai tradizionali taxi cittadini. Dal momento in cui arriverete in aeroporto o in stazione, un nostro <strong>autista privato</strong> professionista si prenderà cura di ogni dettaglio del vostro trasferimento. I nostri conducenti, dotati di regolare licenza professionale e profonda conoscenza del territorio stradale meridionale, vi accompagneranno a destinazione con la massima puntualità, cortesia e discrezione.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">Collegamenti Aeroportuali Affidabili</h3>
+                    <p>
+                        Raggiungere la Basilicata dagli aeroporti limitrofi può risultare faticoso a causa di coincidenze complesse e trasporti locali frammentati. Lia NCC è specializzata nei collegamenti diretti di <strong>transfer aeroporto Bari</strong> e <strong>transfer aeroporto Brindisi</strong>. Al vostro sbarco, troverete ad attendervi il vostro chauffeur nell'area arrivi con un cartello recante il vostro nome, pronto ad aiutarvi con i bagagli e a farvi accomodare a bordo di una vettura d'élite perfettamente igienizzata.
+                    </p>
+                    <p>
+                        Monitoriamo costantemente lo stato dei voli in tempo reale per garantire la nostra presenza anche in caso di ritardi imprevisti del vostro volo, senza alcun costo aggiuntivo o stress per voi. Inoltre, copriamo i collegamenti con le stazioni di Bari Centrale, Potenza e Metaponto.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">Tour Privati ed Escursioni di Lusso</h3>
+                    <p>
+                        La Basilicata e le aree adiacenti della Puglia offrono tesori paesaggistici, storici e gastronomici unici al mondo. Attraverso il nostro esclusivo <strong>servizio NCC</strong>, potrete pianificare escursioni e tour privati totalmente personalizzati, viaggiando secondo i vostri ritmi in totale relax.
+                    </p>
+                    <p>
+                        Le nostre mete più richieste includono la magica atmosfera dei Sassi di Matera, il centro storico di Potenza, la nostra base operativa a Grassano, i caratteristici trulli di Alberobello, il fascino antico di Altamura con il suo pane DOP, e i resti archeologici della Magna Grecia a Metaponto. Lasciate che siamo noi a occuparci della guida mentre voi godete appieno della bellezza del viaggio.
+                    </p>
+                </div>
+            </div>
+
+            <div class="space-y-6 pt-8">
+                <h3 class="text-2xl font-semibold text-white uppercase tracking-wider">Perché Scegliere Lia NCC per i Vostri Spostamenti a Matera?</h3>
+                <div class="w-16 h-0.5 bg-[#D4AF37] mb-6"></div>
+                <p>
+                    La filosofia di Lia NCC mette al centro il cliente e la qualità del servizio in ogni singolo dettaglio, distinguendosi per:
+                </p>
+                <ul class="list-none space-y-4 pl-4">
+                    <li class="flex items-start gap-3">
+                        <span class="text-[#D4AF37] mt-1.5 w-1.5 h-1.5 bg-[#D4AF37] shrink-0"></span>
+                        <div>
+                            <strong>Flotta di Prestigio:</strong> Utilizziamo berline e minivan Mercedes-Benz di alta gamma, dotati di ampi spazi per i passeggeri e per i bagagli, connessione Wi-Fi a bordo, aria condizionata regolabile e tutti i comfort moderni.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-[#D4AF37] mt-1.5 w-1.5 h-1.5 bg-[#D4AF37] shrink-0"></span>
+                        <div>
+                            <strong>Professionalità ed Eleganza:</strong> I nostri autisti indossano abiti formali, parlano fluentemente e garantiscono una guida fluida e sicura, rispettando la riservatezza e la privacy di ciascun ospite.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-[#D4AF37] mt-1.5 w-1.5 h-1.5 bg-[#D4AF37] shrink-0"></span>
+                        <div>
+                            <strong>Tariffe Trasparenti e Fisse:</strong> Offriamo preventivi all-inclusive chiari sin dalla prenotazione. La tariffa comunicata include carburante, pedaggi autostradali e assicurazione passeggeri, senza sorprese finali.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-[#D4AF37] mt-1.5 w-1.5 h-1.5 bg-[#D4AF37] shrink-0"></span>
+                        <div>
+                            <strong>Disponibilità Totale 24/7:</strong> I voli e le esigenze di lavoro non hanno orari fissi. Il nostro servizio clienti e i nostri autisti operano a ciclo continuo giorno e notte, tutti i giorni dell'anno.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="space-y-4 pt-8 border-t border-[#1A1A1A]">
+                <h3 class="text-xl font-semibold text-white uppercase tracking-wider">Logistica per Business e Cerimonie Esclusive</h3>
+                <p>
+                    Dovete organizzare un matrimonio in una lussuosa masseria in Puglia o un meeting aziendale a Matera o Potenza? Gestire lo spostamento di ospiti e relatori in modo coordinato richiede un'organizzazione impeccabile. Lia NCC offre supporto logistico completo per eventi e cerimonie. Coordiniamo gli spostamenti di piccoli e grandi gruppi, assicurando che ciascun passeggero arrivi puntualmente e in perfetto stile a destinazione.
+                </p>
+                <p>
+                    Grazie ad una fitta rete di contatti e ad una profonda specializzazione nell'area dell'<strong>NCC Basilicata</strong>, siamo in grado di pianificare tragitti interregionali complessi, coprendo capillarmente centri urbani come Matera, Potenza, Grassano, Altamura, Alberobello e Metaponto. Qualunque sia il vostro itinerario o il vostro orario di partenza, il nostro impegno verso la perfezione resta costante.
+                </p>
+                <p>
+                    Non accontentatevi di un trasporto qualunque. Scegliete il prestigio, la sicurezza e l'eleganza di un servizio chauffeur d'élite. Compilate il modulo sottostante o contattateci direttamente per richiedere un preventivo personalizzato e gratuito. Saremo felici di accogliervi a bordo della nostra flotta.
+                </p>
+            </div>
+        }
+
+    </div>
+</section>
+
+<!-- Embedded Booking Form (matching Home Page layout) -->
+<section class="py-32 px-6 md:px-16 bg-[#0a0a0a]" id="booking-form">
+    <div class="w-full max-w-7xl mx-auto">
+        <div class="mb-12 text-center max-w-3xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-semibold text-white mb-4 section-title text-[24px] font-medium">@(currentCulture == "en" ? "Request a Private Quote" : "Richiesta Preventivo NCC")</h2>
+            <div class="w-24 h-1 bg-[#D4AF37] mx-auto mb-6"></div>
+            <p class="text-gray-400 font-light text-lg text-[15px]">@(currentCulture == "en" ? "Enter your details to receive an instant premium quotation for your transfer or tour." : "Compila il modulo per ricevere un preventivo personalizzato per il tuo trasferimento o tour privato.")</p>
+        </div>
+        <div class="charcoal-border bg-[#050505] p-8 md:p-20 relative w-full max-w-4xl mx-auto">
+            <form id="form-booking" class="space-y-10">
+                @Html.AntiForgeryToken()
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-2">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["FullName"]</label>
+                        <input name="FullName" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all placeholder-gray-500" placeholder="@Localizer["SampleName"]" type="text" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["Email"]</label>
+                        <input name="Email" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all placeholder-gray-500" placeholder="@Localizer["SampleEmail"]" type="email" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-2 flex flex-col">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["Phone"] <span class="text-gray-500 normal-case tracking-normal">@Localizer["Optional"]</span></label>
+                        <input name="Phone" type="tel" placeholder="+39 333 1234567" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] text-white placeholder-gray-500 py-4 font-light text-[15px] focus:ring-0 focus:border-[#D4AF37] transition-colors" />
+                    </div>
+                    <div class="space-y-2 relative flex flex-col z-0">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["ServiceDate"]</label>
+                        <input type="text" name="ServiceDateStr" id="custom-date-picker" placeholder="@Localizer["DatePlaceholder"]" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all cursor-pointer outline-none placeholder-gray-500" />
+                        <span class="material-symbols-outlined absolute right-0 bottom-4 text-gray-500 pointer-events-none">calendar_today</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-10">
+                    <div class="space-y-2 relative flex flex-col w-full z-50" id="service-dropdown-container">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["ServiceType"]</label>
+
+                        <select id="desktop-service-select" class="hidden md:block w-full truncate bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-gray-500 py-4 pr-10 font-light text-[15px] transition-all cursor-pointer outline-none appearance-none !bg-none" style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none !important; color-scheme: dark;">
+                            <option class="bg-black text-gray-500" value="" hidden selected>@Localizer["SelectService"]</option>
+                            @if (Model.Services != null)
+                            {
+                                @foreach (var service in Model.Services)
+                                {
+                                    <option class="bg-black text-[#D4AF37]" value="@service.Id">@service.Name</option>
+                                }
+                            }
+                        </select>
+                        <span class="hidden md:block material-symbols-outlined absolute right-0 bottom-4 text-[#D4AF37] pointer-events-none">expand_more</span>
+
+                        <div class="block md:hidden relative w-full">
+                            <input type="hidden" id="mobile-service-input" />
+                            <div id="service-btn" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] py-4 pr-10 text-gray-500 font-light text-[15px] cursor-pointer flex justify-between items-center outline-none">
+                                <span id="service-text" class="truncate text-gray-500">@Localizer["SelectService"]</span>
+                                <span class="material-symbols-outlined absolute right-0 bottom-4 text-[#D4AF37] pointer-events-none">expand_more</span>
+                            </div>
+
+                            <ul id="service-menu" class="hidden absolute top-[100%] left-0 w-full bg-[#050505] border border-[#1A1A1A] shadow-2xl m-0 p-0 list-none max-h-64 overflow-y-auto">
+                                @if (Model.Services != null)
+                                {
+                                    @foreach (var service in Model.Services)
+                                    {
+                                        <li class="px-4 py-4 text-white hover:bg-[#D4AF37] hover:text-black cursor-pointer transition-colors text-[15px] font-light border-b border-[#1A1A1A]" data-value="@service.Id">@service.Name</li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["SpecialRequests"] <span class="text-gray-500 normal-case tracking-normal">@Localizer["Optional"]</span></label>
+                    <textarea name="Message" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all resize-none placeholder-gray-500" placeholder="@Localizer["AdditionalDetails"]" rows="3"></textarea>
+                </div>
+
+                <button class="w-full py-6 bg-[#D4AF37] text-black font-bold uppercase text-[12px] tracking-[0.2em] hover:bg-[#E5C158] transition-all mt-8 flex items-center justify-center" type="submit">
+                    @Localizer["SendBookingRequest"]
+                </button>
+                <div id="booking-message" class="hidden mt-4 p-4 text-center font-bold"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const locSelectService = `@Localizer["SelectService"]`;
+        const locServiceSelected = `@Localizer["SelectedService"]`;
+        const locErrSelectService = `@Localizer["SelectedServiceInfo"]`;
+        const locSending = `@Localizer["Sending"]`;
+        const locSuccess = `@Localizer["RequestSuccess"]`;
+        const locSuccessMsg = `@Localizer["MessageSuccess"]`;
+        const locError = `@Localizer["GenericError"]`;
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // 1. Inizializza Flatpickr
+            const dateInput = document.getElementById('custom-date-picker');
+            if (dateInput) {
+                flatpickr(dateInput, {
+                    locale: "it",
+                    dateFormat: "d/m/Y",
+                    minDate: "today",
+                    disableMobile: true
+                });
+            }
+
+            // 2. Logica Desktop Select
+            const desktopServiceSelect = document.getElementById('desktop-service-select');
+            if (desktopServiceSelect) {
+                desktopServiceSelect.addEventListener('change', function() {
+                    this.classList.remove('text-gray-500');
+                    this.classList.add('text-white');
+                });
+            }
+
+            // 3. Logica Custom Select Anti-Sbordamento (Mobile)
+            const serviceBtn = document.getElementById('service-btn');
+            const serviceMenu = document.getElementById('service-menu');
+            const serviceText = document.getElementById('service-text');
+            const mobileInput = document.getElementById('mobile-service-input');
+
+            if (serviceBtn && serviceMenu) {
+                const serviceOptions = serviceMenu.querySelectorAll('li');
+
+                serviceBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    serviceMenu.classList.toggle('hidden');
+                });
+
+                serviceOptions.forEach(option => {
+                    option.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        mobileInput.value = this.getAttribute('data-value');
+                        serviceText.innerText = this.innerText;
+                        serviceText.classList.remove('text-gray-500');
+                        serviceText.classList.add('text-white');
+                        serviceMenu.classList.add('hidden');
+                    });
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!serviceBtn.contains(e.target) && !serviceMenu.contains(e.target)) {
+                        serviceMenu.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Funzione Pulizia Form Prenotazione Home
+            function clearHomeBookingForm() {
+                const form = document.getElementById('form-booking');
+                if (form) form.reset();
+                if (dateInput && dateInput._flatpickr) dateInput._flatpickr.clear();
+
+                if (desktopServiceSelect) {
+                    desktopServiceSelect.selectedIndex = 0;
+                    desktopServiceSelect.classList.remove('text-white');
+                    desktopServiceSelect.classList.add('text-gray-500');
+                }
+                if (serviceText && mobileInput) {
+                    serviceText.innerText = locSelectService;
+                    serviceText.classList.remove('text-white');
+                    serviceText.classList.add('text-gray-500');
+                    mobileInput.value = "";
+                }
+            }
+
+            // 4. INVIO FORM PRENOTAZIONE
+            const bookingForm = document.getElementById('form-booking');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+
+                    const isDesktop = window.innerWidth >= 768;
+                    const finalServiceValue = isDesktop ? desktopServiceSelect.value : mobileInput.value;
+
+                    if (!finalServiceValue) {
+                        alert(locErrSelectService);
+                        return;
+                    }
+
+                    const messageDiv = document.getElementById('booking-message');
+                    messageDiv.classList.add('hidden');
+
+                    const submitBtn = bookingForm.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn.innerHTML;
+
+                    submitBtn.innerHTML = `<svg class="animate-spin inline-block mr-2 h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> ${locSending}`;
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+
+                    const formData = new FormData(bookingForm);
+                    const params = new URLSearchParams();
+
+                    params.append('SourcePage', 'NCC Matera Landing Page');
+                    params.append('FullName', formData.get('FullName'));
+                    params.append('Email', formData.get('Email'));
+
+                    const phone = formData.get('Phone');
+                    if (phone && phone.trim() !== '') params.append('Phone', phone);
+
+                    const message = formData.get('Message');
+                    if (message && message.trim() !== '') params.append('Message', message);
+
+                    if (finalServiceValue) {
+                        params.append('ServiceTypeId', finalServiceValue);
+                    }
+
+                    const dateStr = formData.get('ServiceDateStr');
+                    if (dateStr && dateStr.trim() !== '') {
+                        const parts = dateStr.split('/');
+                        if (parts.length === 3) params.append('ServiceDate', `${parts[2]}-${parts[1]}-${parts[0]}T00:00:00`);
+                    }
+
+                    const token = formData.get('__RequestVerificationToken');
+                    if (token) params.append('__RequestVerificationToken', token);
+
+                    try {
+                        const response = await fetch('/Bookings/Create', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: params.toString()
+                        });
+
+                        let result = {};
+                        try {
+                            result = await response.json();
+                        } catch (jsonError) {
+                            result = { success: response.ok, message: locSuccess };
+                        }
+
+                        if (response.ok) {
+                            messageDiv.textContent = result.message || locSuccess;
+                            messageDiv.classList.remove('hidden', 'text-red-500');
+                            messageDiv.classList.add('text-green-500');
+
+                            clearHomeBookingForm();
+
+                            submitBtn.classList.add('hidden');
+
+                            setTimeout(() => {
+                                messageDiv.classList.add('hidden');
+                                messageDiv.textContent = '';
+                                submitBtn.innerHTML = originalBtnText;
+                                submitBtn.disabled = false;
+                                submitBtn.classList.remove('hidden', 'opacity-80', 'cursor-not-allowed');
+                            }, 5000);
+                        } else {
+                            throw new Error(result.message || 'Errore server');
+                        }
+                    } catch (error) {
+                        messageDiv.textContent = locError;
+                        messageDiv.classList.remove('hidden', 'text-green-500');
+                        messageDiv.classList.add('text-red-500');
+
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('hidden', 'opacity-80', 'cursor-not-allowed');
+                    }
+                });
+            }
+        });
+    </script>
+}
