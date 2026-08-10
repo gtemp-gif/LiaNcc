@@ -13,6 +13,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/x-icon" href="~/img/favicon_io/favicon.ico" />
     <title>@ViewData["Title"] - LIA NCC</title>
+    @if (ViewData["MetaDescription"] != null && !string.IsNullOrWhiteSpace(ViewData["MetaDescription"]?.ToString()))
+    {
+        <meta name="description" content="@ViewData["MetaDescription"]" />
+    }
+    else
+    {
+        if (currentCulture == "it")
+        {
+            <meta name="description" content="LIA NCC - Servizio di Noleggio con Conducente d'eccellenza. Noleggio auto di lusso con autista privato per transfer, tour ed eventi in totale comfort e sicurezza." />
+        }
+        else
+        {
+            <meta name="description" content="LIA NCC - Premium Chauffeur and Private Driver Service. Luxury car rental with private driver for transfers, tours, and events in total comfort and safety." />
+        }
+    }
 
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -245,6 +260,59 @@
         var isItalian = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName == "it";
         
     }
+
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "LocalBusiness",
+      "name": "Lia NCC",
+      "image": "https://www.liancc.it/img/LiaNcc_logo.jpeg",
+      "@@id": "https://www.liancc.it/#localbusiness",
+      "url": "https://www.liancc.it",
+      "telephone": "@phone",
+      "email": "@email",
+      "address": {
+        "@@type": "PostalAddress",
+        "streetAddress": "@address",
+        "addressLocality": "@(company?.City ?? "Grassano")",
+        "postalCode": "@(company?.ZipCode ?? "75014")",
+        "addressCountry": "IT"
+      },
+      "geo": {
+        "@@type": "GeoCoordinates",
+        "latitude": 40.5638,
+        "longitude": 16.2794
+      },
+      "openingHoursSpecification": {
+        "@@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
+      "sameAs": [
+        "https://www.facebook.com",
+        "https://www.instagram.com"
+      ],
+      "areaServed": [
+        "Matera",
+        "Basilicata",
+        "Puglia",
+        "Bari",
+        "Brindisi",
+        "Potenza",
+        "Grassano"
+      ],
+      "priceRange": "$$"
+    }
+    </script>
 
     <header class="fixed top-0 w-full z-40 bg-black/90 backdrop-blur-xl border-b border-[#1A1A1A]">
         <div class="flex justify-between items-center px-6 md:px-16 py-4 md:py-6 relative z-50">

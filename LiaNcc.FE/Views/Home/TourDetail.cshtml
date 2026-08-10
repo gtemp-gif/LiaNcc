@@ -3,6 +3,7 @@
 @model TourDetailViewModel
 @{
     ViewData["Title"] = Model.Tour?.Name ?? Localizer["TourDetailTitle"].Value;
+    ViewData["MetaDescription"] = Model.Tour?.Description;
     Layout = "_Layout";
     var tour = Model.Tour;
     
