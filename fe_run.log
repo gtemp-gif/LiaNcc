@@ -360,3 +360,354 @@ Building...
 [07:50:53 INF] Executed action LiaNcc.FE.Controllers.HomeController.Sitemap (LiaNcc.FE) in 326.0749ms
 [07:50:53 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Sitemap (LiaNcc.FE)'
 [07:50:53 INF] Request finished HTTP/2 GET https://localhost:7003/sitemap.xml - 200 19268 application/xml; charset=utf-8 334.921ms
+[08:43:00 INF] Request starting HTTP/2 GET https://localhost:7003/ - null null
+[08:43:00 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[08:43:00 INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[08:43:00 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[08:43:00 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[08:43:02 INF] Received HTTP response headers after 1397.4968ms - 200
+[08:43:02 INF] End processing HTTP request after 1401.5188ms - 200
+[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[08:43:02 INF] Received HTTP response headers after 145.5484ms - 200
+[08:43:02 INF] End processing HTTP request after 146.1324ms - 200
+[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:02 INF] Received HTTP response headers after 138.6651ms - 200
+[08:43:02 INF] End processing HTTP request after 139.164ms - 200
+[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[08:43:02 INF] Received HTTP response headers after 174.3631ms - 200
+[08:43:02 INF] End processing HTTP request after 174.9412ms - 200
+[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[08:43:02 INF] Received HTTP response headers after 155.7562ms - 200
+[08:43:02 INF] End processing HTTP request after 156.3913ms - 200
+[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[08:43:02 INF] Received HTTP response headers after 134.2797ms - 200
+[08:43:02 INF] End processing HTTP request after 134.8005ms - 200
+[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:03 INF] Received HTTP response headers after 144.765ms - 200
+[08:43:03 INF] End processing HTTP request after 145.3611ms - 200
+[08:43:03 INF] Executing ViewResult, running view Index.
+[08:43:03 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:03 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:03 INF] Received HTTP response headers after 131.4564ms - 200
+[08:43:03 INF] End processing HTTP request after 132.0891ms - 200
+[08:43:03 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:03 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:03 INF] Received HTTP response headers after 137.2363ms - 200
+[08:43:03 INF] End processing HTTP request after 137.8135ms - 200
+[08:43:03 INF] Executed ViewResult - view Index executed in 363.0988ms.
+[08:43:03 INF] Executed action LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE) in 2729.3791ms
+[08:43:03 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[08:43:03 INF] Request finished HTTP/2 GET https://localhost:7003/ - 200 null text/html; charset=utf-8 2762.587ms
+[08:43:03 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[08:43:03 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:03 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[08:43:03 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:03 INF] Sending file. Request path: 'img/LiaNcc_logo.jpeg'. Physical path: '/app/LiaNcc.FE/wwwroot/img/LiaNcc_logo.jpeg'
+[08:43:03 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:03 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[08:43:03 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 200 43582 image/jpeg 18.0949ms
+[08:43:03 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:03 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 19.1052ms
+[08:43:03 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[08:43:03 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:03 INF] Sending file. Request path: 'js/site.js'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/xfd9m6y5by-{0}-8bm6zsu5bd-8bm6zsu5bd.gz'
+[08:43:03 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:03 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 200 890 text/javascript 4.6112ms
+[08:43:10 INF] Request starting HTTP/2 GET https://localhost:7003/en - null null
+[08:43:10 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[08:43:10 INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[08:43:10 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[08:43:10 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[08:43:10 INF] Received HTTP response headers after 138.2425ms - 200
+[08:43:10 INF] End processing HTTP request after 139.1636ms - 200
+[08:43:10 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[08:43:10 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[08:43:10 INF] Received HTTP response headers after 135.6356ms - 200
+[08:43:10 INF] End processing HTTP request after 135.9436ms - 200
+[08:43:10 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:10 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:10 INF] Received HTTP response headers after 136.3425ms - 200
+[08:43:10 INF] End processing HTTP request after 136.6355ms - 200
+[08:43:10 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[08:43:10 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[08:43:10 INF] Received HTTP response headers after 142.2256ms - 200
+[08:43:10 INF] End processing HTTP request after 142.6407ms - 200
+[08:43:10 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[08:43:10 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[08:43:11 INF] Received HTTP response headers after 143.72ms - 200
+[08:43:11 INF] End processing HTTP request after 144.1869ms - 200
+[08:43:11 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[08:43:11 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[08:43:11 INF] Received HTTP response headers after 130.4657ms - 200
+[08:43:11 INF] End processing HTTP request after 130.8403ms - 200
+[08:43:11 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:11 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:11 INF] Received HTTP response headers after 130.7982ms - 200
+[08:43:11 INF] End processing HTTP request after 131.1277ms - 200
+[08:43:11 INF] Executing ViewResult, running view Index.
+[08:43:11 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:11 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:11 INF] Received HTTP response headers after 131.775ms - 200
+[08:43:11 INF] End processing HTTP request after 132.2284ms - 200
+[08:43:11 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:11 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:11 INF] Received HTTP response headers after 130.8129ms - 200
+[08:43:11 INF] End processing HTTP request after 131.0943ms - 200
+[08:43:11 INF] Executed ViewResult - view Index executed in 271.4455ms.
+[08:43:11 INF] Executed action LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE) in 1236.0181ms
+[08:43:11 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[08:43:11 INF] Request finished HTTP/2 GET https://localhost:7003/en - 200 null text/html; charset=utf-8 1239.149ms
+[08:43:11 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[08:43:11 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[08:43:11 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:11 INF] The file img/LiaNcc_logo.jpeg was not modified
+[08:43:11 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:11 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.761ms
+[08:43:11 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:11 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[08:43:11 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:11 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 5.6506ms
+[08:43:11 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[08:43:11 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:11 INF] The file js/site.js was not modified
+[08:43:11 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:11 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.7381ms
+[08:43:13 INF] Request starting HTTP/2 GET https://localhost:7003/ncc-bari - null null
+[08:43:13 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
+[08:43:13 INF] Route matched with {action = "NccBari", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] NccBari() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[08:43:13 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
+[08:43:13 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
+[08:43:14 INF] Received HTTP response headers after 131.1695ms - 404
+[08:43:14 INF] End processing HTTP request after 131.4859ms - 404
+[08:43:14 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:14 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:14 INF] Received HTTP response headers after 163.8404ms - 200
+[08:43:14 INF] End processing HTTP request after 164.1405ms - 200
+[08:43:14 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:14 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:14 INF] Received HTTP response headers after 130.9078ms - 200
+[08:43:14 INF] End processing HTTP request after 131.2248ms - 200
+[08:43:14 INF] Executing ViewResult, running view NccBari.
+[08:43:14 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:14 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:14 INF] Received HTTP response headers after 131.8485ms - 200
+[08:43:14 INF] End processing HTTP request after 132.1735ms - 200
+[08:43:14 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:14 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:14 INF] Received HTTP response headers after 130.8217ms - 200
+[08:43:14 INF] End processing HTTP request after 131.1974ms - 200
+[08:43:14 INF] Executed ViewResult - view NccBari executed in 276.58ms.
+[08:43:14 INF] Executed action LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE) in 706.336ms
+[08:43:14 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
+[08:43:14 INF] Request finished HTTP/2 GET https://localhost:7003/ncc-bari - 200 null text/html; charset=utf-8 712.0128ms
+[08:43:14 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[08:43:14 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:14 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[08:43:14 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[08:43:14 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:14 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.5839ms
+[08:43:14 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:14 INF] The file img/LiaNcc_logo.jpeg was not modified
+[08:43:14 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:14 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 2.0103ms
+[08:43:14 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[08:43:14 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:14 INF] The file js/site.js was not modified
+[08:43:14 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:14 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.851ms
+[08:43:16 INF] Request starting HTTP/2 GET https://localhost:7003/en/ncc-bari - null null
+[08:43:16 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
+[08:43:16 INF] Route matched with {action = "NccBari", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] NccBari() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[08:43:16 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
+[08:43:16 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
+[08:43:17 INF] Received HTTP response headers after 131.3048ms - 404
+[08:43:17 INF] End processing HTTP request after 131.7712ms - 404
+[08:43:17 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:17 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:17 INF] Received HTTP response headers after 137.2441ms - 200
+[08:43:17 INF] End processing HTTP request after 137.5972ms - 200
+[08:43:17 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:17 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:17 INF] Received HTTP response headers after 132.3126ms - 200
+[08:43:17 INF] End processing HTTP request after 132.7471ms - 200
+[08:43:17 INF] Executing ViewResult, running view NccBari.
+[08:43:17 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:17 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:17 INF] Received HTTP response headers after 130.6637ms - 200
+[08:43:17 INF] End processing HTTP request after 131.0042ms - 200
+[08:43:17 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:17 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:17 INF] Received HTTP response headers after 134.7285ms - 200
+[08:43:17 INF] End processing HTTP request after 135.1875ms - 200
+[08:43:17 INF] Executed ViewResult - view NccBari executed in 271.4719ms.
+[08:43:17 INF] Executed action LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE) in 676.0076ms
+[08:43:17 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
+[08:43:17 INF] Request finished HTTP/2 GET https://localhost:7003/en/ncc-bari - 200 null text/html; charset=utf-8 683.2094ms
+[08:43:17 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[08:43:17 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:17 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[08:43:17 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:17 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[08:43:17 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:17 INF] The file img/LiaNcc_logo.jpeg was not modified
+[08:43:17 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:17 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.1436ms
+[08:43:17 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.3589ms
+[08:43:17 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[08:43:17 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:17 INF] The file js/site.js was not modified
+[08:43:17 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:17 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 2.0595ms
+[08:43:19 INF] Request starting HTTP/2 GET https://localhost:7003/transfer-aeroporto-bari-matera - null null
+[08:43:19 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.TransferBariMatera (LiaNcc.FE)'
+[08:43:19 INF] Route matched with {action = "TransferBariMatera", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TransferBariMatera() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[08:43:19 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/transfer-aeroporto-bari-matera/full?*
+[08:43:19 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/transfer-aeroporto-bari-matera/full?*
+[08:43:19 INF] Received HTTP response headers after 132.9503ms - 404
+[08:43:19 INF] End processing HTTP request after 133.2622ms - 404
+[08:43:19 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:19 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:19 INF] Received HTTP response headers after 134.7181ms - 200
+[08:43:19 INF] End processing HTTP request after 135.0457ms - 200
+[08:43:19 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:19 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:19 INF] Received HTTP response headers after 133.3051ms - 200
+[08:43:19 INF] End processing HTTP request after 133.8114ms - 200
+[08:43:19 INF] Executing ViewResult, running view TransferBariMatera.
+[08:43:19 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:19 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:20 INF] Received HTTP response headers after 130.0787ms - 200
+[08:43:20 INF] End processing HTTP request after 130.3758ms - 200
+[08:43:20 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:20 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:20 INF] Received HTTP response headers after 130.5049ms - 200
+[08:43:20 INF] End processing HTTP request after 130.8187ms - 200
+[08:43:20 INF] Executed ViewResult - view TransferBariMatera executed in 269.3321ms.
+[08:43:20 INF] Executed action LiaNcc.FE.Controllers.HomeController.TransferBariMatera (LiaNcc.FE) in 673.2004ms
+[08:43:20 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.TransferBariMatera (LiaNcc.FE)'
+[08:43:20 INF] Request finished HTTP/2 GET https://localhost:7003/transfer-aeroporto-bari-matera - 200 null text/html; charset=utf-8 675.2828ms
+[08:43:20 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[08:43:20 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[08:43:20 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:20 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[08:43:20 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:20 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.329ms
+[08:43:20 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:20 INF] The file img/LiaNcc_logo.jpeg was not modified
+[08:43:20 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:20 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 2.5177ms
+[08:43:20 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[08:43:20 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:20 INF] The file js/site.js was not modified
+[08:43:20 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:20 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.5606ms
+[08:43:22 INF] Request starting HTTP/2 GET https://localhost:7003/servizi - null null
+[08:43:22 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Services (LiaNcc.FE)'
+[08:43:22 INF] Route matched with {action = "Services", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Services() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[08:43:22 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/services/full?*
+[08:43:22 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/services/full?*
+[08:43:22 INF] Received HTTP response headers after 130.7659ms - 404
+[08:43:22 INF] End processing HTTP request after 131.0098ms - 404
+[08:43:22 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[08:43:22 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[08:43:22 INF] Received HTTP response headers after 134.5922ms - 200
+[08:43:22 INF] End processing HTTP request after 134.9315ms - 200
+[08:43:22 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:22 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:22 INF] Received HTTP response headers after 131.1426ms - 200
+[08:43:22 INF] End processing HTTP request after 131.6286ms - 200
+[08:43:22 INF] Executing ViewResult, running view Services.
+[08:43:22 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:22 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:22 INF] Received HTTP response headers after 133.6206ms - 200
+[08:43:22 INF] End processing HTTP request after 134.0112ms - 200
+[08:43:22 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:22 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:22 INF] Received HTTP response headers after 132.2444ms - 200
+[08:43:22 INF] End processing HTTP request after 132.7041ms - 200
+[08:43:22 INF] Executed ViewResult - view Services executed in 272.2049ms.
+[08:43:22 INF] Executed action LiaNcc.FE.Controllers.HomeController.Services (LiaNcc.FE) in 671.4929ms
+[08:43:22 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Services (LiaNcc.FE)'
+[08:43:22 INF] Request finished HTTP/2 GET https://localhost:7003/servizi - 200 null text/html; charset=utf-8 672.3943ms
+[08:43:22 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[08:43:22 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:22 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[08:43:22 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:22 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 0.8823ms
+[08:43:22 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[08:43:22 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:22 INF] The file img/LiaNcc_logo.jpeg was not modified
+[08:43:22 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:22 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.5063ms
+[08:43:22 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[08:43:22 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:22 INF] The file js/site.js was not modified
+[08:43:22 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:22 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.5171ms
+[08:43:24 INF] Request starting HTTP/2 GET https://localhost:7003/contatti - null null
+[08:43:24 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE)'
+[08:43:24 INF] Route matched with {action = "Contact", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Contact() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[08:43:24 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/contact/full?*
+[08:43:24 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/contact/full?*
+[08:43:24 INF] Received HTTP response headers after 136.3039ms - 404
+[08:43:24 INF] End processing HTTP request after 136.576ms - 404
+[08:43:24 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:24 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[08:43:24 INF] Received HTTP response headers after 136.7913ms - 200
+[08:43:24 INF] End processing HTTP request after 137.1552ms - 200
+[08:43:24 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:24 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[08:43:24 INF] Received HTTP response headers after 131.7704ms - 200
+[08:43:24 INF] End processing HTTP request after 132.0923ms - 200
+[08:43:24 INF] Executing ViewResult, running view Contact.
+[08:43:24 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:24 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[08:43:25 INF] Received HTTP response headers after 136.2762ms - 200
+[08:43:25 INF] End processing HTTP request after 136.5894ms - 200
+[08:43:25 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:25 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[08:43:25 INF] Received HTTP response headers after 131.5733ms - 200
+[08:43:25 INF] End processing HTTP request after 131.8902ms - 200
+[08:43:25 INF] Executed ViewResult - view Contact executed in 278.1573ms.
+[08:43:25 INF] Executed action LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE) in 685.7282ms
+[08:43:25 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE)'
+[08:43:25 INF] Request finished HTTP/2 GET https://localhost:7003/contatti - 200 null text/html; charset=utf-8 686.6302ms
+[08:43:25 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[08:43:25 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:25 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[08:43:25 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:25 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.4002ms
+[08:43:25 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[08:43:25 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:25 INF] The file img/LiaNcc_logo.jpeg was not modified
+[08:43:25 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:25 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.8345ms
+[08:43:25 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[08:43:25 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:25 INF] The file js/site.js was not modified
+[08:43:25 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[08:43:25 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 1.1391ms
+[08:43:27 INF] Request starting HTTP/2 GET https://localhost:7003/robots.txt - null null
+[08:43:27 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Robots (LiaNcc.FE)'
+[08:43:27 INF] Route matched with {action = "Robots", controller = "Home"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Robots() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[08:43:27 INF] Executing ContentResult with HTTP Response ContentType of text/plain; charset=utf-8
+[08:43:27 INF] Executed action LiaNcc.FE.Controllers.HomeController.Robots (LiaNcc.FE) in 1.8753ms
+[08:43:27 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Robots (LiaNcc.FE)'
+[08:43:27 INF] Request finished HTTP/2 GET https://localhost:7003/robots.txt - 200 68 text/plain; charset=utf-8 2.8168ms
+[08:43:27 INF] Request starting HTTP/2 GET https://localhost:7003/sitemap.xml - null null
+[08:43:27 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Sitemap (LiaNcc.FE)'
+[08:43:27 INF] Route matched with {action = "Sitemap", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Sitemap() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[08:43:27 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/active
+[08:43:27 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/active
+[08:43:27 INF] Received HTTP response headers after 140.4748ms - 200
+[08:43:27 INF] End processing HTTP request after 140.9357ms - 200
+[08:43:27 INF] Executing ContentResult with HTTP Response ContentType of application/xml; charset=utf-8
+[08:43:27 INF] Executed action LiaNcc.FE.Controllers.HomeController.Sitemap (LiaNcc.FE) in 149.7349ms
+[08:43:27 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Sitemap (LiaNcc.FE)'
+[08:43:27 INF] Request finished HTTP/2 GET https://localhost:7003/sitemap.xml - 200 19268 application/xml; charset=utf-8 150.7107ms
