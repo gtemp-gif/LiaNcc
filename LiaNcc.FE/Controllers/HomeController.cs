@@ -44,17 +44,27 @@ namespace LiaNcc.FE.Controllers
             _bookingsApi = bookingsApi;
         }
 
+        [HttpGet("")]
+        [HttpGet("en")]
+        [HttpGet("Home/Index")]
+        [HttpGet("Home")]
         public async Task<IActionResult> Index()
         {
             var culture = CurrentCulture;
+            var path = Request.Path.Value ?? "";
+
+            // 301 Permanent Redirect for legacy paths
+            if (path.StartsWith("/Home/Index", StringComparison.OrdinalIgnoreCase) ||
+                path.Equals("/Home", StringComparison.OrdinalIgnoreCase))
+            {
+                var target = culture == "en" ? "/en" : "/";
+                return RedirectPermanent(target);
+            }
+
             var model = new HomeViewModel();
 
             try { model.Page = await _sitePagesApi.GetFullBySlugAsync("home", culture); } catch (Exception ex) { await _appLogger.LogErrorAsync("CMS", "LoadHome", "Error loading CMS page", ex); }
-
-            // 1. Carica i servizi "In Vetrina" (per le card visive della Home)
             try { model.FeaturedServices = await _servicesApi.GetFeaturedAsync(culture); } catch (Exception ex) { await _appLogger.LogErrorAsync("Services", "LoadFeatured", "Error loading services", ex); }
-
-            // 2. Carica i servizi Attivi e filtra solo quelli Prenotabili (per la tendina del form)
             try
             {
                 var activeServices = await _servicesApi.GetActiveAsync(culture);
@@ -73,21 +83,23 @@ namespace LiaNcc.FE.Controllers
             return View(model);
         }
 
+        [HttpGet("flotta")]
+        [HttpGet("en/fleet")]
+        [HttpGet("Home/Fleet")]
         public async Task<IActionResult> Fleet()
         {
             var culture = CurrentCulture;
+            var path = Request.Path.Value ?? "";
+
+            if (path.StartsWith("/Home/Fleet", StringComparison.OrdinalIgnoreCase))
+            {
+                var target = culture == "en" ? "/en/fleet" : "/flotta";
+                return RedirectPermanent(target);
+            }
+
             var model = new FleetViewModel();
 
-            try
-            {
-                model.Vehicles = await _vehiclesApi.GetActiveAsync(culture);
-            }
-            catch (Exception ex)
-            {
-                await _appLogger.LogErrorAsync("Vehicles", "LoadFleet", "Error loading vehicles", ex);
-            }
-
-            // Recupera i servizi attivi e prenotabili da usare nella modale di prenotazione
+            try { model.Vehicles = await _vehiclesApi.GetActiveAsync(culture); } catch (Exception ex) { await _appLogger.LogErrorAsync("Vehicles", "LoadFleet", "Error loading vehicles", ex); }
             try
             {
                 var activeServices = await _servicesApi.GetActiveAsync(culture);
@@ -101,22 +113,41 @@ namespace LiaNcc.FE.Controllers
             return View(model);
         }
 
+        [HttpGet("tour")]
+        [HttpGet("en/tours")]
+        [HttpGet("Home/Tours")]
         public async Task<IActionResult> Tours()
         {
             var culture = CurrentCulture;
-            var model = new ToursViewModel();
+            var path = Request.Path.Value ?? "";
 
+            if (path.StartsWith("/Home/Tours", StringComparison.OrdinalIgnoreCase))
+            {
+                var target = culture == "en" ? "/en/tours" : "/tour";
+                return RedirectPermanent(target);
+            }
+
+            var model = new ToursViewModel();
             try { model.Tours = await _toursApi.GetActiveAsync(culture); } catch (Exception ex) { await _appLogger.LogErrorAsync("Tours", "LoadTours", "Error loading tours", ex); }
 
             return View(model);
         }
 
+        [HttpGet("tour/{slug}")]
+        [HttpGet("en/tours/{slug}")]
+        [HttpGet("Home/TourDetail")]
         public async Task<IActionResult> TourDetail(string slug)
         {
             var culture = CurrentCulture;
-            Tour? tour = null;
+            var path = Request.Path.Value ?? "";
 
-            // 1. Chiamata originale: Recupera i dati base del tour
+            if (path.StartsWith("/Home/TourDetail", StringComparison.OrdinalIgnoreCase))
+            {
+                var target = culture == "en" ? $"/en/tours/{slug}" : $"/tour/{slug}";
+                return RedirectPermanent(target);
+            }
+
+            Tour? tour = null;
             try
             {
                 tour = await _toursApi.GetDetailBySlugAsync(slug, culture);
@@ -128,17 +159,12 @@ namespace LiaNcc.FE.Controllers
 
             if (tour == null) return NotFound();
 
-            // 2. NUOVA CHIAMATA: Recupera la galleria usando l'ID del tour
             try
             {
                 var gallery = await _toursApi.GetTourGalleryAsync(tour.Id);
-
                 if (gallery != null && gallery.Any())
                 {
-                    // Crea la lista se è null
                     tour.TourGalleryImages ??= new List<TourGalleryImage>();
-
-                    // Incolla le immagini ricevute nell'oggetto Tour
                     foreach (var img in gallery)
                     {
                         tour.TourGalleryImages.Add(new TourGalleryImage
@@ -154,10 +180,7 @@ namespace LiaNcc.FE.Controllers
                 await _appLogger.LogErrorAsync("Tours", "LoadTourGallery", $"Error loading gallery for tour {tour.Id}", ex);
             }
 
-            var model = new TourDetailViewModel
-            {
-                Tour = tour
-            };
+            var model = new TourDetailViewModel { Tour = tour };
 
             try
             {
@@ -171,17 +194,23 @@ namespace LiaNcc.FE.Controllers
             return View(model);
         }
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
         [HttpGet("ncc-matera")]
+        [HttpGet("en/ncc-matera")]
+        [HttpGet("Home/NccMatera")]
         public async Task<IActionResult> NccMatera()
         {
             var culture = CurrentCulture;
+            var path = Request.Path.Value ?? "";
+
+            if (path.StartsWith("/Home/NccMatera", StringComparison.OrdinalIgnoreCase))
+            {
+                var target = culture == "en" ? "/en/ncc-matera" : "/ncc-matera";
+                return RedirectPermanent(target);
+            }
+
             var model = new HomeViewModel();
 
+            try { model.Page = await _sitePagesApi.GetFullBySlugAsync("ncc-matera", culture); } catch { }
             try
             {
                 var activeServices = await _servicesApi.GetActiveAsync(culture);
@@ -191,19 +220,134 @@ namespace LiaNcc.FE.Controllers
             {
                 await _appLogger.LogErrorAsync("SEO", "LoadServicesForLandingPage", "Error loading bookable services", ex);
             }
-
             try { model.Company = await _companyApi.GetCompanyProfileAsync(culture); } catch { }
 
             return View(model);
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        [HttpGet("ncc-bari")]
+        [HttpGet("en/ncc-bari")]
+        public async Task<IActionResult> NccBari()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            var culture = CurrentCulture;
+            var model = new HomeViewModel();
+
+            try { model.Page = await _sitePagesApi.GetFullBySlugAsync("ncc-bari", culture); } catch { }
+            try
+            {
+                var activeServices = await _servicesApi.GetActiveAsync(culture);
+                model.Services = activeServices.Where(s => s.IsBookable).ToList();
+            }
+            catch (Exception ex)
+            {
+                await _appLogger.LogErrorAsync("SEO", "LoadServicesForBari", "Error loading bookable services", ex);
+            }
+            try { model.Company = await _companyApi.GetCompanyProfileAsync(culture); } catch { }
+
+            return View(model);
+        }
+
+        [HttpGet("ncc-basilicata")]
+        [HttpGet("en/ncc-basilicata")]
+        public async Task<IActionResult> NccBasilicata()
+        {
+            var culture = CurrentCulture;
+            var model = new HomeViewModel();
+
+            try { model.Page = await _sitePagesApi.GetFullBySlugAsync("ncc-basilicata", culture); } catch { }
+            try
+            {
+                var activeServices = await _servicesApi.GetActiveAsync(culture);
+                model.Services = activeServices.Where(s => s.IsBookable).ToList();
+            }
+            catch (Exception ex)
+            {
+                await _appLogger.LogErrorAsync("SEO", "LoadServicesForBasilicata", "Error loading bookable services", ex);
+            }
+            try { model.Company = await _companyApi.GetCompanyProfileAsync(culture); } catch { }
+
+            return View(model);
+        }
+
+        [HttpGet("ncc-puglia")]
+        [HttpGet("en/ncc-puglia")]
+        public async Task<IActionResult> NccPuglia()
+        {
+            var culture = CurrentCulture;
+            var model = new HomeViewModel();
+
+            try { model.Page = await _sitePagesApi.GetFullBySlugAsync("ncc-puglia", culture); } catch { }
+            try
+            {
+                var activeServices = await _servicesApi.GetActiveAsync(culture);
+                model.Services = activeServices.Where(s => s.IsBookable).ToList();
+            }
+            catch (Exception ex)
+            {
+                await _appLogger.LogErrorAsync("SEO", "LoadServicesForPuglia", "Error loading bookable services", ex);
+            }
+            try { model.Company = await _companyApi.GetCompanyProfileAsync(culture); } catch { }
+
+            return View(model);
+        }
+
+        [HttpGet("transfer-aeroporto-bari-matera")]
+        [HttpGet("en/transfer-bari-airport-matera")]
+        public async Task<IActionResult> TransferBariMatera()
+        {
+            var culture = CurrentCulture;
+            var model = new HomeViewModel();
+
+            try { model.Page = await _sitePagesApi.GetFullBySlugAsync("transfer-aeroporto-bari-matera", culture); } catch { }
+            try
+            {
+                var activeServices = await _servicesApi.GetActiveAsync(culture);
+                model.Services = activeServices.Where(s => s.IsBookable).ToList();
+            }
+            catch (Exception ex)
+            {
+                await _appLogger.LogErrorAsync("SEO", "LoadServicesForTransfer", "Error loading bookable services", ex);
+            }
+            try { model.Company = await _companyApi.GetCompanyProfileAsync(culture); } catch { }
+
+            return View(model);
+        }
+
+        [HttpGet("servizi")]
+        [HttpGet("en/services")]
+        public async Task<IActionResult> Services()
+        {
+            var culture = CurrentCulture;
+            var model = new HomeViewModel();
+
+            try { model.Page = await _sitePagesApi.GetFullBySlugAsync("services", culture); } catch { }
+            try { model.FeaturedServices = await _servicesApi.GetFeaturedAsync(culture); } catch { }
+            try { model.Company = await _companyApi.GetCompanyProfileAsync(culture); } catch { }
+
+            return View(model);
+        }
+
+        [HttpGet("contatti")]
+        [HttpGet("en/contact")]
+        public async Task<IActionResult> Contact()
+        {
+            var culture = CurrentCulture;
+            var model = new HomeViewModel();
+
+            try { model.Page = await _sitePagesApi.GetFullBySlugAsync("contact", culture); } catch { }
+            try
+            {
+                var activeServices = await _servicesApi.GetActiveAsync(culture);
+                model.Services = activeServices.Where(s => s.IsBookable).ToList();
+            }
+            catch { }
+            try { model.Company = await _companyApi.GetCompanyProfileAsync(culture); } catch { }
+
+            return View(model);
         }
 
         [HttpGet("note-legali")]
+        [HttpGet("en/legal")]
         public IActionResult Legal()
         {
             return View();
@@ -233,35 +377,35 @@ namespace LiaNcc.FE.Controllers
                 new XAttribute(XNamespace.Xmlns + "xhtml", xhtml.NamespaceName)
             );
 
-            // 1. Home Page alternates and entries
+            // 1. Home Page
             var homeAlternates = new Dictionary<string, string>
             {
                 { "it", $"{baseUrl}/" },
-                { "en", $"{baseUrl}/?culture=en" },
+                { "en", $"{baseUrl}/en" },
                 { "x-default", $"{baseUrl}/" }
             };
             urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/", "daily", "1.0", homeAlternates));
-            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/?culture=en", "daily", "1.0", homeAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en", "daily", "1.0", homeAlternates));
 
-            // 2. Fleet Page alternates and entries
+            // 2. Fleet Page
             var fleetAlternates = new Dictionary<string, string>
             {
-                { "it", $"{baseUrl}/Home/Fleet" },
-                { "en", $"{baseUrl}/Home/Fleet?culture=en" },
-                { "x-default", $"{baseUrl}/Home/Fleet" }
+                { "it", $"{baseUrl}/flotta" },
+                { "en", $"{baseUrl}/en/fleet" },
+                { "x-default", $"{baseUrl}/flotta" }
             };
-            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/Fleet", "weekly", "0.8", fleetAlternates));
-            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/Fleet?culture=en", "weekly", "0.8", fleetAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/flotta", "weekly", "0.8", fleetAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en/fleet", "weekly", "0.8", fleetAlternates));
 
-            // 3. Tours Page alternates and entries
+            // 3. Tours Page
             var toursAlternates = new Dictionary<string, string>
             {
-                { "it", $"{baseUrl}/Home/Tours" },
-                { "en", $"{baseUrl}/Home/Tours?culture=en" },
-                { "x-default", $"{baseUrl}/Home/Tours" }
+                { "it", $"{baseUrl}/tour" },
+                { "en", $"{baseUrl}/en/tours" },
+                { "x-default", $"{baseUrl}/tour" }
             };
-            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/Tours", "weekly", "0.8", toursAlternates));
-            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/Tours?culture=en", "weekly", "0.8", toursAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/tour", "weekly", "0.8", toursAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en/tours", "weekly", "0.8", toursAlternates));
 
             // 4. Active Tours Detail pages
             try
@@ -275,13 +419,13 @@ namespace LiaNcc.FE.Controllers
 
                         var tourAlternates = new Dictionary<string, string>
                         {
-                            { "it", $"{baseUrl}/Home/TourDetail?slug={tour.Slug}" },
-                            { "en", $"{baseUrl}/Home/TourDetail?slug={tour.Slug}&culture=en" },
-                            { "x-default", $"{baseUrl}/Home/TourDetail?slug={tour.Slug}" }
+                            { "it", $"{baseUrl}/tour/{tour.Slug}" },
+                            { "en", $"{baseUrl}/en/tours/{tour.Slug}" },
+                            { "x-default", $"{baseUrl}/tour/{tour.Slug}" }
                         };
 
-                        urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/TourDetail?slug={tour.Slug}", "weekly", "0.7", tourAlternates));
-                        urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/Home/TourDetail?slug={tour.Slug}&culture=en", "weekly", "0.7", tourAlternates));
+                        urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/tour/{tour.Slug}", "weekly", "0.7", tourAlternates));
+                        urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en/tours/{tour.Slug}", "weekly", "0.7", tourAlternates));
                     }
                 }
             }
@@ -290,25 +434,85 @@ namespace LiaNcc.FE.Controllers
                 await _appLogger.LogErrorAsync("SEO", "SitemapGeneration", "Error retrieving active tours for sitemap", ex);
             }
 
-            // 5. Legal Page alternates and entries
+            // 5. Legal Page
             var legalAlternates = new Dictionary<string, string>
             {
                 { "it", $"{baseUrl}/note-legali" },
-                { "en", $"{baseUrl}/note-legali?culture=en" },
+                { "en", $"{baseUrl}/en/legal" },
                 { "x-default", $"{baseUrl}/note-legali" }
             };
             urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/note-legali", "monthly", "0.3", legalAlternates));
-            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/note-legali?culture=en", "monthly", "0.3", legalAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en/legal", "monthly", "0.3", legalAlternates));
 
-            // 6. NCC Matera Landing Page alternates and entries
+            // 6. NCC Matera
             var nccMateraAlternates = new Dictionary<string, string>
             {
                 { "it", $"{baseUrl}/ncc-matera" },
-                { "en", $"{baseUrl}/ncc-matera?culture=en" },
+                { "en", $"{baseUrl}/en/ncc-matera" },
                 { "x-default", $"{baseUrl}/ncc-matera" }
             };
             urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/ncc-matera", "weekly", "0.9", nccMateraAlternates));
-            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/ncc-matera?culture=en", "weekly", "0.9", nccMateraAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en/ncc-matera", "weekly", "0.9", nccMateraAlternates));
+
+            // 7. NCC Bari
+            var nccBariAlternates = new Dictionary<string, string>
+            {
+                { "it", $"{baseUrl}/ncc-bari" },
+                { "en", $"{baseUrl}/en/ncc-bari" },
+                { "x-default", $"{baseUrl}/ncc-bari" }
+            };
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/ncc-bari", "weekly", "0.9", nccBariAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en/ncc-bari", "weekly", "0.9", nccBariAlternates));
+
+            // 8. NCC Basilicata
+            var nccBasilicataAlternates = new Dictionary<string, string>
+            {
+                { "it", $"{baseUrl}/ncc-basilicata" },
+                { "en", $"{baseUrl}/en/ncc-basilicata" },
+                { "x-default", $"{baseUrl}/ncc-basilicata" }
+            };
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/ncc-basilicata", "weekly", "0.9", nccBasilicataAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en/ncc-basilicata", "weekly", "0.9", nccBasilicataAlternates));
+
+            // 9. NCC Puglia
+            var nccPugliaAlternates = new Dictionary<string, string>
+            {
+                { "it", $"{baseUrl}/ncc-puglia" },
+                { "en", $"{baseUrl}/en/ncc-puglia" },
+                { "x-default", $"{baseUrl}/ncc-puglia" }
+            };
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/ncc-puglia", "weekly", "0.9", nccPugliaAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en/ncc-puglia", "weekly", "0.9", nccPugliaAlternates));
+
+            // 10. Transfer Bari-Matera
+            var transferAlternates = new Dictionary<string, string>
+            {
+                { "it", $"{baseUrl}/transfer-aeroporto-bari-matera" },
+                { "en", $"{baseUrl}/en/transfer-bari-airport-matera" },
+                { "x-default", $"{baseUrl}/transfer-aeroporto-bari-matera" }
+            };
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/transfer-aeroporto-bari-matera", "weekly", "0.95", transferAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en/transfer-bari-airport-matera", "weekly", "0.95", transferAlternates));
+
+            // 11. Services
+            var servicesAlternates = new Dictionary<string, string>
+            {
+                { "it", $"{baseUrl}/servizi" },
+                { "en", $"{baseUrl}/en/services" },
+                { "x-default", $"{baseUrl}/servizi" }
+            };
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/servizi", "weekly", "0.8", servicesAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en/services", "weekly", "0.8", servicesAlternates));
+
+            // 12. Contact
+            var contactAlternates = new Dictionary<string, string>
+            {
+                { "it", $"{baseUrl}/contatti" },
+                { "en", $"{baseUrl}/en/contact" },
+                { "x-default", $"{baseUrl}/contatti" }
+            };
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/contatti", "weekly", "0.85", contactAlternates));
+            urlset.Add(CreateUrlElement(ns, xhtml, $"{baseUrl}/en/contact", "weekly", "0.85", contactAlternates));
 
             var doc = new XDocument(new XDeclaration("1.0", "utf-8", "yes"), urlset);
 
@@ -355,6 +559,12 @@ namespace LiaNcc.FE.Controllers
             }
 
             return urlElement;
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
 }

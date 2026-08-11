@@ -1,0 +1,415 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@model HomeViewModel
+@{
+    var currentCulture = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName;
+    var metaTitle = Model?.Page?.MetaTitle;
+    var metaDescription = Model?.Page?.MetaDescription;
+
+    if (currentCulture == "en")
+    {
+        ViewData["Title"] = !string.IsNullOrWhiteSpace(metaTitle) ? metaTitle : "Bari Airport to Matera Transfer | Private Chauffeur | LIA NCC";
+        ViewData["MetaDescription"] = !string.IsNullOrWhiteSpace(metaDescription) ? metaDescription : "Book a private transfer from Bari Airport to Matera with a professional chauffeur. Reliable flight tracking, meet and greet, and high-quality Mercedes cars.";
+    }
+    else
+    {
+        ViewData["Title"] = !string.IsNullOrWhiteSpace(metaTitle) ? metaTitle : "Transfer Aeroporto Bari Matera | NCC Privato | LIA NCC";
+        ViewData["MetaDescription"] = !string.IsNullOrWhiteSpace(metaDescription) ? metaDescription : "Transfer privato Aeroporto di Bari - Matera con autista NCC. Pick-up programmato, vetture Mercedes, spazio bagagli e servizio anche Matera - Bari. Preventivo rapido.";
+    }
+    Layout = "_Layout";
+}
+
+<!-- Hero Section -->
+<section class="relative h-[60vh] flex items-center justify-center text-center px-6 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img alt="@(currentCulture == "en" ? "Bari Airport to Matera Transfer - Lia NCC" : "Transfer Aeroporto Bari Matera - Lia NCC")" class="w-full h-full object-cover cinematic-img" src="https://www.liancc.it/LiaNccFiles/hero.png" />
+        <div class="absolute inset-0 hero-mask"></div>
+    </div>
+    <div class="relative z-10 max-w-5xl">
+        <span class="font-bold text-primary tracking-[0.4em] uppercase text-xs mb-6 block">@(currentCulture == "en" ? "POPULAR ROUTE" : "TRATTA PIÙ RICHIESTA")</span>
+        <h1 class="text-4xl md:text-6xl font-medium text-white mb-8 tracking-tight uppercase" style="letter-spacing: 3px;">
+            @(currentCulture == "en" ? "Bari Airport to Matera Chauffeur Transfer" : "Transfer Aeroporto Bari - Matera con Autista Privato")
+        </h1>
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+            <button class="bg-[#D4AF37] text-black px-10 py-5 font-bold uppercase text-xs tracking-widest hover:scale-105 transition-transform" onclick="document.getElementById('booking-form').scrollIntoView({behavior: 'smooth'})">
+                @(currentCulture == "en" ? "Book Transfer Now" : "Prenota Ora il Transfer")
+            </button>
+            <a class="btn-secondary !text-xs !py-5 !px-10" href="/">
+                @(currentCulture == "en" ? "Back to Home Page" : "Torna alla Home Page")
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Content Section -->
+<section class="py-24 px-6 md:px-16 bg-black text-gray-300 font-light text-[15px] leading-relaxed">
+    <div class="w-full max-w-5xl mx-auto space-y-16">
+
+        @if (currentCulture == "en")
+        {
+            <div class="space-y-6">
+                <h2 class="text-3xl font-semibold text-white uppercase tracking-wider">Premium Bari Airport (BRI) to Matera Private Transfer</h2>
+                <div class="w-24 h-1 bg-[#D4AF37] mb-8"></div>
+                <p>
+                    Are you looking for a direct, safe, and exclusive connection between <strong>Bari Karol Wojtyła Airport (BRI)</strong> and <strong>Matera</strong>? LIA NCC organizes high-quality private transfers designed around your airline flight times, passenger count, and luggage requirements, utilizing prestigious Mercedes-Benz sedans and multi-passenger vans.
+                </p>
+                <p>
+                    By choosing our <strong>transfer aeroporto Bari</strong> service, you enjoy a stress-free travel experience. No need to worry about bus timetables, complex train routing, or finding local taxis upon landing. Your private chauffeur takes care of everything from luggage assistance to regional navigation.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">From Bari Airport to Matera</h3>
+                    <p>
+                        Your chauffeur will be situated directly in the airport arrivals terminal hall, holding a custom nameboard. We track all incoming flights in real-time, ensuring that if your flight arrives early or is delayed, your driver will be waiting right on time.
+                    </p>
+                    <p>
+                        From the airport exit, you will be escorted immediately to your premium vehicle, reaching the historic Sassi of Matera in approximately 50 to 60 minutes in absolute comfort.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">From Matera to Bari Airport</h3>
+                    <p>
+                        For your return trip, our chauffeur will collect you directly from your hotel, apartment, or preferred meeting point in Matera, ensuring a punctual and smooth transfer to Bari Airport in time for your flight check-in.
+                    </p>
+                    <p>
+                        We coordinate with you on luggage count and departure times to guarantee perfect scheduling.
+                    </p>
+                </div>
+            </div>
+
+            <div class="space-y-6 pt-8">
+                <h3 class="text-2xl font-semibold text-white uppercase tracking-wider">Our Easy Booking Process</h3>
+                <div class="w-16 h-0.5 bg-[#D4AF37] mb-6"></div>
+                <ol class="list-decimal space-y-4 pl-6">
+                    <li>
+                        <strong>Submit Details:</strong> Fill out the request form below with date, flight number, passenger count, and hotel address.
+                    </li>
+                    <li>
+                        <strong>Receive Quote:</strong> We will provide a transparent, all-inclusive upfront quote with no hidden surprises.
+                    </li>
+                    <li>
+                        <strong>Confirm & Relax:</strong> Once confirmed, your chauffeur will be secured, and we handle the rest of your travel logistics.
+                    </li>
+                </ol>
+            </div>
+        }
+        else
+        {
+            <div class="space-y-6">
+                <h2 class="text-3xl font-semibold text-white uppercase tracking-wider">Transfer Aeroporto Bari - Matera con Autista Privato</h2>
+                <div class="w-24 h-1 bg-[#D4AF37] mb-8"></div>
+                <p>
+                    Il collegamento tra l'<strong>Aeroporto di Bari Karol Wojtyła (BRI)</strong> e <strong>Matera</strong> è una delle tratte di noleggio con conducente più richieste. LIA NCC organizza trasferimenti privati diretti e programmati in base all'orario esatto del vostro volo, al numero di passeggeri e ai bagagli, mettendo a vostra disposizione eleganti vetture Mercedes-Benz.
+                </p>
+                <p>
+                    Prenotando il nostro servizio di <strong>transfer aeroporto Bari</strong>, potrete viaggiare in totale serenità evitando i tempi d'attesa dei mezzi pubblici locali o le code dei taxi aeroportuali. Il conducente professionista si farà carico di tutto il vostro tragitto, accogliendovi agli arrivi e assistendovi con i bagagli.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">Dall'Aeroporto di Bari a Matera</h3>
+                    <p>
+                        Al vostro arrivo all'Aeroporto di Bari, troverete il vostro autista pronto ad accogliervi direttamente nell'area arrivi con un cartello a vostro nome. Grazie al monitoraggio dei voli in tempo reale, la nostra presenza è garantita anche in caso di ritardi.
+                    </p>
+                    <p>
+                        Il trasferimento verso i Sassi di Matera o qualsiasi altra sistemazione alberghiera richiede circa 50-60 minuti di viaggio in totale comfort e climatizzazione.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">Da Matera all'Aeroporto di Bari</h3>
+                    <p>
+                        Per il viaggio di ritorno, l'autista vi accoglierà presso la hall del vostro albergo, B&B o residenza a Matera all'orario concordato, assicurando un tragitto puntuale e sicuro fino ai terminal delle partenze di Bari.
+                    </p>
+                    <p>
+                        Pianifichiamo insieme l'orario di pick-up ottimale in base all'orario del volo per evitare qualsiasi fretta.
+                    </p>
+                </div>
+            </div>
+
+            <div class="space-y-6 pt-8">
+                <h3 class="text-2xl font-semibold text-white uppercase tracking-wider">Come Richiedere la Prenotazione</h3>
+                <div class="w-16 h-0.5 bg-[#D4AF37] mb-6"></div>
+                <p>Il nostro processo di prenotazione e preventivo è estremamente rapido:</p>
+                <ul class="list-none space-y-4 pl-4">
+                    <li class="flex items-start gap-3">
+                        <span class="text-[#D4AF37] mt-1.5 w-1.5 h-1.5 bg-[#D4AF37] shrink-0"></span>
+                        <div><strong>Compila il Form:</strong> Indica i dettagli del viaggio, la data del servizio, e l'orario previsto di sbarco.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-[#D4AF37] mt-1.5 w-1.5 h-1.5 bg-[#D4AF37] shrink-0"></span>
+                        <div><strong>Ricevi il Preventivo:</strong> Ti invieremo una quotazione chiara comprensiva di tutti i costi di transito.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-[#D4AF37] mt-1.5 w-1.5 h-1.5 bg-[#D4AF37] shrink-0"></span>
+                        <div><strong>Conferma:</strong> Una volta confermato, il servizio è bloccato e il conducente sarà pronto ad accoglierti.</div>
+                    </li>
+                </ul>
+            </div>
+        }
+
+    </div>
+</section>
+
+<!-- Booking Form Section -->
+<section class="py-32 px-6 md:px-16 bg-[#0a0a0a]" id="booking-form">
+    <div class="w-full max-w-7xl mx-auto">
+        <div class="mb-12 text-center max-w-3xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-semibold text-white mb-4 section-title text-[24px] font-medium">@(currentCulture == "en" ? "Request a Private Quote" : "Richiesta Preventivo NCC")</h2>
+            <div class="w-24 h-1 bg-[#D4AF37] mx-auto mb-6"></div>
+            <p class="text-gray-400 font-light text-lg text-[15px]">@(currentCulture == "en" ? "Enter your details to receive an instant premium quotation for your transfer or tour." : "Compila il modulo per ricevere un preventivo personalizzato per il tuo trasferimento o tour privato.")</p>
+        </div>
+        <div class="charcoal-border bg-[#050505] p-8 md:p-20 relative w-full max-w-4xl mx-auto">
+            <form id="form-booking" class="space-y-10">
+                @Html.AntiForgeryToken()
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-2">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["FullName"]</label>
+                        <input name="FullName" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all placeholder-gray-500" placeholder="@Localizer["SampleName"]" type="text" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["Email"]</label>
+                        <input name="Email" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all placeholder-gray-500" placeholder="@Localizer["SampleEmail"]" type="email" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-2 flex flex-col">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["Phone"] <span class="text-gray-500 normal-case tracking-normal">@Localizer["Optional"]</span></label>
+                        <input name="Phone" type="tel" placeholder="+39 333 1234567" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] text-white placeholder-gray-500 py-4 font-light text-[15px] focus:ring-0 focus:border-[#D4AF37] transition-colors" />
+                    </div>
+                    <div class="space-y-2 relative flex flex-col z-0">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["ServiceDate"]</label>
+                        <input type="text" name="ServiceDateStr" id="custom-date-picker" placeholder="@Localizer["DatePlaceholder"]" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all cursor-pointer outline-none placeholder-gray-500" />
+                        <span class="material-symbols-outlined absolute right-0 bottom-4 text-gray-500 pointer-events-none">calendar_today</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-10">
+                    <div class="space-y-2 relative flex flex-col w-full z-50" id="service-dropdown-container">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["ServiceType"]</label>
+
+                        <select id="desktop-service-select" class="hidden md:block w-full truncate bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-gray-500 py-4 pr-10 font-light text-[15px] transition-all cursor-pointer outline-none appearance-none !bg-none" style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none !important; color-scheme: dark;">
+                            <option class="bg-black text-gray-500" value="" hidden selected>@Localizer["SelectService"]</option>
+                            @if (Model?.Services != null)
+                            {
+                                @foreach (var service in Model.Services)
+                                {
+                                    <option class="bg-black text-[#D4AF37]" value="@service.Id">@service.Name</option>
+                                }
+                            }
+                        </select>
+                        <span class="hidden md:block material-symbols-outlined absolute right-0 bottom-4 text-[#D4AF37] pointer-events-none">expand_more</span>
+
+                        <div class="block md:hidden relative w-full">
+                            <input type="hidden" id="mobile-service-input" />
+                            <div id="service-btn" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] py-4 pr-10 text-gray-500 font-light text-[15px] cursor-pointer flex justify-between items-center outline-none">
+                                <span id="service-text" class="truncate text-gray-500">@Localizer["SelectService"]</span>
+                                <span class="material-symbols-outlined absolute right-0 bottom-4 text-[#D4AF37] pointer-events-none">expand_more</span>
+                            </div>
+
+                            <ul id="service-menu" class="hidden absolute top-[100%] left-0 w-full bg-[#050505] border border-[#1A1A1A] shadow-2xl m-0 p-0 list-none max-h-64 overflow-y-auto">
+                                @if (Model?.Services != null)
+                                {
+                                    @foreach (var service in Model.Services)
+                                    {
+                                        <li class="px-4 py-4 text-white hover:bg-[#D4AF37] hover:text-black cursor-pointer transition-colors text-[15px] font-light border-b border-[#1A1A1A]" data-value="@service.Id">@service.Name</li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["SpecialRequests"] <span class="text-gray-500 normal-case tracking-normal">@Localizer["Optional"]</span></label>
+                    <textarea name="Message" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all resize-none placeholder-gray-500" placeholder="@Localizer["AdditionalDetails"]" rows="3"></textarea>
+                </div>
+
+                <button class="w-full py-6 bg-[#D4AF37] text-black font-bold uppercase text-[12px] tracking-[0.2em] hover:bg-[#E5C158] transition-all mt-8 flex items-center justify-center" type="submit">
+                    @Localizer["SendBookingRequest"]
+                </button>
+                <div id="booking-message" class="hidden mt-4 p-4 text-center font-bold"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const locSelectService = `@Localizer["SelectService"]`;
+        const locServiceSelected = `@Localizer["SelectedService"]`;
+        const locErrSelectService = `@Localizer["SelectedServiceInfo"]`;
+        const locSending = `@Localizer["Sending"]`;
+        const locSuccess = `@Localizer["RequestSuccess"]`;
+        const locSuccessMsg = `@Localizer["MessageSuccess"]`;
+        const locError = `@Localizer["GenericError"]`;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('custom-date-picker');
+            if (dateInput) {
+                flatpickr(dateInput, {
+                    locale: "it",
+                    dateFormat: "d/m/Y",
+                    minDate: "today",
+                    disableMobile: true
+                });
+            }
+
+            const desktopServiceSelect = document.getElementById('desktop-service-select');
+            if (desktopServiceSelect) {
+                desktopServiceSelect.addEventListener('change', function() {
+                    this.classList.remove('text-gray-500');
+                    this.classList.add('text-white');
+                });
+            }
+
+            const serviceBtn = document.getElementById('service-btn');
+            const serviceMenu = document.getElementById('service-menu');
+            const serviceText = document.getElementById('service-text');
+            const mobileInput = document.getElementById('mobile-service-input');
+
+            if (serviceBtn && serviceMenu) {
+                const serviceOptions = serviceMenu.querySelectorAll('li');
+
+                serviceBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    serviceMenu.classList.toggle('hidden');
+                });
+
+                serviceOptions.forEach(option => {
+                    option.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        mobileInput.value = this.getAttribute('data-value');
+                        serviceText.innerText = this.innerText;
+                        serviceText.classList.remove('text-gray-500');
+                        serviceText.classList.add('text-white');
+                        serviceMenu.classList.add('hidden');
+                    });
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!serviceBtn.contains(e.target) && !serviceMenu.contains(e.target)) {
+                        serviceMenu.classList.add('hidden');
+                    }
+                });
+            }
+
+            function clearHomeBookingForm() {
+                const form = document.getElementById('form-booking');
+                if (form) form.reset();
+                if (dateInput && dateInput._flatpickr) dateInput._flatpickr.clear();
+
+                if (desktopServiceSelect) {
+                    desktopServiceSelect.selectedIndex = 0;
+                    desktopServiceSelect.classList.remove('text-white');
+                    desktopServiceSelect.classList.add('text-gray-500');
+                }
+                if (serviceText && mobileInput) {
+                    serviceText.innerText = locSelectService;
+                    serviceText.classList.remove('text-white');
+                    serviceText.classList.add('text-gray-500');
+                    mobileInput.value = "";
+                }
+            }
+
+            const bookingForm = document.getElementById('form-booking');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+
+                    const isDesktop = window.innerWidth >= 768;
+                    const finalServiceValue = isDesktop ? desktopServiceSelect.value : mobileInput.value;
+
+                    if (!finalServiceValue) {
+                        alert(locErrSelectService);
+                        return;
+                    }
+
+                    const messageDiv = document.getElementById('booking-message');
+                    messageDiv.classList.add('hidden');
+
+                    const submitBtn = bookingForm.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn.innerHTML;
+
+                    submitBtn.innerHTML = `<svg class="animate-spin inline-block mr-2 h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> ${locSending}`;
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+
+                    const formData = new FormData(bookingForm);
+                    const params = new URLSearchParams();
+
+                    params.append('SourcePage', 'Bari Airport Matera Transfer Landing Page');
+                    params.append('FullName', formData.get('FullName'));
+                    params.append('Email', formData.get('Email'));
+
+                    const phone = formData.get('Phone');
+                    if (phone && phone.trim() !== '') params.append('Phone', phone);
+
+                    const message = formData.get('Message');
+                    if (message && message.trim() !== '') params.append('Message', message);
+
+                    if (finalServiceValue) {
+                        params.append('ServiceTypeId', finalServiceValue);
+                    }
+
+                    const dateStr = formData.get('ServiceDateStr');
+                    if (dateStr && dateStr.trim() !== '') {
+                        const parts = dateStr.split('/');
+                        if (parts.length === 3) params.append('ServiceDate', `${parts[2]}-${parts[1]}-${parts[0]}T00:00:00`);
+                    }
+
+                    const token = formData.get('__RequestVerificationToken');
+                    if (token) params.append('__RequestVerificationToken', token);
+
+                    try {
+                        const response = await fetch('/Bookings/Create', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: params.toString()
+                        });
+
+                        let result = {};
+                        try {
+                            result = await response.json();
+                        } catch (jsonError) {
+                            result = { success: response.ok, message: locSuccess };
+                        }
+
+                        if (response.ok) {
+                            messageDiv.textContent = result.message || locSuccess;
+                            messageDiv.classList.remove('hidden', 'text-red-500');
+                            messageDiv.classList.add('text-green-500');
+
+                            clearHomeBookingForm();
+
+                            submitBtn.classList.add('hidden');
+
+                            setTimeout(() => {
+                                messageDiv.classList.add('hidden');
+                                messageDiv.textContent = '';
+                                submitBtn.innerHTML = originalBtnText;
+                                submitBtn.disabled = false;
+                                submitBtn.classList.remove('hidden', 'opacity-80', 'cursor-not-allowed');
+                            }, 5000);
+                        } else {
+                            throw new Error(result.message || 'Errore server');
+                        }
+                    } catch (error) {
+                        messageDiv.textContent = locError;
+                        messageDiv.classList.remove('hidden', 'text-green-500');
+                        messageDiv.classList.add('text-red-500');
+
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('hidden', 'opacity-80', 'cursor-not-allowed');
+                    }
+                });
+            }
+        });
+    </script>
+}

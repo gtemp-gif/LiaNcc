@@ -1,0 +1,379 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@model HomeViewModel
+@{
+    var currentCulture = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName;
+    var metaTitle = Model?.Page?.MetaTitle;
+    var metaDescription = Model?.Page?.MetaDescription;
+
+    if (currentCulture == "en")
+    {
+        ViewData["Title"] = !string.IsNullOrWhiteSpace(metaTitle) ? metaTitle : "NCC Basilicata | Chauffeur, Private Driver & Transfers | LIA NCC";
+        ViewData["MetaDescription"] = !string.IsNullOrWhiteSpace(metaDescription) ? metaDescription : "Book premium chauffeur services in Basilicata. Airport transfers, executive travel, and private sightseeing tours in Matera, Potenza, and Puglia.";
+    }
+    else
+    {
+        ViewData["Title"] = !string.IsNullOrWhiteSpace(metaTitle) ? metaTitle : "NCC Basilicata | Transfer, Autista Privato e Tour | LIA NCC";
+        ViewData["MetaDescription"] = !string.IsNullOrWhiteSpace(metaDescription) ? metaDescription : "NCC in Basilicata per transfer, aeroporti, viaggi business e tour privati. Autista professionale, flotta Mercedes e collegamenti con Matera, Bari e Puglia.";
+    }
+    Layout = "_Layout";
+}
+
+<!-- Hero Section -->
+<section class="relative h-[60vh] flex items-center justify-center text-center px-6 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img alt="@(currentCulture == "en" ? "Exclusive Chauffeur Basilicata - Lia NCC" : "Servizio Autista Privato NCC Basilicata - Lia NCC")" class="w-full h-full object-cover cinematic-img" src="https://www.liancc.it/LiaNccFiles/hero.png" />
+        <div class="absolute inset-0 hero-mask"></div>
+    </div>
+    <div class="relative z-10 max-w-5xl">
+        <span class="font-bold text-primary tracking-[0.4em] uppercase text-xs mb-6 block">@(currentCulture == "en" ? "REGIONAL SERVICE BASILICATA" : "SERVIZIO REGIONALE BASILICATA")</span>
+        <h1 class="text-4xl md:text-6xl font-medium text-white mb-8 tracking-tight uppercase" style="letter-spacing: 3px;">
+            @(currentCulture == "en" ? "NCC BASILICATA – Executive Private Driver & Tours" : "NCC BASILICATA – Transfer Privati e Autista Professionista")
+        </h1>
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+            <button class="bg-[#D4AF37] text-black px-10 py-5 font-bold uppercase text-xs tracking-widest hover:scale-105 transition-transform" onclick="document.getElementById('booking-form').scrollIntoView({behavior: 'smooth'})">
+                @(currentCulture == "en" ? "Book Driver Now" : "Prenota Ora Autista")
+            </button>
+            <a class="btn-secondary !text-xs !py-5 !px-10" href="/">
+                @(currentCulture == "en" ? "Back to Home Page" : "Torna alla Home Page")
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Content Section -->
+<section class="py-24 px-6 md:px-16 bg-black text-gray-300 font-light text-[15px] leading-relaxed">
+    <div class="w-full max-w-5xl mx-auto space-y-16">
+
+        @if (currentCulture == "en")
+        {
+            <div class="space-y-6">
+                <h2 class="text-3xl font-semibold text-white uppercase tracking-wider">NCC Basilicata: Private Transfers and Professional Driver Services</h2>
+                <div class="w-24 h-1 bg-[#D4AF37] mb-8"></div>
+                <p>
+                    LIA NCC operates primarily between Basilicata and Puglia, offering outstanding <strong>NCC Basilicata</strong> services for executive transfers, airport connections, corporate travels, and custom sightseeing tours. We serve the entire region, helping you reach both the majestic regional capital and the most isolated, authentic villages in total comfort, safety, and elegance.
+                </p>
+                <p>
+                    Our professional <strong>autista privato</strong> is highly experienced and possesses complete knowledge of the Lucanian landscape, ensuring a smooth and serene journey. From Matera to Potenza, from Grassano to Maratea, we design each transport service around your strict preferences and timelines.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">Discover the Wonders of Basilicata</h3>
+                    <p>
+                        Basilicata is a region of extraordinary beauty, offering ancient ruins, spectacular mountains, and rich historical heritage. We organize premium private tours to the most popular Lucanian destinations:
+                    </p>
+                    <p>
+                        Experience the magical atmosphere of <strong>Matera</strong>, explore our native <strong>Grassano</strong>, visit the medieval castles of Miglionico and Grottole, discover the abandoned ghost town of Craco, or head to the stunning coast of Maratea and the dramatic peaks of the Dolomiti Lucane.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">Airport and Regional Connections</h3>
+                    <p>
+                        Whether you need a transfer to the Bari Karol Wojtyła Airport, Brindisi Airport, or local train stations, LIA NCC offers a dedicated service with fixed upfront pricing. We handle everything from corporate meetings to family holidays.
+                    </p>
+                    <p>
+                        Our luxurious Mercedes-Benz sedans and large multi-passenger vans are always at your disposal, with elegant professional drivers ready to assist with luggage and support your travel logistics.
+                    </p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="space-y-6">
+                <h2 class="text-3xl font-semibold text-white uppercase tracking-wider">NCC Basilicata: Transfer Privati e Autista Professionale</h2>
+                <div class="w-24 h-1 bg-[#D4AF37] mb-8"></div>
+                <p>
+                    LIA NCC opera principalmente tra la Basilicata e la Puglia, offrendo servizi di noleggio con conducente <strong>NCC Basilicata</strong> per spostamenti d'affari, viaggi di piacere, collegamenti aeroportuali e tour personalizzati. Garantiamo una copertura capillare su tutto il territorio lucano, permettendovi di raggiungere le vostre destinazioni preferite a bordo di vetture Mercedes di alto livello, con la guida di autisti professionisti.
+                </p>
+                <p>
+                    Che si tratti di un transfer di lavoro a Potenza, di un soggiorno romantico nei Sassi di Matera o di un'escursione tra i borghi storici dell'entroterra, il nostro <strong>autista privato</strong> garantisce flessibilità di orari, riservatezza e tariffe fisse concordate in anticipo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8">
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">Servizi NCC nelle Principali Destinazioni Lucane</h3>
+                    <p>
+                        La Basilicata offre percorsi turistici straordinari e borghi ricchi di storia. Con i nostri tour privati potrete esplorare in tutta tranquillità:
+                    </p>
+                    <p>
+                        La celebre città di <strong>Matera</strong>, i borghi di <strong>Grassano</strong>, Grottole e Miglionico, la suggestiva e misteriosa Craco, Pisticci, Aliano (luogo d'ispirazione per Carlo Levi), fino a raggiungere le vette spettacolari delle Dolomiti Lucane o le acque cristalline di Maratea.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white uppercase tracking-wider text-primary">Collegamenti con Aeroporti e Stazioni</h3>
+                    <p>
+                        Colleghiamo comodamente ogni comune della Basilicata con l'Aeroporto di Bari Karol Wojtyła, l'Aeroporto di Brindisi e le principali stazioni ferroviarie limitrofe. Offriamo un servizio di accoglienza personalizzato e assistenza bagagli.
+                    </p>
+                    <p>
+                        La nostra flotta dispone di vetture ideali per viaggi singoli, di coppia o per trasferimenti di piccoli gruppi in minivan Classe V.
+                    </p>
+                </div>
+            </div>
+        }
+
+    </div>
+</section>
+
+<!-- Booking Form Section -->
+<section class="py-32 px-6 md:px-16 bg-[#0a0a0a]" id="booking-form">
+    <div class="w-full max-w-7xl mx-auto">
+        <div class="mb-12 text-center max-w-3xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-semibold text-white mb-4 section-title text-[24px] font-medium">@(currentCulture == "en" ? "Request a Private Quote" : "Richiesta Preventivo NCC")</h2>
+            <div class="w-24 h-1 bg-[#D4AF37] mx-auto mb-6"></div>
+            <p class="text-gray-400 font-light text-lg text-[15px]">@(currentCulture == "en" ? "Enter your details to receive an instant premium quotation for your transfer or tour." : "Compila il modulo per ricevere un preventivo personalizzato per il tuo trasferimento o tour privato.")</p>
+        </div>
+        <div class="charcoal-border bg-[#050505] p-8 md:p-20 relative w-full max-w-4xl mx-auto">
+            <form id="form-booking" class="space-y-10">
+                @Html.AntiForgeryToken()
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-2">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["FullName"]</label>
+                        <input name="FullName" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all placeholder-gray-500" placeholder="@Localizer["SampleName"]" type="text" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["Email"]</label>
+                        <input name="Email" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all placeholder-gray-500" placeholder="@Localizer["SampleEmail"]" type="email" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-2 flex flex-col">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["Phone"] <span class="text-gray-500 normal-case tracking-normal">@Localizer["Optional"]</span></label>
+                        <input name="Phone" type="tel" placeholder="+39 333 1234567" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] text-white placeholder-gray-500 py-4 font-light text-[15px] focus:ring-0 focus:border-[#D4AF37] transition-colors" />
+                    </div>
+                    <div class="space-y-2 relative flex flex-col z-0">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["ServiceDate"]</label>
+                        <input type="text" name="ServiceDateStr" id="custom-date-picker" placeholder="@Localizer["DatePlaceholder"]" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all cursor-pointer outline-none placeholder-gray-500" />
+                        <span class="material-symbols-outlined absolute right-0 bottom-4 text-gray-500 pointer-events-none">calendar_today</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-10">
+                    <div class="space-y-2 relative flex flex-col w-full z-50" id="service-dropdown-container">
+                        <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["ServiceType"]</label>
+
+                        <select id="desktop-service-select" class="hidden md:block w-full truncate bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-gray-500 py-4 pr-10 font-light text-[15px] transition-all cursor-pointer outline-none appearance-none !bg-none" style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none !important; color-scheme: dark;">
+                            <option class="bg-black text-gray-500" value="" hidden selected>@Localizer["SelectService"]</option>
+                            @if (Model?.Services != null)
+                            {
+                                @foreach (var service in Model.Services)
+                                {
+                                    <option class="bg-black text-[#D4AF37]" value="@service.Id">@service.Name</option>
+                                }
+                            }
+                        </select>
+                        <span class="hidden md:block material-symbols-outlined absolute right-0 bottom-4 text-[#D4AF37] pointer-events-none">expand_more</span>
+
+                        <div class="block md:hidden relative w-full">
+                            <input type="hidden" id="mobile-service-input" />
+                            <div id="service-btn" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] py-4 pr-10 text-gray-500 font-light text-[15px] cursor-pointer flex justify-between items-center outline-none">
+                                <span id="service-text" class="truncate text-gray-500">@Localizer["SelectService"]</span>
+                                <span class="material-symbols-outlined absolute right-0 bottom-4 text-[#D4AF37] pointer-events-none">expand_more</span>
+                            </div>
+
+                            <ul id="service-menu" class="hidden absolute top-[100%] left-0 w-full bg-[#050505] border border-[#1A1A1A] shadow-2xl m-0 p-0 list-none max-h-64 overflow-y-auto">
+                                @if (Model?.Services != null)
+                                {
+                                    @foreach (var service in Model.Services)
+                                    {
+                                        <li class="px-4 py-4 text-white hover:bg-[#D4AF37] hover:text-black cursor-pointer transition-colors text-[15px] font-light border-b border-[#1A1A1A]" data-value="@service.Id">@service.Name</li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["SpecialRequests"] <span class="text-gray-500 normal-case tracking-normal">@Localizer["Optional"]</span></label>
+                    <textarea name="Message" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-4 font-light text-[15px] transition-all resize-none placeholder-gray-500" placeholder="@Localizer["AdditionalDetails"]" rows="3"></textarea>
+                </div>
+
+                <button class="w-full py-6 bg-[#D4AF37] text-black font-bold uppercase text-[12px] tracking-[0.2em] hover:bg-[#E5C158] transition-all mt-8 flex items-center justify-center" type="submit">
+                    @Localizer["SendBookingRequest"]
+                </button>
+                <div id="booking-message" class="hidden mt-4 p-4 text-center font-bold"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const locSelectService = `@Localizer["SelectService"]`;
+        const locServiceSelected = `@Localizer["SelectedService"]`;
+        const locErrSelectService = `@Localizer["SelectedServiceInfo"]`;
+        const locSending = `@Localizer["Sending"]`;
+        const locSuccess = `@Localizer["RequestSuccess"]`;
+        const locSuccessMsg = `@Localizer["MessageSuccess"]`;
+        const locError = `@Localizer["GenericError"]`;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('custom-date-picker');
+            if (dateInput) {
+                flatpickr(dateInput, {
+                    locale: "it",
+                    dateFormat: "d/m/Y",
+                    minDate: "today",
+                    disableMobile: true
+                });
+            }
+
+            const desktopServiceSelect = document.getElementById('desktop-service-select');
+            if (desktopServiceSelect) {
+                desktopServiceSelect.addEventListener('change', function() {
+                    this.classList.remove('text-gray-500');
+                    this.classList.add('text-white');
+                });
+            }
+
+            const serviceBtn = document.getElementById('service-btn');
+            const serviceMenu = document.getElementById('service-menu');
+            const serviceText = document.getElementById('service-text');
+            const mobileInput = document.getElementById('mobile-service-input');
+
+            if (serviceBtn && serviceMenu) {
+                const serviceOptions = serviceMenu.querySelectorAll('li');
+
+                serviceBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    serviceMenu.classList.toggle('hidden');
+                });
+
+                serviceOptions.forEach(option => {
+                    option.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        mobileInput.value = this.getAttribute('data-value');
+                        serviceText.innerText = this.innerText;
+                        serviceText.classList.remove('text-gray-500');
+                        serviceText.classList.add('text-white');
+                        serviceMenu.classList.add('hidden');
+                    });
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!serviceBtn.contains(e.target) && !serviceMenu.contains(e.target)) {
+                        serviceMenu.classList.add('hidden');
+                    }
+                });
+            }
+
+            function clearHomeBookingForm() {
+                const form = document.getElementById('form-booking');
+                if (form) form.reset();
+                if (dateInput && dateInput._flatpickr) dateInput._flatpickr.clear();
+
+                if (desktopServiceSelect) {
+                    desktopServiceSelect.selectedIndex = 0;
+                    desktopServiceSelect.classList.remove('text-white');
+                    desktopServiceSelect.classList.add('text-gray-500');
+                }
+                if (serviceText && mobileInput) {
+                    serviceText.innerText = locSelectService;
+                    serviceText.classList.remove('text-white');
+                    serviceText.classList.add('text-gray-500');
+                    mobileInput.value = "";
+                }
+            }
+
+            const bookingForm = document.getElementById('form-booking');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+
+                    const isDesktop = window.innerWidth >= 768;
+                    const finalServiceValue = isDesktop ? desktopServiceSelect.value : mobileInput.value;
+
+                    if (!finalServiceValue) {
+                        alert(locErrSelectService);
+                        return;
+                    }
+
+                    const messageDiv = document.getElementById('booking-message');
+                    messageDiv.classList.add('hidden');
+
+                    const submitBtn = bookingForm.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn.innerHTML;
+
+                    submitBtn.innerHTML = `<svg class="animate-spin inline-block mr-2 h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> ${locSending}`;
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+
+                    const formData = new FormData(bookingForm);
+                    const params = new URLSearchParams();
+
+                    params.append('SourcePage', 'NCC Basilicata Landing Page');
+                    params.append('FullName', formData.get('FullName'));
+                    params.append('Email', formData.get('Email'));
+
+                    const phone = formData.get('Phone');
+                    if (phone && phone.trim() !== '') params.append('Phone', phone);
+
+                    const message = formData.get('Message');
+                    if (message && message.trim() !== '') params.append('Message', message);
+
+                    if (finalServiceValue) {
+                        params.append('ServiceTypeId', finalServiceValue);
+                    }
+
+                    const dateStr = formData.get('ServiceDateStr');
+                    if (dateStr && dateStr.trim() !== '') {
+                        const parts = dateStr.split('/');
+                        if (parts.length === 3) params.append('ServiceDate', `${parts[2]}-${parts[1]}-${parts[0]}T00:00:00`);
+                    }
+
+                    const token = formData.get('__RequestVerificationToken');
+                    if (token) params.append('__RequestVerificationToken', token);
+
+                    try {
+                        const response = await fetch('/Bookings/Create', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: params.toString()
+                        });
+
+                        let result = {};
+                        try {
+                            result = await response.json();
+                        } catch (jsonError) {
+                            result = { success: response.ok, message: locSuccess };
+                        }
+
+                        if (response.ok) {
+                            messageDiv.textContent = result.message || locSuccess;
+                            messageDiv.classList.remove('hidden', 'text-red-500');
+                            messageDiv.classList.add('text-green-500');
+
+                            clearHomeBookingForm();
+
+                            submitBtn.classList.add('hidden');
+
+                            setTimeout(() => {
+                                messageDiv.classList.add('hidden');
+                                messageDiv.textContent = '';
+                                submitBtn.innerHTML = originalBtnText;
+                                submitBtn.disabled = false;
+                                submitBtn.classList.remove('hidden', 'opacity-80', 'cursor-not-allowed');
+                            }, 5000);
+                        } else {
+                            throw new Error(result.message || 'Errore server');
+                        }
+                    } catch (error) {
+                        messageDiv.textContent = locError;
+                        messageDiv.classList.remove('hidden', 'text-green-500');
+                        messageDiv.classList.add('text-red-500');
+
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('hidden', 'opacity-80', 'cursor-not-allowed');
+                    }
+                });
+            }
+        });
+    </script>
+}
