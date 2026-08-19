@@ -118,10 +118,11 @@ namespace LiaNcc.WebAPI.Controllers
 
         [AllowAnonymous]
         [HttpGet("slug/{slug}/detail")]
-        public async Task<ActionResult<Tour>> GetTourDetailBySlug(string slug)
+        public async Task<ActionResult<Tour>> GetTourDetailBySlug(string slug, [FromQuery] string? culture)
         {
             var tour = await _tourRepository.GetTourDetailBySlugAsync(slug);
             if (tour == null) return NotFound();
+            if (!string.IsNullOrEmpty(culture)) await LocalizeTour(tour, culture);
             return Ok(tour);
         }
 

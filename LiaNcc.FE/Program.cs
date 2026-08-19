@@ -158,6 +158,9 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// SEO NORMALIZATION MIDDLEWARE
+app.UseMiddleware<LiaNcc.FE.Middleware.SeoNormalizationMiddleware>();
+
 // LOCALIZATION
 app.UseRequestLocalization(localizationOptions);
 

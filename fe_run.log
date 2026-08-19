@@ -1,713 +1,296 @@
 Using launch settings from LiaNcc.FE/Properties/launchSettings.json...
 Building...
-[07:48:02 INF] User profile is available. Using '/home/jules/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
-[07:48:02 INF] Creating key {dece9760-be9b-41e5-81ef-ed111f60430f} with creation date 2026-08-11 07:48:02Z, activation date 2026-08-11 07:48:02Z, and expiration date 2026-11-09 07:48:02Z.
-[07:48:02 WRN] No XML encryptor configured. Key {dece9760-be9b-41e5-81ef-ed111f60430f} may be persisted to storage in unencrypted form.
-[07:48:02 INF] Writing data to file '/home/jules/.aspnet/DataProtection-Keys/key-dece9760-be9b-41e5-81ef-ed111f60430f.xml'.
-[07:48:02 WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
-[07:48:02 INF] Now listening on: https://localhost:7003
-[07:48:02 INF] Application started. Press Ctrl+C to shut down.
-[07:48:02 INF] Hosting environment: Development
-[07:48:02 INF] Content root path: /app/LiaNcc.FE
-[07:50:23 INF] Request starting HTTP/2 GET https://localhost:7003/ - null null
-[07:50:23 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
-[07:50:23 INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[07:50:23 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
-[07:50:23 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
-[07:50:27 INF] Received HTTP response headers after 3579.6022ms - 200
-[07:50:27 INF] End processing HTTP request after 3597.6791ms - 200
-[07:50:27 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[07:50:27 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[07:50:27 INF] Received HTTP response headers after 195.0002ms - 200
-[07:50:27 INF] End processing HTTP request after 198.9728ms - 200
-[07:50:27 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:27 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:27 INF] Received HTTP response headers after 232.5323ms - 200
-[07:50:27 INF] End processing HTTP request after 233.5374ms - 200
-[07:50:27 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
-[07:50:27 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
-[07:50:28 INF] Received HTTP response headers after 278.948ms - 200
-[07:50:28 INF] End processing HTTP request after 280.0101ms - 200
-[07:50:28 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
-[07:50:28 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
-[07:50:28 INF] Received HTTP response headers after 210.2715ms - 200
-[07:50:28 INF] End processing HTTP request after 211.596ms - 200
-[07:50:28 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
-[07:50:28 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
-[07:50:28 INF] Received HTTP response headers after 155.7414ms - 200
-[07:50:28 INF] End processing HTTP request after 156.5309ms - 200
-[07:50:28 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:28 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:28 INF] Received HTTP response headers after 179.5383ms - 200
-[07:50:28 INF] End processing HTTP request after 180.2375ms - 200
-[07:50:28 INF] Executing ViewResult, running view Index.
-[07:50:28 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:28 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:29 INF] Received HTTP response headers after 134.5938ms - 200
-[07:50:29 INF] End processing HTTP request after 135.5366ms - 200
-[07:50:29 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:29 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:29 INF] Received HTTP response headers after 157.6039ms - 200
-[07:50:29 INF] End processing HTTP request after 158.2508ms - 200
-[07:50:29 INF] Executed ViewResult - view Index executed in 550.5658ms.
-[07:50:29 INF] Executed action LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE) in 5630.4614ms
-[07:50:29 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
-[07:50:29 INF] Request finished HTTP/2 GET https://localhost:7003/ - 200 null text/html; charset=utf-8 5859.6548ms
-[07:50:29 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[07:50:29 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[07:50:29 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:29 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:29 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[07:50:29 INF] Sending file. Request path: 'img/LiaNcc_logo.jpeg'. Physical path: '/app/LiaNcc.FE/wwwroot/img/LiaNcc_logo.jpeg'
-[07:50:29 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:29 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 35.2498ms
-[07:50:29 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:29 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 200 43582 image/jpeg 36.4091ms
-[07:50:29 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[07:50:29 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:29 INF] Sending file. Request path: 'js/site.js'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/xfd9m6y5by-{0}-8bm6zsu5bd-8bm6zsu5bd.gz'
-[07:50:29 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:29 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 200 890 text/javascript 12.298ms
-[07:50:35 INF] Request starting HTTP/2 GET https://localhost:7003/en - null null
-[07:50:35 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
-[07:50:35 INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[07:50:35 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
-[07:50:35 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
-[07:50:36 INF] Received HTTP response headers after 156.816ms - 200
-[07:50:36 INF] End processing HTTP request after 158.1225ms - 200
-[07:50:36 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[07:50:36 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[07:50:36 INF] Received HTTP response headers after 140.5819ms - 200
-[07:50:36 INF] End processing HTTP request after 141.5662ms - 200
-[07:50:36 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:36 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:36 INF] Received HTTP response headers after 143.3335ms - 200
-[07:50:36 INF] End processing HTTP request after 143.9826ms - 200
-[07:50:36 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
-[07:50:36 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
-[07:50:36 INF] Received HTTP response headers after 152.8542ms - 200
-[07:50:36 INF] End processing HTTP request after 153.5615ms - 200
-[07:50:36 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
-[07:50:36 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
-[07:50:36 INF] Received HTTP response headers after 151.013ms - 200
-[07:50:36 INF] End processing HTTP request after 151.5249ms - 200
-[07:50:36 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
-[07:50:36 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
-[07:50:36 INF] Received HTTP response headers after 132.6427ms - 200
-[07:50:36 INF] End processing HTTP request after 133.9791ms - 200
-[07:50:36 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:36 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:37 INF] Received HTTP response headers after 152.9596ms - 200
-[07:50:37 INF] End processing HTTP request after 153.3511ms - 200
-[07:50:37 INF] Executing ViewResult, running view Index.
-[07:50:37 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:37 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:37 INF] Received HTTP response headers after 136.1931ms - 200
-[07:50:37 INF] End processing HTTP request after 136.609ms - 200
-[07:50:37 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:37 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:37 INF] Received HTTP response headers after 132.3011ms - 200
-[07:50:37 INF] End processing HTTP request after 132.6278ms - 200
-[07:50:37 INF] Executed ViewResult - view Index executed in 284.9223ms.
-[07:50:37 INF] Executed action LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE) in 1326.9837ms
-[07:50:37 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
-[07:50:37 INF] Request finished HTTP/2 GET https://localhost:7003/en - 200 null text/html; charset=utf-8 1338.5046ms
-[07:50:37 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[07:50:37 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[07:50:37 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:37 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:37 INF] The file img/LiaNcc_logo.jpeg was not modified
-[07:50:37 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[07:50:37 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:37 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 7.0899ms
-[07:50:37 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:37 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 8.2659ms
-[07:50:37 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[07:50:37 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:37 INF] The file js/site.js was not modified
-[07:50:37 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:37 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 4.2565ms
-[07:50:39 INF] Request starting HTTP/2 GET https://localhost:7003/ncc-bari - null null
-[07:50:39 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
-[07:50:39 INF] Route matched with {action = "NccBari", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] NccBari() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[07:50:39 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
-[07:50:39 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
-[07:50:39 INF] Received HTTP response headers after 148.1088ms - 404
-[07:50:39 INF] End processing HTTP request after 148.5161ms - 404
-[07:50:39 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:39 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:39 INF] Received HTTP response headers after 364.1906ms - 200
-[07:50:39 INF] End processing HTTP request after 364.5817ms - 200
-[07:50:39 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:39 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:40 INF] Received HTTP response headers after 131.9141ms - 200
-[07:50:40 INF] End processing HTTP request after 132.2389ms - 200
-[07:50:40 INF] Executing ViewResult, running view NccBari.
-[07:50:40 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:40 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:40 INF] Received HTTP response headers after 130.6643ms - 200
-[07:50:40 INF] End processing HTTP request after 130.9961ms - 200
-[07:50:40 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:40 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:40 INF] Received HTTP response headers after 138.0212ms - 200
-[07:50:40 INF] End processing HTTP request after 138.3838ms - 200
-[07:50:40 INF] Executed ViewResult - view NccBari executed in 291.1105ms.
-[07:50:40 INF] Executed action LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE) in 952.8924ms
-[07:50:40 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
-[07:50:40 INF] Request finished HTTP/2 GET https://localhost:7003/ncc-bari - 200 null text/html; charset=utf-8 964.0951ms
-[07:50:40 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[07:50:40 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:40 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[07:50:40 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:40 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.0058ms
-[07:50:40 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[07:50:40 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:40 INF] The file img/LiaNcc_logo.jpeg was not modified
-[07:50:40 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:40 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.4611ms
-[07:50:40 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[07:50:40 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:40 INF] The file js/site.js was not modified
-[07:50:40 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:40 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.7ms
-[07:50:42 INF] Request starting HTTP/2 GET https://localhost:7003/en/ncc-bari - null null
-[07:50:42 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
-[07:50:42 INF] Route matched with {action = "NccBari", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] NccBari() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[07:50:42 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
-[07:50:42 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
-[07:50:42 INF] Received HTTP response headers after 138.2019ms - 404
-[07:50:42 INF] End processing HTTP request after 138.5393ms - 404
-[07:50:42 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:42 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:42 INF] Received HTTP response headers after 137.3357ms - 200
-[07:50:42 INF] End processing HTTP request after 137.7384ms - 200
-[07:50:42 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:42 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:42 INF] Received HTTP response headers after 132.3898ms - 200
-[07:50:42 INF] End processing HTTP request after 132.7815ms - 200
-[07:50:42 INF] Executing ViewResult, running view NccBari.
-[07:50:42 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:42 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:42 INF] Received HTTP response headers after 133.8441ms - 200
-[07:50:42 INF] End processing HTTP request after 134.3364ms - 200
-[07:50:42 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:42 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:43 INF] Received HTTP response headers after 134.0646ms - 200
-[07:50:43 INF] End processing HTTP request after 134.4472ms - 200
-[07:50:43 INF] Executed ViewResult - view NccBari executed in 273.6209ms.
-[07:50:43 INF] Executed action LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE) in 686.6461ms
-[07:50:43 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
-[07:50:43 INF] Request finished HTTP/2 GET https://localhost:7003/en/ncc-bari - 200 null text/html; charset=utf-8 697.6502ms
-[07:50:43 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[07:50:43 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[07:50:43 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:43 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:43 INF] The file img/LiaNcc_logo.jpeg was not modified
-[07:50:43 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:43 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.5787ms
-[07:50:43 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[07:50:43 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:43 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 0.9951ms
-[07:50:43 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[07:50:43 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:43 INF] The file js/site.js was not modified
-[07:50:43 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:43 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.6999ms
-[07:50:44 INF] Request starting HTTP/2 GET https://localhost:7003/transfer-aeroporto-bari-matera - null null
-[07:50:44 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.TransferBariMatera (LiaNcc.FE)'
-[07:50:44 INF] Route matched with {action = "TransferBariMatera", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TransferBariMatera() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[07:50:44 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/transfer-aeroporto-bari-matera/full?*
-[07:50:44 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/transfer-aeroporto-bari-matera/full?*
-[07:50:44 INF] Received HTTP response headers after 137.0991ms - 404
-[07:50:44 INF] End processing HTTP request after 137.4382ms - 404
-[07:50:44 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:44 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:45 INF] Received HTTP response headers after 147.6679ms - 200
-[07:50:45 INF] End processing HTTP request after 148.0002ms - 200
-[07:50:45 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:45 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:45 INF] Received HTTP response headers after 143.3974ms - 200
-[07:50:45 INF] End processing HTTP request after 143.8244ms - 200
-[07:50:45 INF] Executing ViewResult, running view TransferBariMatera.
-[07:50:45 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:45 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:45 INF] Received HTTP response headers after 131.5716ms - 200
-[07:50:45 INF] End processing HTTP request after 131.9356ms - 200
-[07:50:45 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:45 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:45 INF] Received HTTP response headers after 130.9795ms - 200
-[07:50:45 INF] End processing HTTP request after 131.3045ms - 200
-[07:50:45 INF] Executed ViewResult - view TransferBariMatera executed in 283.3822ms.
-[07:50:45 INF] Executed action LiaNcc.FE.Controllers.HomeController.TransferBariMatera (LiaNcc.FE) in 716.9934ms
-[07:50:45 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.TransferBariMatera (LiaNcc.FE)'
-[07:50:45 INF] Request finished HTTP/2 GET https://localhost:7003/transfer-aeroporto-bari-matera - 200 null text/html; charset=utf-8 726.7372ms
-[07:50:45 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[07:50:45 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[07:50:45 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:45 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:45 INF] The file img/LiaNcc_logo.jpeg was not modified
-[07:50:45 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:45 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.7182ms
-[07:50:45 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[07:50:45 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:45 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.0349ms
-[07:50:45 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[07:50:45 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:45 INF] The file js/site.js was not modified
-[07:50:45 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:45 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.8157ms
-[07:50:47 INF] Request starting HTTP/2 GET https://localhost:7003/servizi - null null
-[07:50:47 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Services (LiaNcc.FE)'
-[07:50:47 INF] Route matched with {action = "Services", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Services() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[07:50:47 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/services/full?*
-[07:50:47 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/services/full?*
-[07:50:47 INF] Received HTTP response headers after 139.525ms - 404
-[07:50:47 INF] End processing HTTP request after 139.8011ms - 404
-[07:50:47 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[07:50:47 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[07:50:47 INF] Received HTTP response headers after 134.7731ms - 200
-[07:50:47 INF] End processing HTTP request after 135.0532ms - 200
-[07:50:47 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:47 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:47 INF] Received HTTP response headers after 132.0325ms - 200
-[07:50:47 INF] End processing HTTP request after 132.3623ms - 200
-[07:50:47 INF] Executing ViewResult, running view Services.
-[07:50:47 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:47 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:47 INF] Received HTTP response headers after 133.0751ms - 200
-[07:50:47 INF] End processing HTTP request after 133.4256ms - 200
-[07:50:47 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:47 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:48 INF] Received HTTP response headers after 133.9766ms - 200
-[07:50:48 INF] End processing HTTP request after 134.4068ms - 200
-[07:50:48 INF] Executed ViewResult - view Services executed in 286.7479ms.
-[07:50:48 INF] Executed action LiaNcc.FE.Controllers.HomeController.Services (LiaNcc.FE) in 696.9706ms
-[07:50:48 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Services (LiaNcc.FE)'
-[07:50:48 INF] Request finished HTTP/2 GET https://localhost:7003/servizi - 200 null text/html; charset=utf-8 706.0116ms
-[07:50:48 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[07:50:48 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[07:50:48 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:48 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:48 INF] The file img/LiaNcc_logo.jpeg was not modified
-[07:50:48 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:48 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.741ms
-[07:50:48 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[07:50:48 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:48 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.0211ms
-[07:50:48 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[07:50:48 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:48 INF] The file js/site.js was not modified
-[07:50:48 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:48 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.6823ms
-[07:50:49 INF] Request starting HTTP/2 GET https://localhost:7003/contatti - null null
-[07:50:49 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE)'
-[07:50:49 INF] Route matched with {action = "Contact", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Contact() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[07:50:49 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/contact/full?*
-[07:50:49 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/contact/full?*
-[07:50:50 INF] Received HTTP response headers after 131.3735ms - 404
-[07:50:50 INF] End processing HTTP request after 131.7358ms - 404
-[07:50:50 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:50 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[07:50:50 INF] Received HTTP response headers after 135.0954ms - 200
-[07:50:50 INF] End processing HTTP request after 135.3684ms - 200
-[07:50:50 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:50 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[07:50:50 INF] Received HTTP response headers after 138.276ms - 200
-[07:50:50 INF] End processing HTTP request after 138.6455ms - 200
-[07:50:50 INF] Executing ViewResult, running view Contact.
-[07:50:50 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:50 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[07:50:50 INF] Received HTTP response headers after 131.057ms - 200
-[07:50:50 INF] End processing HTTP request after 131.364ms - 200
-[07:50:50 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:50 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[07:50:50 INF] Received HTTP response headers after 130.5919ms - 200
-[07:50:50 INF] End processing HTTP request after 130.8818ms - 200
-[07:50:50 INF] Executed ViewResult - view Contact executed in 294.1005ms.
-[07:50:50 INF] Executed action LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE) in 702.6826ms
-[07:50:50 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE)'
-[07:50:50 INF] Request finished HTTP/2 GET https://localhost:7003/contatti - 200 null text/html; charset=utf-8 711.5687ms
-[07:50:50 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[07:50:50 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:50 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[07:50:50 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:50 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.0218ms
-[07:50:50 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[07:50:50 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:50 INF] The file img/LiaNcc_logo.jpeg was not modified
-[07:50:50 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:50 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.4627ms
-[07:50:50 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[07:50:50 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:50 INF] The file js/site.js was not modified
-[07:50:50 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[07:50:50 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.9486ms
-[07:50:52 INF] Request starting HTTP/2 GET https://localhost:7003/robots.txt - null null
-[07:50:52 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Robots (LiaNcc.FE)'
-[07:50:52 INF] Route matched with {action = "Robots", controller = "Home"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Robots() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[07:50:52 INF] Executing ContentResult with HTTP Response ContentType of text/plain; charset=utf-8
-[07:50:52 INF] Executed action LiaNcc.FE.Controllers.HomeController.Robots (LiaNcc.FE) in 3.1975ms
-[07:50:52 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Robots (LiaNcc.FE)'
-[07:50:52 INF] Request finished HTTP/2 GET https://localhost:7003/robots.txt - 200 68 text/plain; charset=utf-8 5.9102ms
-[07:50:53 INF] Request starting HTTP/2 GET https://localhost:7003/sitemap.xml - null null
-[07:50:53 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Sitemap (LiaNcc.FE)'
-[07:50:53 INF] Route matched with {action = "Sitemap", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Sitemap() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[07:50:53 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/active
-[07:50:53 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/active
-[07:50:53 INF] Received HTTP response headers after 158.427ms - 200
-[07:50:53 INF] End processing HTTP request after 158.7376ms - 200
-[07:50:53 INF] Executing ContentResult with HTTP Response ContentType of application/xml; charset=utf-8
-[07:50:53 INF] Executed action LiaNcc.FE.Controllers.HomeController.Sitemap (LiaNcc.FE) in 326.0749ms
-[07:50:53 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Sitemap (LiaNcc.FE)'
-[07:50:53 INF] Request finished HTTP/2 GET https://localhost:7003/sitemap.xml - 200 19268 application/xml; charset=utf-8 334.921ms
-[08:43:00 INF] Request starting HTTP/2 GET https://localhost:7003/ - null null
-[08:43:00 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
-[08:43:00 INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[08:43:00 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
-[08:43:00 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
-[08:43:02 INF] Received HTTP response headers after 1397.4968ms - 200
-[08:43:02 INF] End processing HTTP request after 1401.5188ms - 200
-[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[08:43:02 INF] Received HTTP response headers after 145.5484ms - 200
-[08:43:02 INF] End processing HTTP request after 146.1324ms - 200
-[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:02 INF] Received HTTP response headers after 138.6651ms - 200
-[08:43:02 INF] End processing HTTP request after 139.164ms - 200
-[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
-[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
-[08:43:02 INF] Received HTTP response headers after 174.3631ms - 200
-[08:43:02 INF] End processing HTTP request after 174.9412ms - 200
-[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
-[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
-[08:43:02 INF] Received HTTP response headers after 155.7562ms - 200
-[08:43:02 INF] End processing HTTP request after 156.3913ms - 200
-[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
-[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
-[08:43:02 INF] Received HTTP response headers after 134.2797ms - 200
-[08:43:02 INF] End processing HTTP request after 134.8005ms - 200
-[08:43:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:03 INF] Received HTTP response headers after 144.765ms - 200
-[08:43:03 INF] End processing HTTP request after 145.3611ms - 200
-[08:43:03 INF] Executing ViewResult, running view Index.
-[08:43:03 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:03 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:03 INF] Received HTTP response headers after 131.4564ms - 200
-[08:43:03 INF] End processing HTTP request after 132.0891ms - 200
-[08:43:03 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:03 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:03 INF] Received HTTP response headers after 137.2363ms - 200
-[08:43:03 INF] End processing HTTP request after 137.8135ms - 200
-[08:43:03 INF] Executed ViewResult - view Index executed in 363.0988ms.
-[08:43:03 INF] Executed action LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE) in 2729.3791ms
-[08:43:03 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
-[08:43:03 INF] Request finished HTTP/2 GET https://localhost:7003/ - 200 null text/html; charset=utf-8 2762.587ms
-[08:43:03 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[08:43:03 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:03 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[08:43:03 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:03 INF] Sending file. Request path: 'img/LiaNcc_logo.jpeg'. Physical path: '/app/LiaNcc.FE/wwwroot/img/LiaNcc_logo.jpeg'
-[08:43:03 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:03 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[08:43:03 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 200 43582 image/jpeg 18.0949ms
-[08:43:03 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:03 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 19.1052ms
-[08:43:03 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[08:43:03 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:03 INF] Sending file. Request path: 'js/site.js'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/xfd9m6y5by-{0}-8bm6zsu5bd-8bm6zsu5bd.gz'
-[08:43:03 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:03 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 200 890 text/javascript 4.6112ms
-[08:43:10 INF] Request starting HTTP/2 GET https://localhost:7003/en - null null
-[08:43:10 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
-[08:43:10 INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[08:43:10 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
-[08:43:10 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
-[08:43:10 INF] Received HTTP response headers after 138.2425ms - 200
-[08:43:10 INF] End processing HTTP request after 139.1636ms - 200
-[08:43:10 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[08:43:10 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[08:43:10 INF] Received HTTP response headers after 135.6356ms - 200
-[08:43:10 INF] End processing HTTP request after 135.9436ms - 200
-[08:43:10 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:10 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:10 INF] Received HTTP response headers after 136.3425ms - 200
-[08:43:10 INF] End processing HTTP request after 136.6355ms - 200
-[08:43:10 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
-[08:43:10 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
-[08:43:10 INF] Received HTTP response headers after 142.2256ms - 200
-[08:43:10 INF] End processing HTTP request after 142.6407ms - 200
-[08:43:10 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
-[08:43:10 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
-[08:43:11 INF] Received HTTP response headers after 143.72ms - 200
-[08:43:11 INF] End processing HTTP request after 144.1869ms - 200
-[08:43:11 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
-[08:43:11 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
-[08:43:11 INF] Received HTTP response headers after 130.4657ms - 200
-[08:43:11 INF] End processing HTTP request after 130.8403ms - 200
-[08:43:11 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:11 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:11 INF] Received HTTP response headers after 130.7982ms - 200
-[08:43:11 INF] End processing HTTP request after 131.1277ms - 200
-[08:43:11 INF] Executing ViewResult, running view Index.
-[08:43:11 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:11 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:11 INF] Received HTTP response headers after 131.775ms - 200
-[08:43:11 INF] End processing HTTP request after 132.2284ms - 200
-[08:43:11 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:11 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:11 INF] Received HTTP response headers after 130.8129ms - 200
-[08:43:11 INF] End processing HTTP request after 131.0943ms - 200
-[08:43:11 INF] Executed ViewResult - view Index executed in 271.4455ms.
-[08:43:11 INF] Executed action LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE) in 1236.0181ms
-[08:43:11 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
-[08:43:11 INF] Request finished HTTP/2 GET https://localhost:7003/en - 200 null text/html; charset=utf-8 1239.149ms
-[08:43:11 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[08:43:11 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[08:43:11 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:11 INF] The file img/LiaNcc_logo.jpeg was not modified
-[08:43:11 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:11 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.761ms
-[08:43:11 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:11 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[08:43:11 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:11 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 5.6506ms
-[08:43:11 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[08:43:11 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:11 INF] The file js/site.js was not modified
-[08:43:11 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:11 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.7381ms
-[08:43:13 INF] Request starting HTTP/2 GET https://localhost:7003/ncc-bari - null null
-[08:43:13 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
-[08:43:13 INF] Route matched with {action = "NccBari", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] NccBari() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[08:43:13 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
-[08:43:13 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
-[08:43:14 INF] Received HTTP response headers after 131.1695ms - 404
-[08:43:14 INF] End processing HTTP request after 131.4859ms - 404
-[08:43:14 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:14 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:14 INF] Received HTTP response headers after 163.8404ms - 200
-[08:43:14 INF] End processing HTTP request after 164.1405ms - 200
-[08:43:14 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:14 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:14 INF] Received HTTP response headers after 130.9078ms - 200
-[08:43:14 INF] End processing HTTP request after 131.2248ms - 200
-[08:43:14 INF] Executing ViewResult, running view NccBari.
-[08:43:14 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:14 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:14 INF] Received HTTP response headers after 131.8485ms - 200
-[08:43:14 INF] End processing HTTP request after 132.1735ms - 200
-[08:43:14 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:14 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:14 INF] Received HTTP response headers after 130.8217ms - 200
-[08:43:14 INF] End processing HTTP request after 131.1974ms - 200
-[08:43:14 INF] Executed ViewResult - view NccBari executed in 276.58ms.
-[08:43:14 INF] Executed action LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE) in 706.336ms
-[08:43:14 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
-[08:43:14 INF] Request finished HTTP/2 GET https://localhost:7003/ncc-bari - 200 null text/html; charset=utf-8 712.0128ms
-[08:43:14 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[08:43:14 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:14 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[08:43:14 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[08:43:14 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:14 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.5839ms
-[08:43:14 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:14 INF] The file img/LiaNcc_logo.jpeg was not modified
-[08:43:14 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:14 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 2.0103ms
-[08:43:14 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[08:43:14 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:14 INF] The file js/site.js was not modified
-[08:43:14 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:14 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.851ms
-[08:43:16 INF] Request starting HTTP/2 GET https://localhost:7003/en/ncc-bari - null null
-[08:43:16 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
-[08:43:16 INF] Route matched with {action = "NccBari", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] NccBari() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[08:43:16 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
-[08:43:16 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/ncc-bari/full?*
-[08:43:17 INF] Received HTTP response headers after 131.3048ms - 404
-[08:43:17 INF] End processing HTTP request after 131.7712ms - 404
-[08:43:17 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:17 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:17 INF] Received HTTP response headers after 137.2441ms - 200
-[08:43:17 INF] End processing HTTP request after 137.5972ms - 200
-[08:43:17 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:17 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:17 INF] Received HTTP response headers after 132.3126ms - 200
-[08:43:17 INF] End processing HTTP request after 132.7471ms - 200
-[08:43:17 INF] Executing ViewResult, running view NccBari.
-[08:43:17 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:17 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:17 INF] Received HTTP response headers after 130.6637ms - 200
-[08:43:17 INF] End processing HTTP request after 131.0042ms - 200
-[08:43:17 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:17 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:17 INF] Received HTTP response headers after 134.7285ms - 200
-[08:43:17 INF] End processing HTTP request after 135.1875ms - 200
-[08:43:17 INF] Executed ViewResult - view NccBari executed in 271.4719ms.
-[08:43:17 INF] Executed action LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE) in 676.0076ms
-[08:43:17 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.NccBari (LiaNcc.FE)'
-[08:43:17 INF] Request finished HTTP/2 GET https://localhost:7003/en/ncc-bari - 200 null text/html; charset=utf-8 683.2094ms
-[08:43:17 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[08:43:17 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:17 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[08:43:17 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:17 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[08:43:17 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:17 INF] The file img/LiaNcc_logo.jpeg was not modified
-[08:43:17 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:17 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.1436ms
-[08:43:17 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.3589ms
-[08:43:17 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[08:43:17 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:17 INF] The file js/site.js was not modified
-[08:43:17 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:17 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 2.0595ms
-[08:43:19 INF] Request starting HTTP/2 GET https://localhost:7003/transfer-aeroporto-bari-matera - null null
-[08:43:19 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.TransferBariMatera (LiaNcc.FE)'
-[08:43:19 INF] Route matched with {action = "TransferBariMatera", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] TransferBariMatera() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[08:43:19 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/transfer-aeroporto-bari-matera/full?*
-[08:43:19 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/transfer-aeroporto-bari-matera/full?*
-[08:43:19 INF] Received HTTP response headers after 132.9503ms - 404
-[08:43:19 INF] End processing HTTP request after 133.2622ms - 404
-[08:43:19 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:19 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:19 INF] Received HTTP response headers after 134.7181ms - 200
-[08:43:19 INF] End processing HTTP request after 135.0457ms - 200
-[08:43:19 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:19 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:19 INF] Received HTTP response headers after 133.3051ms - 200
-[08:43:19 INF] End processing HTTP request after 133.8114ms - 200
-[08:43:19 INF] Executing ViewResult, running view TransferBariMatera.
-[08:43:19 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:19 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:20 INF] Received HTTP response headers after 130.0787ms - 200
-[08:43:20 INF] End processing HTTP request after 130.3758ms - 200
-[08:43:20 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:20 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:20 INF] Received HTTP response headers after 130.5049ms - 200
-[08:43:20 INF] End processing HTTP request after 130.8187ms - 200
-[08:43:20 INF] Executed ViewResult - view TransferBariMatera executed in 269.3321ms.
-[08:43:20 INF] Executed action LiaNcc.FE.Controllers.HomeController.TransferBariMatera (LiaNcc.FE) in 673.2004ms
-[08:43:20 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.TransferBariMatera (LiaNcc.FE)'
-[08:43:20 INF] Request finished HTTP/2 GET https://localhost:7003/transfer-aeroporto-bari-matera - 200 null text/html; charset=utf-8 675.2828ms
-[08:43:20 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[08:43:20 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[08:43:20 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:20 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[08:43:20 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:20 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.329ms
-[08:43:20 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:20 INF] The file img/LiaNcc_logo.jpeg was not modified
-[08:43:20 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:20 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 2.5177ms
-[08:43:20 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[08:43:20 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:20 INF] The file js/site.js was not modified
-[08:43:20 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:20 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.5606ms
-[08:43:22 INF] Request starting HTTP/2 GET https://localhost:7003/servizi - null null
-[08:43:22 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Services (LiaNcc.FE)'
-[08:43:22 INF] Route matched with {action = "Services", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Services() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[08:43:22 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/services/full?*
-[08:43:22 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/services/full?*
-[08:43:22 INF] Received HTTP response headers after 130.7659ms - 404
-[08:43:22 INF] End processing HTTP request after 131.0098ms - 404
-[08:43:22 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[08:43:22 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
-[08:43:22 INF] Received HTTP response headers after 134.5922ms - 200
-[08:43:22 INF] End processing HTTP request after 134.9315ms - 200
-[08:43:22 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:22 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:22 INF] Received HTTP response headers after 131.1426ms - 200
-[08:43:22 INF] End processing HTTP request after 131.6286ms - 200
-[08:43:22 INF] Executing ViewResult, running view Services.
-[08:43:22 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:22 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:22 INF] Received HTTP response headers after 133.6206ms - 200
-[08:43:22 INF] End processing HTTP request after 134.0112ms - 200
-[08:43:22 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:22 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:22 INF] Received HTTP response headers after 132.2444ms - 200
-[08:43:22 INF] End processing HTTP request after 132.7041ms - 200
-[08:43:22 INF] Executed ViewResult - view Services executed in 272.2049ms.
-[08:43:22 INF] Executed action LiaNcc.FE.Controllers.HomeController.Services (LiaNcc.FE) in 671.4929ms
-[08:43:22 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Services (LiaNcc.FE)'
-[08:43:22 INF] Request finished HTTP/2 GET https://localhost:7003/servizi - 200 null text/html; charset=utf-8 672.3943ms
-[08:43:22 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[08:43:22 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:22 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[08:43:22 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:22 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 0.8823ms
-[08:43:22 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[08:43:22 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:22 INF] The file img/LiaNcc_logo.jpeg was not modified
-[08:43:22 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:22 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.5063ms
-[08:43:22 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[08:43:22 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:22 INF] The file js/site.js was not modified
-[08:43:22 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:22 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.5171ms
-[08:43:24 INF] Request starting HTTP/2 GET https://localhost:7003/contatti - null null
-[08:43:24 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE)'
-[08:43:24 INF] Route matched with {action = "Contact", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Contact() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[08:43:24 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/contact/full?*
-[08:43:24 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/contact/full?*
-[08:43:24 INF] Received HTTP response headers after 136.3039ms - 404
-[08:43:24 INF] End processing HTTP request after 136.576ms - 404
-[08:43:24 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:24 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
-[08:43:24 INF] Received HTTP response headers after 136.7913ms - 200
-[08:43:24 INF] End processing HTTP request after 137.1552ms - 200
-[08:43:24 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:24 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
-[08:43:24 INF] Received HTTP response headers after 131.7704ms - 200
-[08:43:24 INF] End processing HTTP request after 132.0923ms - 200
-[08:43:24 INF] Executing ViewResult, running view Contact.
-[08:43:24 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:24 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
-[08:43:25 INF] Received HTTP response headers after 136.2762ms - 200
-[08:43:25 INF] End processing HTTP request after 136.5894ms - 200
-[08:43:25 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:25 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
-[08:43:25 INF] Received HTTP response headers after 131.5733ms - 200
-[08:43:25 INF] End processing HTTP request after 131.8902ms - 200
-[08:43:25 INF] Executed ViewResult - view Contact executed in 278.1573ms.
-[08:43:25 INF] Executed action LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE) in 685.7282ms
-[08:43:25 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE)'
-[08:43:25 INF] Request finished HTTP/2 GET https://localhost:7003/contatti - 200 null text/html; charset=utf-8 686.6302ms
-[08:43:25 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
-[08:43:25 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:25 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
-[08:43:25 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:25 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.4002ms
-[08:43:25 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
-[08:43:25 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:25 INF] The file img/LiaNcc_logo.jpeg was not modified
-[08:43:25 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:25 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.8345ms
-[08:43:25 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
-[08:43:25 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:25 INF] The file js/site.js was not modified
-[08:43:25 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
-[08:43:25 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 1.1391ms
-[08:43:27 INF] Request starting HTTP/2 GET https://localhost:7003/robots.txt - null null
-[08:43:27 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Robots (LiaNcc.FE)'
-[08:43:27 INF] Route matched with {action = "Robots", controller = "Home"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Robots() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[08:43:27 INF] Executing ContentResult with HTTP Response ContentType of text/plain; charset=utf-8
-[08:43:27 INF] Executed action LiaNcc.FE.Controllers.HomeController.Robots (LiaNcc.FE) in 1.8753ms
-[08:43:27 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Robots (LiaNcc.FE)'
-[08:43:27 INF] Request finished HTTP/2 GET https://localhost:7003/robots.txt - 200 68 text/plain; charset=utf-8 2.8168ms
-[08:43:27 INF] Request starting HTTP/2 GET https://localhost:7003/sitemap.xml - null null
-[08:43:27 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Sitemap (LiaNcc.FE)'
-[08:43:27 INF] Route matched with {action = "Sitemap", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Sitemap() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
-[08:43:27 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/active
-[08:43:27 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/active
-[08:43:27 INF] Received HTTP response headers after 140.4748ms - 200
-[08:43:27 INF] End processing HTTP request after 140.9357ms - 200
-[08:43:27 INF] Executing ContentResult with HTTP Response ContentType of application/xml; charset=utf-8
-[08:43:27 INF] Executed action LiaNcc.FE.Controllers.HomeController.Sitemap (LiaNcc.FE) in 149.7349ms
-[08:43:27 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Sitemap (LiaNcc.FE)'
-[08:43:27 INF] Request finished HTTP/2 GET https://localhost:7003/sitemap.xml - 200 19268 application/xml; charset=utf-8 150.7107ms
+[14:23:44 INF] User profile is available. Using '/home/jules/.aspnet/DataProtection-Keys' as key repository; keys will not be encrypted at rest.
+[14:23:45 WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+[14:23:45 INF] Now listening on: https://localhost:7003
+[14:23:45 INF] Application started. Press Ctrl+C to shut down.
+[14:23:45 INF] Hosting environment: Development
+[14:23:45 INF] Content root path: /app/LiaNcc.FE
+[14:36:34 INF] Request starting HTTP/2 GET https://localhost:7003/ - null null
+[14:36:34 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[14:36:34 INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[14:36:34 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[14:36:34 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[14:36:40 INF] Received HTTP response headers after 5305.5848ms - 200
+[14:36:40 INF] End processing HTTP request after 5325.2612ms - 200
+[14:36:40 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[14:36:40 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[14:36:40 INF] Received HTTP response headers after 195.8921ms - 200
+[14:36:40 INF] End processing HTTP request after 199.8981ms - 200
+[14:36:40 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[14:36:40 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[14:36:40 INF] Received HTTP response headers after 223.5696ms - 200
+[14:36:40 INF] End processing HTTP request after 224.6621ms - 200
+[14:36:40 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[14:36:40 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[14:36:40 INF] Received HTTP response headers after 247.3931ms - 200
+[14:36:40 INF] End processing HTTP request after 248.0052ms - 200
+[14:36:40 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[14:36:40 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[14:36:41 INF] Received HTTP response headers after 213.2799ms - 200
+[14:36:41 INF] End processing HTTP request after 214.4734ms - 200
+[14:36:41 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[14:36:41 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[14:36:41 INF] Received HTTP response headers after 154.349ms - 200
+[14:36:41 INF] End processing HTTP request after 155.0383ms - 200
+[14:36:41 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[14:36:41 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[14:36:41 INF] Received HTTP response headers after 172.1358ms - 200
+[14:36:41 INF] End processing HTTP request after 172.9328ms - 200
+[14:36:41 INF] Executing ViewResult, running view Index.
+[14:36:41 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[14:36:41 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[14:36:41 INF] Received HTTP response headers after 134.2845ms - 200
+[14:36:41 INF] End processing HTTP request after 135.1487ms - 200
+[14:36:41 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[14:36:41 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[14:36:41 INF] Received HTTP response headers after 168.2365ms - 200
+[14:36:41 INF] End processing HTTP request after 168.7654ms - 200
+[14:36:42 INF] Executed ViewResult - view Index executed in 530.3645ms.
+[14:36:42 INF] Executed action LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE) in 7264.475ms
+[14:36:42 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[14:36:42 INF] Request finished HTTP/2 GET https://localhost:7003/ - 200 null text/html; charset=utf-8 7495.9924ms
+[14:36:42 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[14:36:42 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[14:36:42 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:42 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:42 INF] Sending file. Request path: 'img/LiaNcc_logo.jpeg'. Physical path: '/app/LiaNcc.FE/wwwroot/img/LiaNcc_logo.jpeg'
+[14:36:42 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[14:36:42 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:42 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:42 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 200 43582 image/jpeg 40.9332ms
+[14:36:42 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 42.0798ms
+[14:36:42 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[14:36:42 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:42 INF] Sending file. Request path: 'js/site.js'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/xfd9m6y5by-{0}-8bm6zsu5bd-8bm6zsu5bd.gz'
+[14:36:42 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:42 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 200 890 text/javascript 17.701ms
+[14:36:53 INF] Request starting HTTP/2 GET https://localhost:7003/Contact/SendMessage - null null
+[14:36:53 INF] Request finished HTTP/2 GET https://localhost:7003/Contact/SendMessage - 301 0 null 0.5296ms
+[14:36:53 INF] Request starting HTTP/2 GET https://localhost:7003/contatti - null null
+[14:36:53 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE)'
+[14:36:53 INF] Route matched with {action = "Contact", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Contact() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[14:36:53 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/contact/full?*
+[14:36:53 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/contact/full?*
+[14:36:53 INF] Received HTTP response headers after 152.1185ms - 404
+[14:36:53 INF] End processing HTTP request after 152.6815ms - 404
+[14:36:53 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[14:36:53 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[14:36:53 INF] Received HTTP response headers after 364.5341ms - 200
+[14:36:53 INF] End processing HTTP request after 365.0576ms - 200
+[14:36:53 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[14:36:53 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[14:36:53 INF] Received HTTP response headers after 170.8569ms - 200
+[14:36:53 INF] End processing HTTP request after 171.4359ms - 200
+[14:36:53 INF] Executing ViewResult, running view Contact.
+[14:36:53 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[14:36:53 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[14:36:53 INF] Received HTTP response headers after 134.0489ms - 200
+[14:36:53 INF] End processing HTTP request after 134.5916ms - 200
+[14:36:53 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[14:36:53 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[14:36:54 INF] Received HTTP response headers after 134.6706ms - 200
+[14:36:54 INF] End processing HTTP request after 135.1756ms - 200
+[14:36:54 INF] Executed ViewResult - view Contact executed in 314.5621ms.
+[14:36:54 INF] Executed action LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE) in 1013.9346ms
+[14:36:54 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Contact (LiaNcc.FE)'
+[14:36:54 INF] Request finished HTTP/2 GET https://localhost:7003/contatti - 200 null text/html; charset=utf-8 1024.6646ms
+[14:36:54 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[14:36:54 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[14:36:54 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:54 INF] The file img/LiaNcc_logo.jpeg was not modified
+[14:36:54 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:54 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 3.622ms
+[14:36:54 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:54 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[14:36:54 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:54 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 8.682ms
+[14:36:54 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[14:36:54 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:54 INF] The file js/site.js was not modified
+[14:36:54 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:54 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 2.7563ms
+[14:36:54 INF] Request starting HTTP/2 GET https://localhost:7003/Home/Index - null null
+[14:36:54 INF] Request finished HTTP/2 GET https://localhost:7003/Home/Index - 301 0 null 0.929ms
+[14:36:54 INF] Request starting HTTP/2 GET https://localhost:7003/ - null null
+[14:36:54 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[14:36:54 INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[14:36:54 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[14:36:54 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[14:36:55 INF] Received HTTP response headers after 183.2325ms - 200
+[14:36:55 INF] End processing HTTP request after 183.6675ms - 200
+[14:36:55 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[14:36:55 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[14:36:55 INF] Received HTTP response headers after 136.9865ms - 200
+[14:36:55 INF] End processing HTTP request after 137.2876ms - 200
+[14:36:55 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[14:36:55 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[14:36:55 INF] Received HTTP response headers after 137.4943ms - 200
+[14:36:55 INF] End processing HTTP request after 137.8681ms - 200
+[14:36:55 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[14:36:55 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[14:36:55 INF] Received HTTP response headers after 147.2399ms - 200
+[14:36:55 INF] End processing HTTP request after 147.6134ms - 200
+[14:36:55 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[14:36:55 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[14:36:55 INF] Received HTTP response headers after 152.8464ms - 200
+[14:36:55 INF] End processing HTTP request after 153.2111ms - 200
+[14:36:55 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[14:36:55 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[14:36:55 INF] Received HTTP response headers after 132.6737ms - 200
+[14:36:55 INF] End processing HTTP request after 133.0451ms - 200
+[14:36:55 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[14:36:55 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[14:36:55 INF] Received HTTP response headers after 132.9405ms - 200
+[14:36:55 INF] End processing HTTP request after 133.3153ms - 200
+[14:36:55 INF] Executing ViewResult, running view Index.
+[14:36:55 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[14:36:55 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[14:36:56 INF] Received HTTP response headers after 131.2081ms - 200
+[14:36:56 INF] End processing HTTP request after 131.5283ms - 200
+[14:36:56 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[14:36:56 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[14:36:56 INF] Received HTTP response headers after 131.7966ms - 200
+[14:36:56 INF] End processing HTTP request after 132.1373ms - 200
+[14:36:56 INF] Executed ViewResult - view Index executed in 270.1191ms.
+[14:36:56 INF] Executed action LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE) in 1306.9242ms
+[14:36:56 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[14:36:56 INF] Request finished HTTP/2 GET https://localhost:7003/ - 200 null text/html; charset=utf-8 1307.5742ms
+[14:36:56 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[14:36:56 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[14:36:56 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:56 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:56 INF] The file img/LiaNcc_logo.jpeg was not modified
+[14:36:56 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:56 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.4905ms
+[14:36:56 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[14:36:56 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:56 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.5396ms
+[14:36:56 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[14:36:56 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:56 INF] The file js/site.js was not modified
+[14:36:56 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:36:56 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 0.7765ms
+[14:36:59 INF] Request starting HTTP/2 GET https://localhost:7003/?culture=en&ui-culture=en - null null
+[14:36:59 INF] Request finished HTTP/2 GET https://localhost:7003/?culture=en&ui-culture=en - 301 0 null 0.6245ms
+[14:36:59 INF] Request starting HTTP/2 GET https://localhost:7003/ - null null
+[14:36:59 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[14:36:59 INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[14:36:59 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[14:36:59 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[14:36:59 INF] Received HTTP response headers after 147.435ms - 200
+[14:36:59 INF] End processing HTTP request after 147.9961ms - 200
+[14:36:59 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[14:36:59 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[14:36:59 INF] Received HTTP response headers after 142.0505ms - 200
+[14:36:59 INF] End processing HTTP request after 142.5482ms - 200
+[14:36:59 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[14:36:59 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[14:36:59 INF] Received HTTP response headers after 145.176ms - 200
+[14:36:59 INF] End processing HTTP request after 145.7305ms - 200
+[14:36:59 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[14:36:59 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[14:36:59 INF] Received HTTP response headers after 153.7049ms - 200
+[14:36:59 INF] End processing HTTP request after 154.312ms - 200
+[14:36:59 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[14:36:59 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[14:36:59 INF] Received HTTP response headers after 157.2292ms - 200
+[14:36:59 INF] End processing HTTP request after 157.9094ms - 200
+[14:36:59 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[14:36:59 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[14:36:59 INF] Received HTTP response headers after 133.5496ms - 200
+[14:36:59 INF] End processing HTTP request after 134.1141ms - 200
+[14:36:59 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[14:36:59 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[14:37:00 INF] Received HTTP response headers after 132.7137ms - 200
+[14:37:00 INF] End processing HTTP request after 133.3642ms - 200
+[14:37:00 INF] Executing ViewResult, running view Index.
+[14:37:00 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[14:37:00 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[14:37:00 INF] Received HTTP response headers after 134.7794ms - 200
+[14:37:00 INF] End processing HTTP request after 135.4987ms - 200
+[14:37:00 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[14:37:00 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[14:37:00 INF] Received HTTP response headers after 133.0839ms - 200
+[14:37:00 INF] End processing HTTP request after 133.597ms - 200
+[14:37:00 INF] Executed ViewResult - view Index executed in 277.3672ms.
+[14:37:00 INF] Executed action LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE) in 1298.2986ms
+[14:37:00 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[14:37:00 INF] Request finished HTTP/2 GET https://localhost:7003/ - 200 null text/html; charset=utf-8 1299.4859ms
+[14:37:00 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[14:37:00 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:00 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[14:37:00 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:00 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 1.9693ms
+[14:37:00 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[14:37:00 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:00 INF] The file img/LiaNcc_logo.jpeg was not modified
+[14:37:00 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:00 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 8.3722ms
+[14:37:00 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[14:37:00 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:00 INF] The file js/site.js was not modified
+[14:37:00 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:00 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 1.1163ms
+[14:37:01 INF] Request starting HTTP/2 GET https://localhost:7003/?culture=it - null null
+[14:37:01 INF] Request finished HTTP/2 GET https://localhost:7003/?culture=it - 301 0 null 0.6335ms
+[14:37:01 INF] Request starting HTTP/2 GET https://localhost:7003/ - null null
+[14:37:01 INF] Executing endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[14:37:01 INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller LiaNcc.FE.Controllers.HomeController (LiaNcc.FE).
+[14:37:01 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[14:37:01 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/site-pages/slug/home/full?*
+[14:37:01 INF] Received HTTP response headers after 147.2361ms - 200
+[14:37:01 INF] End processing HTTP request after 147.6908ms - 200
+[14:37:01 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[14:37:01 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/featured?*
+[14:37:01 INF] Received HTTP response headers after 134.4248ms - 200
+[14:37:01 INF] End processing HTTP request after 134.8103ms - 200
+[14:37:01 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[14:37:01 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/services/active?*
+[14:37:01 INF] Received HTTP response headers after 134.3928ms - 200
+[14:37:01 INF] End processing HTTP request after 134.6544ms - 200
+[14:37:01 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[14:37:01 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/vehicles/featured?*
+[14:37:01 INF] Received HTTP response headers after 141.9525ms - 200
+[14:37:01 INF] End processing HTTP request after 142.3003ms - 200
+[14:37:01 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[14:37:01 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/tours/featured?*
+[14:37:02 INF] Received HTTP response headers after 148.0547ms - 200
+[14:37:02 INF] End processing HTTP request after 148.3803ms - 200
+[14:37:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[14:37:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/partners/active
+[14:37:02 INF] Received HTTP response headers after 130.8746ms - 200
+[14:37:02 INF] End processing HTTP request after 131.2813ms - 200
+[14:37:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[14:37:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company?*
+[14:37:02 INF] Received HTTP response headers after 132.677ms - 200
+[14:37:02 INF] End processing HTTP request after 132.9685ms - 200
+[14:37:02 INF] Executing ViewResult, running view Index.
+[14:37:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[14:37:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company
+[14:37:02 INF] Received HTTP response headers after 131.1193ms - 200
+[14:37:02 INF] End processing HTTP request after 131.3779ms - 200
+[14:37:02 INF] Start processing HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[14:37:02 INF] Sending HTTP request GET https://www.liancc.it/LiaNccAPI/api/company/contacts
+[14:37:02 INF] Received HTTP response headers after 135.6706ms - 200
+[14:37:02 INF] End processing HTTP request after 135.9717ms - 200
+[14:37:02 INF] Executed ViewResult - view Index executed in 272.0566ms.
+[14:37:02 INF] Executed action LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE) in 1247.7134ms
+[14:37:02 INF] Executed endpoint 'LiaNcc.FE.Controllers.HomeController.Index (LiaNcc.FE)'
+[14:37:02 INF] Request finished HTTP/2 GET https://localhost:7003/ - 200 null text/html; charset=utf-8 1249.1863ms
+[14:37:02 INF] Request starting HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - null null
+[14:37:02 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:02 INF] Request starting HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - null null
+[14:37:02 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:02 INF] The file img/LiaNcc_logo.jpeg was not modified
+[14:37:02 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:02 INF] Request finished HTTP/2 GET https://localhost:7003/img/LiaNcc_logo.jpeg - 304 null image/jpeg 0.4318ms
+[14:37:02 INF] Sending file. Request path: 'css/site.css'. Physical path: '/app/LiaNcc.FE/obj/Debug/net9.0/compressed/0ieu92p69m-{0}-dz7emx2pvp-dz7emx2pvp.gz'
+[14:37:02 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:02 INF] Request finished HTTP/2 GET https://localhost:7003/css/site.css?v=6Xkyfn12dwsHAFvw4NTZY-AfEye2SB-WpYO0IukSuK4 - 200 1489 text/css 4.6491ms
+[14:37:02 INF] Request starting HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - null null
+[14:37:02 INF] Executing endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:02 INF] The file js/site.js was not modified
+[14:37:02 INF] Executed endpoint 'Microsoft.AspNetCore.Routing.RouteEndpoint'
+[14:37:02 INF] Request finished HTTP/2 GET https://localhost:7003/js/site.js?v=dMmJ2-rVeD0P16flSlqwovueRDwR7dwr69b26PuXvOg - 304 null text/javascript 1.1455ms
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 [14:23:38 INF] Application is shutting down...

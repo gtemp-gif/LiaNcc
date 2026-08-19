@@ -356,10 +356,12 @@ namespace LiaNcc.FE.Controllers
         [HttpGet("robots.txt")]
         public IActionResult Robots()
         {
-            var sitemapUrl = $"{Request.Scheme}://{Request.Host}/sitemap.xml";
+            var sitemapUrl = "https://www.liancc.it/sitemap.xml";
             var sb = new StringBuilder();
             sb.AppendLine("User-agent: *");
             sb.AppendLine("Allow: /");
+            sb.AppendLine("Disallow: /Contact/SendMessage");
+            sb.AppendLine("Disallow: /Bookings/Create");
             sb.AppendLine();
             sb.AppendLine($"Sitemap: {sitemapUrl}");
 
@@ -369,7 +371,7 @@ namespace LiaNcc.FE.Controllers
         [HttpGet("sitemap.xml")]
         public async Task<IActionResult> Sitemap()
         {
-            var baseUrl = $"{Request.Scheme}://{Request.Host}";
+            var baseUrl = "https://www.liancc.it";
             XNamespace ns = "http://www.sitemaps.org/schemas/sitemap/0.9";
             XNamespace xhtml = "http://www.w3.org/1999/xhtml";
 
