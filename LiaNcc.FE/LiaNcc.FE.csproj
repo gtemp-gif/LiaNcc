@@ -44,19 +44,15 @@
 
   <ItemGroup>
     <EmbeddedResource Update="Resources\Views\Home\Fleet.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Fleet.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Views\Home\Index.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Index.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Views\Home\TourDetail.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>TourDetail.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Views\Home\Tours.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Tours.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
