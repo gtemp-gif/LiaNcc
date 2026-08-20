@@ -264,4 +264,7 @@
   <data name="MessageSuccess" xml:space="preserve">
     <value>Messaggio inviato con successo!</value>
   </data>
+  <data name="GenericError" xml:space="preserve">
+    <value>Si è verificato un errore. Riprova più tardi.</value>
+  </data>
 </root>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="PremiumExperience" xml:space="preserve">
+    <value>Premium Chauffeur Experience</value>
+  </data>
+  <data name="PrivateTransportTitle" xml:space="preserve">
+    <value>The Pinnacle of Private Transport</value>
+  </data>
+  <data name="BookJourney" xml:space="preserve">
+    <value>Book Your Journey</value>
+  </data>
+  <data name="DiscoverFleet" xml:space="preserve">
+    <value>Discover Fleet</value>
+  </data>
+  <data name="AboutUs" xml:space="preserve">
+    <value>About Us</value>
+  </data>
+  <data name="CompanyDescription" xml:space="preserve">
+    <value>LIA NCC is a company specialized in chauffeur services (NCC) and personalized transfers and tours, operating mainly between Basilicata and Puglia.</value>
+  </data>
+  <data name="Punctuality" xml:space="preserve">
+    <value>Punctuality &amp; Reliability</value>
+  </data>
+  <data name="ComfortSafety" xml:space="preserve">
+    <value>Comfort &amp; Safety</value>
+  </data>
+  <data name="Availability" xml:space="preserve">
+    <value>24/7 Availability</value>
+  </data>
+  <data name="CustomServices" xml:space="preserve">
+    <value>Tailored Services</value>
+  </data>
+  <data name="LocalKnowledge" xml:space="preserve">
+    <value>Local Expertise</value>
+  </data>
+  <data name="ExclusiveServices" xml:space="preserve">
+    <value>Exclusive Services</value>
+  </data>
+  <data name="BookNow" xml:space="preserve">
+    <value>BOOK NOW</value>
+  </data>
+  <data name="SignatureDestinations" xml:space="preserve">
+    <value>Signature Destinations</value>
+  </data>
+  <data name="ViewAllTours" xml:space="preserve">
+    <value>VIEW ALL TOURS</value>
+  </data>
+  <data name="ViewDetails" xml:space="preserve">
+    <value>View Details</value>
+  </data>
+  <data name="FleetExcellence" xml:space="preserve">
+    <value>FLEET OF EXCELLENCE</value>
+  </data>
+  <data name="ViewAllFleet" xml:space="preserve">
+    <value>VIEW ENTIRE FLEET</value>
+  </data>
+  <data name="AvailableNow" xml:space="preserve">
+    <value>AVAILABLE NOW</value>
+  </data>
+  <data name="Seats" xml:space="preserve">
+    <value>SEATS</value>
+  </data>
+  <data name="Luggage" xml:space="preserve">
+    <value>LUGGAGE</value>
+  </data>
+  <data name="BookingRequest" xml:space="preserve">
+    <value>Booking Request</value>
+  </data>
+  <data name="BookingDescription" xml:space="preserve">
+    <value>Fill out the form to receive an immediate tailored quote.</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="SampleName" xml:space="preserve">
+    <value>John Smith</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="SampleEmail" xml:space="preserve">
+    <value>john@example.com</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>(optional)</value>
+  </data>
+  <data name="ServiceDate" xml:space="preserve">
+    <value>Service Date</value>
+  </data>
+  <data name="DatePlaceholder" xml:space="preserve">
+    <value>dd/mm/yyyy</value>
+  </data>
+  <data name="ServiceType" xml:space="preserve">
+    <value>Service Type</value>
+  </data>
+  <data name="SelectService" xml:space="preserve">
+    <value>Select a service...</value>
+  </data>
+  <data name="SpecialRequests" xml:space="preserve">
+    <value>Message / Special Requests</value>
+  </data>
+  <data name="AdditionalDetails" xml:space="preserve">
+    <value>Provide additional details...</value>
+  </data>
+  <data name="SendBookingRequest" xml:space="preserve">
+    <value>Send Booking Request</value>
+  </data>
+  <data name="OurLocation" xml:space="preserve">
+    <value>Our Headquarters</value>
+  </data>
+  <data name="ContactUs" xml:space="preserve">
+    <value>Contact Us</value>
+  </data>
+  <data name="Mobile" xml:space="preserve">
+    <value>Mobile</value>
+  </data>
+  <data name="YourName" xml:space="preserve">
+    <value>Your Name</value>
+  </data>
+  <data name="EmailAddress" xml:space="preserve">
+    <value>Email Address</value>
+  </data>
+  <data name="WriteRequest" xml:space="preserve">
+    <value>Write your request here...</value>
+  </data>
+  <data name="SendMessage" xml:space="preserve">
+    <value>Send Message</value>
+  </data>
+  <data name="SelectedService" xml:space="preserve">
+    <value>Selected Service</value>
+  </data>
+  <data name="SelectedServiceInfo" xml:space="preserve">
+    <value>Please select your desired service type.</value>
+  </data>
+  <data name="Sending" xml:space="preserve">
+    <value>SENDING...</value>
+  </data>
+  <data name="RequestSuccess" xml:space="preserve">
+    <value>Booking request sent successfully!</value>
+  </data>
+  <data name="MessageSuccess" xml:space="preserve">
+    <value>Message sent successfully!</value>
+  </data>
+  <data name="GenericError" xml:space="preserve">
+    <value>An error occurred. Please try again.</value>
+  </data>
+</root>

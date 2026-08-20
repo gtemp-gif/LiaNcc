@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="FullName" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="SampleName" xml:space="preserve">
+    <value>John Smith</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="SampleEmail" xml:space="preserve">
+    <value>john@example.com</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>(optional)</value>
+  </data>
+  <data name="ServiceDate" xml:space="preserve">
+    <value>Service Date</value>
+  </data>
+  <data name="DatePlaceholder" xml:space="preserve">
+    <value>dd/mm/yyyy</value>
+  </data>
+  <data name="ServiceType" xml:space="preserve">
+    <value>Service Type</value>
+  </data>
+  <data name="SelectService" xml:space="preserve">
+    <value>Select a service...</value>
+  </data>
+  <data name="SelectedService" xml:space="preserve">
+    <value>Selected Service</value>
+  </data>
+  <data name="SelectedServiceInfo" xml:space="preserve">
+    <value>Please select your desired service type.</value>
+  </data>
+  <data name="SpecialRequests" xml:space="preserve">
+    <value>Message / Special Requests</value>
+  </data>
+  <data name="AdditionalDetails" xml:space="preserve">
+    <value>Provide additional details...</value>
+  </data>
+  <data name="SendBookingRequest" xml:space="preserve">
+    <value>Send Booking Request</value>
+  </data>
+  <data name="Sending" xml:space="preserve">
+    <value>SENDING...</value>
+  </data>
+  <data name="RequestSuccess" xml:space="preserve">
+    <value>Booking request sent successfully!</value>
+  </data>
+  <data name="MessageSuccess" xml:space="preserve">
+    <value>Message sent successfully!</value>
+  </data>
+  <data name="GenericError" xml:space="preserve">
+    <value>An error occurred. Please try again.</value>
+  </data>
+</root>

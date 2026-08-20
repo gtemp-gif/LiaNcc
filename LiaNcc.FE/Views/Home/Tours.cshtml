@@ -24,11 +24,12 @@
     <div class="max-w-7xl mx-auto">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
 
+            @{
+                var isItalianTours = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName == "it";
+            }
             @foreach (var tour in Model.Tours)
             {
-                <a asp-action="TourDetail"
-                   asp-controller="Home"
-                   asp-route-slug="@tour.Slug"
+                <a href="@(isItalianTours ? $"/tour/{tour.Slug}" : $"/en/tours/{tour.Slug}")"
                    class="relative h-[600px] group overflow-hidden block charcoal-border">
 
                     <img alt="@tour.Name"

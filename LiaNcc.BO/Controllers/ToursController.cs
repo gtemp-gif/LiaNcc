@@ -83,7 +83,7 @@ namespace LiaNcc.BO.Controllers
                 {
                     CategoryId = model.CategoryId,
                     Name = model.Name,
-                    Slug = model.Slug,
+                    Slug = LiaNcc.Models.Helpers.SlugHelper.NormalizeSlug(model.Slug),
                     Price = model.Price,
                     CoverImageUrl = model.CoverImageUrl,
                     Description = model.Description,
@@ -194,7 +194,7 @@ namespace LiaNcc.BO.Controllers
                     Id = id,
                     CategoryId = model.CategoryId,
                     Name = model.Name,
-                    Slug = model.Slug,
+                    Slug = LiaNcc.Models.Helpers.SlugHelper.NormalizeSlug(model.Slug),
                     Price = model.Price,
                     CoverImageUrl = model.CoverImageUrl,
                     Description = model.Description,

@@ -63,7 +63,8 @@
     else if (path.StartsWith("/tour/", StringComparison.OrdinalIgnoreCase) || path.StartsWith("/en/tours/", StringComparison.OrdinalIgnoreCase))
     {
         var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
-        var slug = segments.LastOrDefault() ?? "";
+        var rawSlug = segments.LastOrDefault() ?? "";
+        var slug = LiaNcc.Models.Helpers.SlugHelper.NormalizeSlug(rawSlug);
         itPath = $"/tour/{slug}";
         enPath = $"/en/tours/{slug}";
     }

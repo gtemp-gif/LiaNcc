@@ -156,7 +156,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach (var tour in Model.FeaturedTours.Take(3))
             {
-                <a class="relative h-[500px] group overflow-hidden block" asp-action="TourDetail" asp-controller="Home" asp-route-slug="@tour.Slug">
+                <a class="relative h-[500px] group overflow-hidden block" href="@(currentCulture == "it" ? $"/tour/{tour.Slug}" : $"/en/tours/{tour.Slug}")">
                     <img alt="@tour.Name - @(currentCulture == "en" ? "Private Tour with Lia NCC" : "Tour Privato con Lia NCC")" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="@MediaUrlBuilder.Build(tour.CoverImageUrl)" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
                     <div class="absolute bottom-10 left-10 right-10">
