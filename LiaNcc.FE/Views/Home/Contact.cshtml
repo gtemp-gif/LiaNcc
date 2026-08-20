@@ -235,18 +235,26 @@
                     params.append('FullName', formData.get('FullName'));
                     params.append('Email', formData.get('Email'));
 
-                    const phone = formData.get('Phone');
-                    if (phone && phone.trim() !== '') params.append('Phone', phone);
-
-                    // Build Concatenated Message for complete data capture
+                    const phone = formData.get('Phone') || '';
                     const departure = formData.get('Departure') || '';
                     const destination = formData.get('Destination') || '';
                     const passengers = formData.get('Passengers') || '';
                     const bags = formData.get('Bags') || '';
                     const notes = formData.get('Notes') || '';
 
-                    const fullMessage = `Luogo di Partenza: ${departure}\nLuogo di Arrivo: ${destination}\nNumero Passeggeri: ${passengers}\nNumero Bagagli: ${bags}\n\nNote/Dettagli aggiuntivi:\n${notes}`;
-                    params.append('Message', fullMessage);
+                    let fullMessage = '';
+                    if (phone && phone.trim() !== '') fullMessage += `Telefono: ${phone}\n`;
+                    if (departure && departure.trim() !== '') fullMessage += `Luogo di Partenza: ${departure}\n`;
+                    if (destination && destination.trim() !== '') fullMessage += `Luogo di Arrivo: ${destination}\n`;
+                    if (passengers && passengers.trim() !== '') fullMessage += `Passeggeri: ${passengers}\n`;
+                    if (bags && bags.trim() !== '') fullMessage += `Bagagli: ${bags}\n`;
+                    if (notes && notes.trim() !== '') fullMessage += `\nNote / Dettagli:\n${notes}`;
+
+                    if (!fullMessage.trim()) {
+                        fullMessage = "Richiesta di informazioni dalla pagina Contatti.";
+                    }
+
+                    params.append('Message', fullMessage.trim());
 
                     const serviceType = formData.get('ServiceTypeId');
                     if (serviceType && serviceType.trim() !== '') {
@@ -263,7 +271,7 @@
                     if (token) params.append('__RequestVerificationToken', token);
 
                     try {
-                        const response = await fetch('/Bookings/Create', {
+                        const response = await fetch('/Contact/SendMessage', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                             body: params.toString()
