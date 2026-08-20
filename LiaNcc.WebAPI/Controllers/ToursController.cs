@@ -120,7 +120,39 @@ namespace LiaNcc.WebAPI.Controllers
         [HttpGet("slug/{slug}/detail")]
         public async Task<ActionResult<Tour>> GetTourDetailBySlug(string slug, [FromQuery] string? culture)
         {
+            var decodedSlug = System.Net.WebUtility.UrlDecode(slug);
+            var cleanSlug = decodedSlug
+                .Replace("/tour/", "")
+                .Replace("tour/", "")
+                .Replace("%2f", "", StringComparison.OrdinalIgnoreCase)
+                .Trim('/', ' ');
+
+            if (cleanSlug.Contains(" ")) cleanSlug = cleanSlug.Replace(" ", "-");
+
             var tour = await _tourRepository.GetTourDetailBySlugAsync(slug);
+            if (tour == null && cleanSlug != slug)
+            {
+                tour = await _tourRepository.GetTourDetailBySlugAsync(cleanSlug);
+            }
+
+            if (tour == null)
+            {
+                // Fallback search across active tours by partial slug or name match
+                var activeTours = await _tourRepository.GetActiveToursAsync();
+                tour = activeTours.FirstOrDefault(t =>
+                    t.Slug != null && (
+                        t.Slug.Equals(cleanSlug, StringComparison.OrdinalIgnoreCase) ||
+                        t.Slug.Contains(cleanSlug, StringComparison.OrdinalIgnoreCase) ||
+                        cleanSlug.Contains(t.Slug, StringComparison.OrdinalIgnoreCase)
+                    )
+                );
+
+                if (tour != null)
+                {
+                    tour = await _tourRepository.GetTourDetailAsync(tour.Id);
+                }
+            }
+
             if (tour == null) return NotFound();
             if (!string.IsNullOrEmpty(culture)) await LocalizeTour(tour, culture);
             return Ok(tour);

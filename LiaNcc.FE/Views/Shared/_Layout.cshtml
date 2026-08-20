@@ -430,9 +430,9 @@
                 <a href="@(isItalian ? "/contatti" : "/en/contact")" class="@(path.Contains("/contatti") || path.Contains("/contact") ? "text-[#D4AF37] border-b border-[#D4AF37] pb-1" : "text-gray-500 hover:text-[#D4AF37] transition-colors duration-300")">@Localizer["Contacts"]</a>
 
                 <div class="flex gap-2">
-                    <a href="@itPath" class="@(isItalian ? "text-[#D4AF37]" : "text-gray-500 hover:text-[#D4AF37]")">IT</a>
+                    <a href="@itPath" class="@(isItalian ? "text-[#D4AF37] font-bold border-b border-[#D4AF37] pb-0.5" : "text-gray-500 hover:text-[#D4AF37] transition-colors")">IT</a>
                     <span class="text-gray-500">|</span>
-                    <a href="@enPath" class="@(!isItalian ? "text-[#D4AF37]" : "text-gray-500 hover:text-[#D4AF37]")">EN</a>
+                    <a href="@enPath" class="@(!isItalian ? "text-[#D4AF37] font-bold border-b border-[#D4AF37] pb-0.5" : "text-gray-500 hover:text-[#D4AF37] transition-colors")">EN</a>
                 </div>
 
                 <a href="@(isItalian ? "/contatti" : "/en/contact")" class="btn-secondary !text-[10px] !py-3">@Localizer["BookNow"]</a>
@@ -452,9 +452,9 @@
                 <a href="@(isItalian ? "/contatti" : "/en/contact")" class="mobile-link text-white hover:text-[#D4AF37] text-lg">@Localizer["Contacts"]</a>
 
                 <div class="flex gap-6 mt-4 border-t border-[#1A1A1A] pt-8 w-[60%] justify-center">
-                    <a href="@itPath" class="@(isItalian ? "text-[#D4AF37]" : "text-gray-500") text-xl">IT</a>
+                    <a href="@itPath" class="@(isItalian ? "text-[#D4AF37] font-bold" : "text-gray-500") text-xl">IT</a>
                     <span class="text-gray-500 text-xl">|</span>
-                    <a href="@enPath" class="@(!isItalian ? "text-[#D4AF37]" : "text-gray-500") text-xl">EN</a>
+                    <a href="@enPath" class="@(!isItalian ? "text-[#D4AF37] font-bold" : "text-gray-500") text-xl">EN</a>
                 </div>
 
                 <a href="@(isItalian ? "/contatti" : "/en/contact")" class="mobile-link bg-[#D4AF37] text-black px-10 py-5 mt-6 text-xs font-bold tracking-[0.3em]">@Localizer["BookNow"]</a>

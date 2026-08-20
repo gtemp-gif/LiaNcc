@@ -133,13 +133,35 @@ namespace LiaNcc.FE.Controllers
             return View(model);
         }
 
-        [HttpGet("tour/{slug}")]
-        [HttpGet("en/tours/{slug}")]
+        [HttpGet("tour/{*slug}")]
+        [HttpGet("en/tours/{*slug}")]
         [HttpGet("Home/TourDetail")]
         public async Task<IActionResult> TourDetail(string slug)
         {
             var culture = CurrentCulture;
             var path = Request.Path.Value ?? "";
+
+            // Sanitize malformed or encoded tour slugs (e.g. %2Ftour%2Fmatera... or tour/matera... or tour aliano/carlo levi)
+            if (!string.IsNullOrEmpty(slug))
+            {
+                var decodedSlug = System.Net.WebUtility.UrlDecode(slug);
+                var cleanSlug = decodedSlug
+                    .Replace("/tour/", "")
+                    .Replace("tour/", "")
+                    .Replace("%2f", "", StringComparison.OrdinalIgnoreCase)
+                    .Trim('/', ' ');
+
+                if (cleanSlug.Contains(" "))
+                {
+                    cleanSlug = cleanSlug.Replace(" ", "-");
+                }
+
+                if (cleanSlug != slug)
+                {
+                    var cleanTarget = culture == "en" ? $"/en/tours/{cleanSlug}" : $"/tour/{cleanSlug}";
+                    return RedirectPermanent(cleanTarget);
+                }
+            }
 
             if (path.StartsWith("/Home/TourDetail", StringComparison.OrdinalIgnoreCase))
             {
