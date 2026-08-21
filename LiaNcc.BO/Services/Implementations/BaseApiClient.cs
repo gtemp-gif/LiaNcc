@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 using LiaNcc.BO.Services.Interfaces;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using System.Net.Http.Headers;
 using System.Text.Json;
@@ -48,21 +49,24 @@ namespace LiaNcc.BO.Services.Implementations
                 var httpContext = _httpContextAccessor.HttpContext;
                 if (httpContext != null)
                 {
+                    // Sign out the cookie authentication to prevent infinite redirect loops on invalid/expired JWT
+                    httpContext.SignOutAsync(Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationDefaults.AuthenticationScheme).GetAwaiter().GetResult();
+
                     // For AJAX/fetch requests, we shouldn't redirect but return 401
                     var isAjax = httpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
                     if (!isAjax)
                     {
                         var loginPath = "/Auth/Login";
-                        // If we are under a virtual application, we need to consider it
                         if (httpContext.Request.PathBase.HasValue)
                         {
                             loginPath = httpContext.Request.PathBase.Value + loginPath;
                         }
                         httpContext.Response.Redirect(loginPath);
                         httpContext.Response.CompleteAsync().GetAwaiter().GetResult();
-                        return;
+                        throw new UnauthorizedAccessException("Session expired or unauthorized API access.");
                     }
                 }
+                throw new UnauthorizedAccessException("Unauthorized API access.");
             }
             response.EnsureSuccessStatusCode();
         }

@@ -356,7 +356,7 @@
         var address = company?.Address ?? "Via della Rimembranza, 108";
         var cityZip = $"{(company?.City ?? "Grassano")} - {(company?.ZipCode ?? "75014")}".Trim();
         var country = company?.Country ?? "Italia";
-        var isItalian = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName == "it";
+        var isItalian = currentCulture == "it";
 
         var waMessage = isItalian
             ? "Salve LIA NCC, vorrei informazioni sui vostri servizi di noleggio con conducente."

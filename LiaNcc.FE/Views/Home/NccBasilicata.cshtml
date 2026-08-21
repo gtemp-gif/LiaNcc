@@ -2,7 +2,7 @@
 @inject IViewLocalizer Localizer
 @model HomeViewModel
 @{
-    var currentCulture = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName;
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
     var metaTitle = Model?.Page?.MetaTitle;
     var metaDescription = Model?.Page?.MetaDescription;
 

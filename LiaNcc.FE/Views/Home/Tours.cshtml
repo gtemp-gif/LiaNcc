@@ -25,7 +25,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
 
             @{
-                var isItalianTours = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName == "it";
+                var isItalianTours = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "it";
             }
             @foreach (var tour in Model.Tours)
             {
