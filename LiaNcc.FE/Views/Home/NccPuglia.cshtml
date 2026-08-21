@@ -216,7 +216,7 @@
             const dateInput = document.getElementById('custom-date-picker');
             if (dateInput) {
                 flatpickr(dateInput, {
-                    locale: (currentCulture === "en" ? "default" : "it"),
+                    locale: "@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" === "en" ? "default" : "it",
                     dateFormat: "d/m/Y",
                     minDate: "today",
                     disableMobile: true

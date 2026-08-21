@@ -347,7 +347,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             const dateInput = document.getElementById('custom-date-picker');
             if (dateInput) {
-                flatpickr(dateInput, { locale: (currentCulture === "en" ? "default" : "it"), dateFormat: "d/m/Y", minDate: "today", disableMobile: true });
+                flatpickr(dateInput, { locale: "@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" === "en" ? "default" : "it", dateFormat: "d/m/Y", minDate: "today", disableMobile: true });
             }
 
             const desktopServiceSelect = document.getElementById('desktop-service-select');
