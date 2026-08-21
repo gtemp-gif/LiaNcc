@@ -408,11 +408,11 @@
 
                     // VALIDAZIONE RIGIDA
                     if (!finalServiceValue || finalServiceValue.trim() === "") {
-                        alert("Seleziona il tipo di servizio desiderato.");
+                        alert(locSelectServiceError);
                         return;
                     }
                     if (!finalGuestsValue || finalGuestsValue.trim() === "") {
-                        alert("Seleziona il numero di ospiti.");
+                        alert(locSelectGuestsError);
                         return;
                     }
 
@@ -432,7 +432,7 @@
                     
                     params.append('SourcePage', 'Flotta: ' + document.getElementById('selectedCarName').innerText);
                     params.append('FullName', formData.get('FullName'));
-                    params.append('@Localizer["Email"]', formData.get('@Localizer["Email"]'));
+                    params.append('Email', formData.get('Email'));
                     params.append('MaxSeats', finalGuestsValue);
 
                     const phone = formData.get('Phone');
@@ -468,12 +468,12 @@
                         try {
                             result = await response.json();
                         } catch (jsonError) {
-                            result = { success: response.ok, message: "Richiesta inviata con successo!" };
+                            result = { success: response.ok, message: locRequestSuccess };
                         }
                         
                         // 2. CONTROLLO SUCCESSO
-                        if (response.ok) {
-                            messageDiv.textContent = result.message || "Richiesta inviata con successo!";
+                        if (response.ok && result.success) {
+                            messageDiv.textContent = result.message || locRequestSuccess;
                             messageDiv.classList.remove('hidden', 'text-red-500');
                             messageDiv.classList.add('text-green-500');
                             
@@ -496,7 +496,7 @@
                         }
                     } catch (error) {
                         console.error('Error:', error);
-                        messageDiv.textContent = "Errore durante l'invio. Riprova.";
+                        messageDiv.textContent = locRequestError;
                         messageDiv.classList.remove('hidden', 'text-green-500');
                         messageDiv.classList.add('text-red-500');
                         

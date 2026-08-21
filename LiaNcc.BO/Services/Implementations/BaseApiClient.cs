@@ -62,8 +62,7 @@ namespace LiaNcc.BO.Services.Implementations
                             loginPath = httpContext.Request.PathBase.Value + loginPath;
                         }
                         httpContext.Response.Redirect(loginPath);
-                        httpContext.Response.CompleteAsync().GetAwaiter().GetResult();
-                        throw new UnauthorizedAccessException("Session expired or unauthorized API access.");
+                        return;
                     }
                 }
                 throw new UnauthorizedAccessException("Unauthorized API access.");
