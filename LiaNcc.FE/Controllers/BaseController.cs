@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using System.Globalization;
@@ -10,23 +11,28 @@ namespace LiaNcc.FE.Controllers
 
         public override async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
         {
-            var path = context.HttpContext.Request.Path.Value ?? "";
-            var isEnglish = path.StartsWith("/en/", StringComparison.OrdinalIgnoreCase) ||
+            var req = context.HttpContext.Request;
+            var path = req.Path.Value ?? "";
+
+            bool isEnglish = path.StartsWith("/en/", StringComparison.OrdinalIgnoreCase) ||
                             path.Equals("/en", StringComparison.OrdinalIgnoreCase) ||
-                            (context.HttpContext.Request.Query.TryGetValue("culture", out var cultureVal) &&
-                             cultureVal.ToString().Equals("en", StringComparison.OrdinalIgnoreCase)) ||
-                            (context.HttpContext.Request.Query.TryGetValue("ui-culture", out var uiCultureVal) &&
-                             uiCultureVal.ToString().Equals("en", StringComparison.OrdinalIgnoreCase));
+                            (req.Query.TryGetValue("culture", out var cVal) && cVal.ToString().Equals("en", StringComparison.OrdinalIgnoreCase)) ||
+                            (req.Query.TryGetValue("ui-culture", out var uicVal) && uicVal.ToString().Equals("en", StringComparison.OrdinalIgnoreCase));
 
             var cultureCode = isEnglish ? "en" : "it";
             var culture = new CultureInfo(cultureCode);
             CultureInfo.CurrentCulture = culture;
             CultureInfo.CurrentUICulture = culture;
 
-            // Update RequestCultureFeature
-            var requestCulture = new Microsoft.AspNetCore.Localization.RequestCulture(culture, culture);
-            context.HttpContext.Features.Set<Microsoft.AspNetCore.Localization.IRequestCultureFeature>(
-                new Microsoft.AspNetCore.Localization.RequestCultureFeature(requestCulture, null));
+            var requestCulture = new RequestCulture(culture, culture);
+            context.HttpContext.Features.Set<IRequestCultureFeature>(
+                new RequestCultureFeature(requestCulture, null));
+
+            context.HttpContext.Response.Cookies.Append(
+                CookieRequestCultureProvider.DefaultCookieName,
+                CookieRequestCultureProvider.MakeCookieValue(requestCulture),
+                new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1), IsEssential = true, SameSite = SameSiteMode.Lax }
+            );
 
             await next();
         }

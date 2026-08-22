@@ -34,7 +34,7 @@
             <button class="bg-[#D4AF37] text-black px-10 py-5 font-bold uppercase text-xs tracking-widest hover:scale-105 transition-transform" onclick="document.getElementById('booking-form').scrollIntoView({behavior: 'smooth'})">
                 @(currentCulture == "en" ? "Book Driver Now" : "Prenota Ora Autista")
             </button>
-            <a class="btn-secondary !text-xs !py-5 !px-10" href="/">
+            <a class="btn-secondary !text-xs !py-5 !px-10" href="@(currentCulture == "en" ? "/en" : "/")">
                 @(currentCulture == "en" ? "Back to Home Page" : "Torna alla Home Page")
             </a>
         </div>
@@ -216,7 +216,7 @@
             const dateInput = document.getElementById('custom-date-picker');
             if (dateInput) {
                 flatpickr(dateInput, {
-                    locale: "it",
+                    locale: "@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" === "en" ? "default" : "it",
                     dateFormat: "d/m/Y",
                     minDate: "today",
                     disableMobile: true

@@ -339,7 +339,7 @@
         List<CompanyContactDto> contacts = new List<CompanyContactDto>();
         try
         {
-            company = await CompanyApi.GetCompanyProfileAsync();
+            company = await CompanyApi.GetCompanyProfileAsync(currentCulture);
             contacts = await CompanyApi.GetContactsAsync();
         }
         catch { }
@@ -477,8 +477,8 @@
 
                     <div class="flex flex-col gap-4 items-end text-right">
                         <span class="text-[#D4AF37] font-bold text-[9px] tracking-widest uppercase mb-1">@Localizer["Legal"]</span>
-                        <a asp-controller="Home" asp-action="Legal" asp-fragment="privacy" class="mobile-link font-bold text-[10px] tracking-[0.2em] uppercase text-gray-400 hover:text-[#D4AF37] transition-all">@Localizer["PrivacyPolicy"]</a>
-                        <a asp-controller="Home" asp-action="Legal" asp-fragment="termini" class="mobile-link font-bold text-[10px] tracking-[0.2em] uppercase text-gray-400 hover:text-[#D4AF37] transition-all">@Localizer["TermsConditions"]</a>
+                        <a href="@(isItalian ? "/note-legali#privacy" : "/en/legal#privacy")" class="mobile-link font-bold text-[10px] tracking-[0.2em] uppercase text-gray-400 hover:text-[#D4AF37] transition-all">@Localizer["PrivacyPolicy"]</a>
+                        <a href="@(isItalian ? "/note-legali#termini" : "/en/legal#termini")" class="mobile-link font-bold text-[10px] tracking-[0.2em] uppercase text-gray-400 hover:text-[#D4AF37] transition-all">@Localizer["TermsConditions"]</a>
                     </div>
                 </div>
                 <div class="w-full text-center border-t border-[#1A1A1A] pt-6 mt-8">
@@ -507,7 +507,7 @@
 
                 <!-- Brand -->
                 <div class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
-                    <a asp-action="Index" asp-controller="Home" class="mb-10">
+                    <a href="@(isItalian ? "/" : "/en")" class="mb-10">
                         <img alt="LIA NCC Logo"
                              class="h-20 w-auto object-contain"
                              src="~/img/LiaNcc_logo.jpeg" />
