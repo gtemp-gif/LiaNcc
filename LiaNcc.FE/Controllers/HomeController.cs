@@ -144,19 +144,9 @@ namespace LiaNcc.FE.Controllers
             // Sanitize malformed or encoded tour slugs (e.g. %2Ftour%2Fmatera... or tour/matera... or tour aliano/carlo levi)
             if (!string.IsNullOrEmpty(slug))
             {
-                var decodedSlug = System.Net.WebUtility.UrlDecode(slug);
-                var cleanSlug = decodedSlug
-                    .Replace("/tour/", "")
-                    .Replace("tour/", "")
-                    .Replace("%2f", "", StringComparison.OrdinalIgnoreCase)
-                    .Trim('/', ' ');
+                var cleanSlug = LiaNcc.Models.Helpers.SlugHelper.NormalizeSlug(slug);
 
-                if (cleanSlug.Contains(" "))
-                {
-                    cleanSlug = cleanSlug.Replace(" ", "-");
-                }
-
-                if (cleanSlug != slug)
+                if (!string.IsNullOrEmpty(cleanSlug) && cleanSlug != slug)
                 {
                     var cleanTarget = culture == "en" ? $"/en/tours/{cleanSlug}" : $"/tour/{cleanSlug}";
                     return RedirectPermanent(cleanTarget);

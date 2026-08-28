@@ -120,17 +120,10 @@ namespace LiaNcc.WebAPI.Controllers
         [HttpGet("slug/{slug}/detail")]
         public async Task<ActionResult<Tour>> GetTourDetailBySlug(string slug, [FromQuery] string? culture)
         {
-            var decodedSlug = System.Net.WebUtility.UrlDecode(slug);
-            var cleanSlug = decodedSlug
-                .Replace("/tour/", "")
-                .Replace("tour/", "")
-                .Replace("%2f", "", StringComparison.OrdinalIgnoreCase)
-                .Trim('/', ' ');
-
-            if (cleanSlug.Contains(" ")) cleanSlug = cleanSlug.Replace(" ", "-");
+            var cleanSlug = LiaNcc.Models.Helpers.SlugHelper.NormalizeSlug(slug);
 
             var tour = await _tourRepository.GetTourDetailBySlugAsync(slug);
-            if (tour == null && cleanSlug != slug)
+            if (tour == null && !string.IsNullOrEmpty(cleanSlug) && cleanSlug != slug)
             {
                 tour = await _tourRepository.GetTourDetailBySlugAsync(cleanSlug);
             }

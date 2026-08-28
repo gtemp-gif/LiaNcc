@@ -2,7 +2,7 @@
 @inject IViewLocalizer Localizer
 @model HomeViewModel
 @{
-    var currentCulture = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName;
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
     if (currentCulture == "en")
     {
         ViewData["Title"] = "Lia NCC | Matera Chauffeur, Bari Airport Transfer, Private Driver Basilicata";
@@ -49,7 +49,7 @@
             @if (heroSection == null || !heroSection.CallToActions.Any())
             {
                 <button class="bg-[#D4AF37] text-black px-10 py-5 font-bold uppercase text-xs tracking-widest hover:scale-105 transition-transform" onclick="document.getElementById('booking-form').scrollIntoView({behavior: 'smooth'})">@Localizer["BookJourney"]</button>
-                <a class="btn-secondary !text-xs !py-5 !px-10" asp-action="Fleet" asp-controller="Home">@Localizer["DiscoverFleet"]</a>
+                <a class="btn-secondary !text-xs !py-5 !px-10" href="@(currentCulture == "en" ? "/en/fleet" : "/flotta")">@Localizer["DiscoverFleet"]</a>
             }
         </div>
     </div>
@@ -151,12 +151,12 @@
                 <h2 class="text-4xl md:text-5xl font-semibold text-white tracking-tight section-title text-[24px] font-medium">@(toursSection?.Title ?? Localizer["SignatureDestinations"].Value)</h2>
                 <div class="w-24 h-1 bg-[#D4AF37] mt-4"></div>
             </div>
-            <a class="group font-display uppercase text-[#D4AF37] text-[12px] tracking-[0.2em] transition-all duration-300 hover:underline hover:underline-offset-4" asp-action="Tours" asp-controller="Home">@Localizer["ViewAllTours"] <span class="inline-block transition-transform duration-300 group-hover:translate-x-2">➔</span></a>
+            <a class="group font-display uppercase text-[#D4AF37] text-[12px] tracking-[0.2em] transition-all duration-300 hover:underline hover:underline-offset-4" href="@(currentCulture == "en" ? "/en/tours" : "/tour")">@Localizer["ViewAllTours"] <span class="inline-block transition-transform duration-300 group-hover:translate-x-2">➔</span></a>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach (var tour in Model.FeaturedTours.Take(3))
             {
-                <a class="relative h-[500px] group overflow-hidden block" asp-action="TourDetail" asp-controller="Home" asp-route-slug="@tour.Slug">
+                <a class="relative h-[500px] group overflow-hidden block" href="@(currentCulture == "it" ? $"/tour/{tour.Slug}" : $"/en/tours/{tour.Slug}")">
                     <img alt="@tour.Name - @(currentCulture == "en" ? "Private Tour with Lia NCC" : "Tour Privato con Lia NCC")" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="@MediaUrlBuilder.Build(tour.CoverImageUrl)" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
                     <div class="absolute bottom-10 left-10 right-10">
@@ -180,7 +180,7 @@
                 <h2 class="text-4xl md:text-5xl font-semibold text-white tracking-tight section-title text-[24px] font-medium">@(fleetSection?.Title ?? Localizer["FleetExcellence"].Value)</h2>
                 <div class="w-24 h-1 bg-[#D4AF37] mt-4"></div>
             </div>
-            <a class="group font-display uppercase text-[#D4AF37] text-[12px] tracking-[0.2em] transition-all duration-300 hover:underline hover:underline-offset-4" asp-action="Fleet" asp-controller="Home">@Localizer["ViewAllFleet"] <span class="inline-block transition-transform duration-300 group-hover:translate-x-2">➔</span></a>
+            <a class="group font-display uppercase text-[#D4AF37] text-[12px] tracking-[0.2em] transition-all duration-300 hover:underline hover:underline-offset-4" href="@(currentCulture == "en" ? "/en/fleet" : "/flotta")">@Localizer["ViewAllFleet"] <span class="inline-block transition-transform duration-300 group-hover:translate-x-2">➔</span></a>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             @foreach (var vehicle in Model.FeaturedVehicles.Take(3))
