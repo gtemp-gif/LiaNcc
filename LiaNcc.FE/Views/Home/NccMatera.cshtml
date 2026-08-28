@@ -3,15 +3,18 @@
 @model HomeViewModel
 @{
     var currentCulture = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName;
+    var metaTitle = Model?.Page?.MetaTitle;
+    var metaDescription = Model?.Page?.MetaDescription;
+
     if (currentCulture == "en")
     {
-        ViewData["Title"] = "NCC Matera | Private Chauffeur, Airport Transfers & Private Tours";
-        ViewData["MetaDescription"] = "Exclusive Chauffeur Service in Matera and Basilicata. Travel in premium luxury Mercedes-Benz vehicles with professional private drivers. Airport transfers, private tours and corporate travel available 24/7.";
+        ViewData["Title"] = !string.IsNullOrWhiteSpace(metaTitle) ? metaTitle : "NCC Matera | Private Chauffeur, Airport Transfers & Private Tours";
+        ViewData["MetaDescription"] = !string.IsNullOrWhiteSpace(metaDescription) ? metaDescription : "Exclusive Chauffeur Service in Matera and Basilicata. Travel in premium luxury Mercedes-Benz vehicles with professional private drivers. Airport transfers, private tours and corporate travel available 24/7.";
     }
     else
     {
-        ViewData["Title"] = "NCC Matera | Autista Privato, Transfer Aeroporti e Tour di Lusso";
-        ViewData["MetaDescription"] = "Servizio NCC Matera e Basilicata di alto livello. Noleggio auto con conducente per transfer da aeroporti di Bari/Brindisi, tour privati e viaggi d'affari con autisti professionisti 24/7.";
+        ViewData["Title"] = !string.IsNullOrWhiteSpace(metaTitle) ? metaTitle : "NCC Matera | Autista Privato, Transfer Aeroporti e Tour di Lusso";
+        ViewData["MetaDescription"] = !string.IsNullOrWhiteSpace(metaDescription) ? metaDescription : "Servizio NCC Matera e Basilicata di alto livello. Noleggio auto con conducente per transfer da aeroporti di Bari/Brindisi, tour privati e viaggi d'affari con autisti professionisti 24/7.";
     }
     Layout = "_Layout";
 }
@@ -251,7 +254,7 @@
 
                         <select id="desktop-service-select" class="hidden md:block w-full truncate bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-gray-500 py-4 pr-10 font-light text-[15px] transition-all cursor-pointer outline-none appearance-none !bg-none" style="-webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none !important; color-scheme: dark;">
                             <option class="bg-black text-gray-500" value="" hidden selected>@Localizer["SelectService"]</option>
-                            @if (Model.Services != null)
+                            @if (Model?.Services != null)
                             {
                                 @foreach (var service in Model.Services)
                                 {
@@ -269,7 +272,7 @@
                             </div>
 
                             <ul id="service-menu" class="hidden absolute top-[100%] left-0 w-full bg-[#050505] border border-[#1A1A1A] shadow-2xl m-0 p-0 list-none max-h-64 overflow-y-auto">
-                                @if (Model.Services != null)
+                                @if (Model?.Services != null)
                                 {
                                     @foreach (var service in Model.Services)
                                     {

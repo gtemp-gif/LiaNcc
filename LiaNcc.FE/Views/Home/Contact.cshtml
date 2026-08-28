@@ -1,0 +1,320 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@model HomeViewModel
+@{
+    var currentCulture = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName;
+    var metaTitle = Model?.Page?.MetaTitle;
+    var metaDescription = Model?.Page?.MetaDescription;
+
+    if (currentCulture == "en")
+    {
+        ViewData["Title"] = !string.IsNullOrWhiteSpace(metaTitle) ? metaTitle : "Contact LIA NCC | Chauffeur Quote Matera, Bari & Basilicata";
+        ViewData["MetaDescription"] = !string.IsNullOrWhiteSpace(metaDescription) ? metaDescription : "Contact LIA NCC for custom quotes on transfers, Matera and Bari chauffeur service, and private tours. Telephone, email and booking form.";
+    }
+    else
+    {
+        ViewData["Title"] = !string.IsNullOrWhiteSpace(metaTitle) ? metaTitle : "Contatti LIA NCC | Preventivo NCC Matera, Bari e Basilicata";
+        ViewData["MetaDescription"] = !string.IsNullOrWhiteSpace(metaDescription) ? metaDescription : "Contatta LIA NCC per un preventivo su transfer, NCC a Matera e Bari, tour in Basilicata e Puglia. Telefono, email e richiesta online.";
+    }
+    Layout = "_Layout";
+}
+
+<!-- Hero Section -->
+<section class="relative h-[45vh] flex items-center justify-center text-center px-6 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img alt="@(currentCulture == "en" ? "Contact Lia NCC - Private Chauffeur" : "Contatti Lia NCC - Autista Privato")" class="w-full h-full object-cover cinematic-img" src="https://www.liancc.it/LiaNccFiles/hero.png" />
+        <div class="absolute inset-0 hero-mask"></div>
+    </div>
+    <div class="relative z-10 max-w-5xl">
+        <span class="font-bold text-primary tracking-[0.4em] uppercase text-xs mb-6 block">@(currentCulture == "en" ? "GET IN TOUCH" : "MESSAGGIO DIRETTO")</span>
+        <h1 class="text-4xl md:text-5xl font-medium text-white mb-4 tracking-tight uppercase" style="letter-spacing: 3px;">
+            @(currentCulture == "en" ? "Contact & Reservations" : "Contatti e Prenotazioni")
+        </h1>
+        <div class="w-24 h-1 bg-[#D4AF37] mx-auto"></div>
+    </div>
+</section>
+
+<!-- Contact Info & Form Section -->
+<section class="py-24 px-6 md:px-16 bg-black text-gray-300">
+    <div class="w-full max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+
+            <!-- Left column: Company info -->
+            <div class="lg:col-span-4 space-y-12">
+                <div>
+                    <h2 class="text-2xl font-semibold text-white uppercase tracking-wider mb-4">@(currentCulture == "en" ? "Our Coordinates" : "I Nostri Recapiti")</h2>
+                    <div class="w-16 h-0.5 bg-[#D4AF37] mb-8"></div>
+                    <p class="font-light text-[15px] leading-relaxed">
+                        @(currentCulture == "en" ? "Our support team and chauffeurs operate 24 hours a day, 7 days a week. Feel free to contact us via telephone, email, or by filling out our online booking request form." : "Siamo attivi h24, 7 giorni su 7 per soddisfare ogni vostra esigenza stradale o logistica. Contattateci direttamente tramite i nostri canali.")
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Sede -->
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary text-3xl shrink-0">location_on</span>
+                        <div>
+                            <h4 class="font-bold text-white text-[11px] uppercase tracking-widest mb-1">@(currentCulture == "en" ? "Headquarters" : "Sede Legale ed Operativa")</h4>
+                            <p class="font-light text-[14px] text-gray-400">
+                                LIA NCC di Nicola Lia<br />
+                                Viale della Rimembranza, 108<br />
+                                75014 Grassano (MT) - Basilicata
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Telefono -->
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary text-3xl shrink-0">phone_iphone</span>
+                        <div>
+                            <h4 class="font-bold text-white text-[11px] uppercase tracking-widest mb-1">@(currentCulture == "en" ? "Phone" : "Telefono & WhatsApp")</h4>
+                            <p class="font-light text-[14px] text-gray-400">
+                                <a href="tel:+393337159308" class="hover:text-primary transition-colors">+39 333 715 9308</a><br />
+                                <a href="tel:+393505763433" class="hover:text-primary transition-colors">+39 350 576 3433</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary text-3xl shrink-0">mail</span>
+                        <div>
+                            <h4 class="font-bold text-white text-[11px] uppercase tracking-widest mb-1">Email</h4>
+                            <p class="font-light text-[14px] text-gray-400">
+                                <a href="mailto:liamoto@alice.it" class="hover:text-primary transition-colors break-all">liamoto@alice.it</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right column: Premium form -->
+            <div class="lg:col-span-8">
+                <div class="charcoal-border bg-[#050505] p-8 md:p-12">
+                    <h3 class="text-white font-semibold text-2xl uppercase tracking-wider mb-8 text-center lg:text-left">
+                        @(currentCulture == "en" ? "Request a Private Quote" : "Richiesta Preventivo Online")
+                    </h3>
+
+                    <form id="form-booking-contact" class="space-y-8">
+                        @Html.AntiForgeryToken()
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["FullName"]</label>
+                                <input name="FullName" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-3 font-light text-[14px] transition-all placeholder-gray-500" placeholder="@Localizer["SampleName"]" type="text" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["Email"]</label>
+                                <input name="Email" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-3 font-light text-[14px] transition-all placeholder-gray-500" placeholder="@Localizer["SampleEmail"]" type="email" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-2 flex flex-col">
+                                <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["Phone"] <span class="text-gray-500 normal-case tracking-normal">@Localizer["Optional"]</span></label>
+                                <input name="Phone" type="tel" placeholder="+39 333 1234567" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] text-white placeholder-gray-500 py-3 font-light text-[14px] focus:ring-0 focus:border-[#D4AF37] transition-colors" />
+                            </div>
+                            <div class="space-y-2 relative flex flex-col z-0">
+                                <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["ServiceDate"]</label>
+                                <input type="text" name="ServiceDateStr" id="custom-date-picker" placeholder="@Localizer["DatePlaceholder"]" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-3 font-light text-[14px] transition-all cursor-pointer outline-none placeholder-gray-500" />
+                                <span class="material-symbols-outlined absolute right-0 bottom-3 text-gray-500 pointer-events-none">calendar_today</span>
+                            </div>
+                        </div>
+
+                        <!-- Departure & Destination -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@(currentCulture == "en" ? "Departure Location" : "Località di Partenza")</label>
+                                <input name="Departure" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-3 font-light text-[14px] transition-all placeholder-gray-500" placeholder="e.g. Aeroporto di Bari (BRI)" type="text" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@(currentCulture == "en" ? "Destination Location" : "Località di Arrivo")</label>
+                                <input name="Destination" required class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-3 font-light text-[14px] transition-all placeholder-gray-500" placeholder="e.g. Matera Centro" type="text" />
+                            </div>
+                        </div>
+
+                        <!-- Passengers & Bags -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@(currentCulture == "en" ? "Passengers" : "Passeggeri")</label>
+                                <select name="Passengers" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-gray-400 py-3 font-light text-[14px] transition-all cursor-pointer outline-none select-dark" style="color-scheme: dark;">
+                                    <option class="bg-black text-white" value="1">1 @(currentCulture == "en" ? "Passenger" : "Passeggero")</option>
+                                    <option class="bg-black text-white" value="2">2 @(currentCulture == "en" ? "Passengers" : "Passeggeri")</option>
+                                    <option class="bg-black text-white" value="3">3 @(currentCulture == "en" ? "Passengers" : "Passeggeri")</option>
+                                    <option class="bg-black text-white" value="4">4 @(currentCulture == "en" ? "Passengers" : "Passeggeri")</option>
+                                    <option class="bg-black text-white" value="5">5 @(currentCulture == "en" ? "Passengers" : "Passeggeri")</option>
+                                    <option class="bg-black text-white" value="6">6 @(currentCulture == "en" ? "Passengers" : "Passeggeri")</option>
+                                    <option class="bg-black text-white" value="7">7 @(currentCulture == "en" ? "Passengers" : "Passeggeri")</option>
+                                    <option class="bg-black text-white" value="8">8 @(currentCulture == "en" ? "Passengers" : "Passeggeri")</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@(currentCulture == "en" ? "Luggage (Bags)" : "Bagagli")</label>
+                                <select name="Bags" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-gray-400 py-3 font-light text-[14px] transition-all cursor-pointer outline-none select-dark" style="color-scheme: dark;">
+                                    <option class="bg-black text-white" value="0">0 @(currentCulture == "en" ? "Bags" : "Bagagli")</option>
+                                    <option class="bg-black text-white" value="1">1 @(currentCulture == "en" ? "Bag" : "Bagaglio")</option>
+                                    <option class="bg-black text-white" value="2">2 @(currentCulture == "en" ? "Bags" : "Bagagli")</option>
+                                    <option class="bg-black text-white" value="3">3 @(currentCulture == "en" ? "Bags" : "Bagagli")</option>
+                                    <option class="bg-black text-white" value="4">4 @(currentCulture == "en" ? "Bags" : "Bagagli")</option>
+                                    <option class="bg-black text-white" value="5">5+ @(currentCulture == "en" ? "Bags" : "Bagagli")</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-8">
+                            <div class="space-y-2 relative flex flex-col w-full z-10" id="service-dropdown-container">
+                                <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["ServiceType"]</label>
+                                <select name="ServiceTypeId" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-gray-400 py-3 font-light text-[14px] transition-all cursor-pointer outline-none select-dark" style="color-scheme: dark;">
+                                    <option class="bg-black text-gray-500" value="" selected>@Localizer["SelectService"]</option>
+                                    @if (Model?.Services != null)
+                                    {
+                                        @foreach (var service in Model.Services)
+                                        {
+                                            <option class="bg-black text-white" value="@service.Id">@service.Name</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="font-bold text-[#D4AF37] text-[10px] uppercase tracking-widest">@Localizer["SpecialRequests"] <span class="text-gray-500 normal-case tracking-normal">@Localizer["Optional"]</span></label>
+                            <textarea name="Notes" class="w-full bg-transparent border-0 border-b border-[#1A1A1A] focus:border-[#D4AF37] focus:ring-0 text-white py-3 font-light text-[14px] transition-all resize-none placeholder-gray-500" placeholder="@Localizer["AdditionalDetails"]" rows="3"></textarea>
+                        </div>
+
+                        <button class="w-full py-5 bg-[#D4AF37] text-black font-bold uppercase text-[12px] tracking-[0.2em] hover:bg-[#E5C158] transition-all mt-6 flex items-center justify-center" type="submit">
+                            @Localizer["SendBookingRequest"]
+                        </button>
+                        <div id="booking-message" class="hidden mt-4 p-4 text-center font-bold"></div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const locSelectService = `@Localizer["SelectService"]`;
+        const locErrSelectService = `@Localizer["SelectedServiceInfo"]`;
+        const locSending = `@Localizer["Sending"]`;
+        const locSuccess = `@Localizer["RequestSuccess"]`;
+        const locError = `@Localizer["GenericError"]`;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('custom-date-picker');
+            if (dateInput) {
+                flatpickr(dateInput, {
+                    locale: "it",
+                    dateFormat: "d/m/Y",
+                    minDate: "today",
+                    disableMobile: true
+                });
+            }
+
+            const bookingForm = document.getElementById('form-booking-contact');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+
+                    const messageDiv = document.getElementById('booking-message');
+                    messageDiv.classList.add('hidden');
+
+                    const submitBtn = bookingForm.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn.innerHTML;
+
+                    submitBtn.innerHTML = `<svg class="animate-spin inline-block mr-2 h-4 w-4 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> ${locSending}`;
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+
+                    const formData = new FormData(bookingForm);
+                    const params = new URLSearchParams();
+
+                    params.append('SourcePage', 'Contact Page');
+                    params.append('FullName', formData.get('FullName'));
+                    params.append('Email', formData.get('Email'));
+
+                    const phone = formData.get('Phone') || '';
+                    const departure = formData.get('Departure') || '';
+                    const destination = formData.get('Destination') || '';
+                    const passengers = formData.get('Passengers') || '';
+                    const bags = formData.get('Bags') || '';
+                    const notes = formData.get('Notes') || '';
+
+                    let fullMessage = '';
+                    if (phone && phone.trim() !== '') fullMessage += `Telefono: ${phone}\n`;
+                    if (departure && departure.trim() !== '') fullMessage += `Luogo di Partenza: ${departure}\n`;
+                    if (destination && destination.trim() !== '') fullMessage += `Luogo di Arrivo: ${destination}\n`;
+                    if (passengers && passengers.trim() !== '') fullMessage += `Passeggeri: ${passengers}\n`;
+                    if (bags && bags.trim() !== '') fullMessage += `Bagagli: ${bags}\n`;
+                    if (notes && notes.trim() !== '') fullMessage += `\nNote / Dettagli:\n${notes}`;
+
+                    if (!fullMessage.trim()) {
+                        fullMessage = "Richiesta di informazioni dalla pagina Contatti.";
+                    }
+
+                    params.append('Message', fullMessage.trim());
+
+                    const serviceType = formData.get('ServiceTypeId');
+                    if (serviceType && serviceType.trim() !== '') {
+                        params.append('ServiceTypeId', serviceType);
+                    }
+
+                    const dateStr = formData.get('ServiceDateStr');
+                    if (dateStr && dateStr.trim() !== '') {
+                        const parts = dateStr.split('/');
+                        if (parts.length === 3) params.append('ServiceDate', `${parts[2]}-${parts[1]}-${parts[0]}T00:00:00`);
+                    }
+
+                    const token = formData.get('__RequestVerificationToken');
+                    if (token) params.append('__RequestVerificationToken', token);
+
+                    try {
+                        const response = await fetch('/Contact/SendMessage', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: params.toString()
+                        });
+
+                        let result = {};
+                        try {
+                            result = await response.json();
+                        } catch (jsonError) {
+                            result = { success: response.ok, message: locSuccess };
+                        }
+
+                        if (response.ok) {
+                            messageDiv.textContent = result.message || locSuccess;
+                            messageDiv.classList.remove('hidden', 'text-red-500');
+                            messageDiv.classList.add('text-green-500');
+
+                            bookingForm.reset();
+                            if (dateInput && dateInput._flatpickr) dateInput._flatpickr.clear();
+
+                            submitBtn.classList.add('hidden');
+
+                            setTimeout(() => {
+                                messageDiv.classList.add('hidden');
+                                messageDiv.textContent = '';
+                                submitBtn.innerHTML = originalBtnText;
+                                submitBtn.disabled = false;
+                                submitBtn.classList.remove('hidden', 'opacity-80', 'cursor-not-allowed');
+                            }, 5000);
+                        } else {
+                            throw new Error(result.message || 'Errore server');
+                        }
+                    } catch (error) {
+                        messageDiv.textContent = locError;
+                        messageDiv.classList.remove('hidden', 'text-green-500');
+                        messageDiv.classList.add('text-red-500');
+
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('hidden', 'opacity-80', 'cursor-not-allowed');
+                    }
+                });
+            }
+        });
+    </script>
+}

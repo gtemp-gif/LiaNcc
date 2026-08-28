@@ -1,0 +1,154 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@model HomeViewModel
+@{
+    var currentCulture = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName;
+    var metaTitle = Model?.Page?.MetaTitle;
+    var metaDescription = Model?.Page?.MetaDescription;
+
+    if (currentCulture == "en")
+    {
+        ViewData["Title"] = !string.IsNullOrWhiteSpace(metaTitle) ? metaTitle : "Chauffeur Services | Transfers, Tours & Private Driver | LIA NCC";
+        ViewData["MetaDescription"] = !string.IsNullOrWhiteSpace(metaDescription) ? metaDescription : "Explore LIA NCC chauffeur services: airport transfers, private drivers, custom sightseeing tours, wedding shuttles, corporate travel and hotels.";
+    }
+    else
+    {
+        ViewData["Title"] = !string.IsNullOrWhiteSpace(metaTitle) ? metaTitle : "Servizi NCC | Transfer, Tour, Eventi e Autista Privato | LIA NCC";
+        ViewData["MetaDescription"] = !string.IsNullOrWhiteSpace(metaDescription) ? metaDescription : "Scopri i servizi LIA NCC: transfer aeroportuali, transfer privati, tour personalizzati, navette eventi, viaggi business e collaborazioni hotel.";
+    }
+    Layout = "_Layout";
+}
+
+<!-- Hero Section -->
+<section class="relative h-[45vh] flex items-center justify-center text-center px-6 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img alt="@(currentCulture == "en" ? "Exclusive Chauffeur Services - Lia NCC" : "Servizi Esclusivi NCC - Lia NCC")" class="w-full h-full object-cover cinematic-img" src="https://www.liancc.it/LiaNccFiles/hero.png" />
+        <div class="absolute inset-0 hero-mask"></div>
+    </div>
+    <div class="relative z-10 max-w-5xl">
+        <span class="font-bold text-primary tracking-[0.4em] uppercase text-xs mb-6 block">@(currentCulture == "en" ? "OUR OFFERS" : "LA NOSTRA OFFERTA")</span>
+        <h1 class="text-4xl md:text-5xl font-medium text-white mb-4 tracking-tight uppercase" style="letter-spacing: 3px;">
+            @(currentCulture == "en" ? "Chauffeur Services Hub" : "I Nostri Servizi Esclusivi")
+        </h1>
+        <div class="w-24 h-1 bg-[#D4AF37] mx-auto"></div>
+    </div>
+</section>
+
+<!-- Services Hub Grid -->
+<section class="py-24 px-6 md:px-16 bg-black text-gray-300">
+    <div class="w-full max-w-7xl mx-auto">
+        <div class="mb-16 text-center max-w-3xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-semibold text-white uppercase tracking-wider">@(currentCulture == "en" ? "Tailor-made Transport Solutions" : "Soluzioni di Trasporto su Misura")</h2>
+            <div class="w-16 h-0.5 bg-[#D4AF37] mx-auto mt-4 mb-6"></div>
+            <p class="font-light text-[15px]">
+                @(currentCulture == "en" ? "We offer a complete suite of professional mobility services, connecting Matera, Basilicata, and Puglia with total comfort and privacy." : "Offriamo una gamma completa di servizi professionali per la mobilità privata, collegando capillarmente Matera, la Basilicata e la Puglia.")
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+            <!-- Card 1: Transfer Aeroportuali -->
+            <div class="charcoal-border bg-[#050505] p-8 md:p-10 flex flex-col justify-between h-full hover:border-[#D4AF37] transition-all group">
+                <div>
+                    <span class="material-symbols-outlined text-4xl text-primary mb-6 block">flight_takeoff</span>
+                    <h3 class="text-white font-semibold text-xl uppercase tracking-wider mb-4">
+                        @(currentCulture == "en" ? "Airport Transfers" : "Transfer Aeroportuali")
+                    </h3>
+                    <p class="font-light text-[14px] text-gray-400 leading-relaxed mb-8">
+                        @(currentCulture == "en" ? "Private connections between Bari and Brindisi airports and any regional city, complete with real-time flight tracking and meet & greet." : "Collegamenti diretti da e per gli aeroporti di Bari e Brindisi verso Matera e Basilicata, con monitoraggio del volo e accoglienza personalizzata.")
+                    </p>
+                </div>
+                <a href="/transfer-aeroporto-bari-matera" class="font-bold text-[11px] uppercase tracking-widest text-primary hover:text-white transition-colors flex items-center gap-2">
+                    @(currentCulture == "en" ? "Learn More" : "Scopri il Servizio")
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Card 2: Transfer Privati -->
+            <div class="charcoal-border bg-[#050505] p-8 md:p-10 flex flex-col justify-between h-full hover:border-[#D4AF37] transition-all group">
+                <div>
+                    <span class="material-symbols-outlined text-4xl text-primary mb-6 block">directions_car</span>
+                    <h3 class="text-white font-semibold text-xl uppercase tracking-wider mb-4">
+                        @(currentCulture == "en" ? "Private Transfers" : "Transfer Privati")
+                    </h3>
+                    <p class="font-light text-[14px] text-gray-400 leading-relaxed mb-8">
+                        @(currentCulture == "en" ? "Door-to-door private mobility between cities, stations, ports, hotels, and business headquarters in total security and safety." : "Spostamenti porta a porta tra città, stazioni, porti e hotel in Puglia e Basilicata a bordo di berline e minivan d'élite.")
+                    </p>
+                </div>
+                <a href="/ncc-matera" class="font-bold text-[11px] uppercase tracking-widest text-primary hover:text-white transition-colors flex items-center gap-2">
+                    @(currentCulture == "en" ? "Explore Matera" : "Servizio Matera")
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Card 3: Tour Personalizzati -->
+            <div class="charcoal-border bg-[#050505] p-8 md:p-10 flex flex-col justify-between h-full hover:border-[#D4AF37] transition-all group">
+                <div>
+                    <span class="material-symbols-outlined text-4xl text-primary mb-6 block">map</span>
+                    <h3 class="text-white font-semibold text-xl uppercase tracking-wider mb-4">
+                        @(currentCulture == "en" ? "Custom Tours" : "Tour Personalizzati")
+                    </h3>
+                    <p class="font-light text-[14px] text-gray-400 leading-relaxed mb-8">
+                        @(currentCulture == "en" ? "Private sightseeing itineraries across Basilicata and Puglia, exploring Matera, Alberobello, Ostuni, and Craco at your own pace." : "Itinerari turistici esclusivi e personalizzati alla scoperta dei Sassi di Matera, dei trulli di Alberobello, di Ostuni e della Basilicata interna.")
+                    </p>
+                </div>
+                <a href="/tour" class="font-bold text-[11px] uppercase tracking-widest text-primary hover:text-white transition-colors flex items-center gap-2">
+                    @(currentCulture == "en" ? "View Tours" : "Vedi i Nostri Tour")
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Card 4: Navette Eventi -->
+            <div class="charcoal-border bg-[#050505] p-8 md:p-10 flex flex-col justify-between h-full hover:border-[#D4AF37] transition-all group">
+                <div>
+                    <span class="material-symbols-outlined text-4xl text-primary mb-6 block">celebration</span>
+                    <h3 class="text-white font-semibold text-xl uppercase tracking-wider mb-4">
+                        @(currentCulture == "en" ? "Event Shuttles" : "Navette Eventi")
+                    </h3>
+                    <p class="font-light text-[14px] text-gray-400 leading-relaxed mb-8">
+                        @(currentCulture == "en" ? "Bespoke logistics and passenger transportation for weddings, ceremonies, concerts, private parties, and local events." : "Logistica di trasporto e servizi navetta coordinati per matrimoni nelle masserie, cerimonie, concerti e grandi eventi privati.")
+                    </p>
+                </div>
+                <a href="/contatti" class="font-bold text-[11px] uppercase tracking-widest text-primary hover:text-white transition-colors flex items-center gap-2">
+                    @(currentCulture == "en" ? "Request Info" : "Richiedi Informazioni")
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Card 5: Viaggi Business -->
+            <div class="charcoal-border bg-[#050505] p-8 md:p-10 flex flex-col justify-between h-full hover:border-[#D4AF37] transition-all group">
+                <div>
+                    <span class="material-symbols-outlined text-4xl text-primary mb-6 block">work</span>
+                    <h3 class="text-white font-semibold text-xl uppercase tracking-wider mb-4">
+                        @(currentCulture == "en" ? "Business Travel" : "Viaggi Business")
+                    </h3>
+                    <p class="font-light text-[14px] text-gray-400 leading-relaxed mb-8">
+                        @(currentCulture == "en" ? "Dedicated corporate mobility, business summits, and executive transportation with elegance, reliability, and extreme discretion." : "Servizi di trasporto dedicati ad aziende, professionisti e ospiti istituzionali per meeting, conferenze e spostamenti d'affari.")
+                    </p>
+                </div>
+                <a href="/contatti" class="font-bold text-[11px] uppercase tracking-widest text-primary hover:text-white transition-colors flex items-center gap-2">
+                    @(currentCulture == "en" ? "Request Quote" : "Richiedi Preventivo")
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <!-- Card 6: Collaborazioni Hotel -->
+            <div class="charcoal-border bg-[#050505] p-8 md:p-10 flex flex-col justify-between h-full hover:border-[#D4AF37] transition-all group">
+                <div>
+                    <span class="material-symbols-outlined text-4xl text-primary mb-6 block">hotel</span>
+                    <h3 class="text-white font-semibold text-xl uppercase tracking-wider mb-4">
+                        @(currentCulture == "en" ? "Hotel Partnerships" : "Collaborazioni Hotel")
+                    </h3>
+                    <p class="font-light text-[14px] text-gray-400 leading-relaxed mb-8">
+                        @(currentCulture == "en" ? "Synergic partnerships with premium hotels, resorts, luxury masserias, and B&Bs to provide guests with professional mobility." : "Convenzioni sinergiche e collaborazioni stabili con hotel, resort di lusso, masserie e B&B per spostamenti impeccabili dei loro ospiti.")
+                    </p>
+                </div>
+                <a href="/contatti" class="font-bold text-[11px] uppercase tracking-widest text-primary hover:text-white transition-colors flex items-center gap-2">
+                    @(currentCulture == "en" ? "Contact Us" : "Contatta il Team")
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>

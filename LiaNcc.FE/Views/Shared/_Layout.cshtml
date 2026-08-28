@@ -5,6 +5,79 @@
 
 @{
     var currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var path = ViewContext.HttpContext.Request.Path.Value ?? "/";
+
+    string itPath = "/";
+    string enPath = "/en";
+
+    if (path == "/" || path.Equals("/en", StringComparison.OrdinalIgnoreCase) || path.Equals("/en/", StringComparison.OrdinalIgnoreCase))
+    {
+        itPath = "/";
+        enPath = "/en";
+    }
+    else if (path.Contains("/ncc-matera", StringComparison.OrdinalIgnoreCase))
+    {
+        itPath = "/ncc-matera";
+        enPath = "/en/ncc-matera";
+    }
+    else if (path.Contains("/ncc-bari", StringComparison.OrdinalIgnoreCase))
+    {
+        itPath = "/ncc-bari";
+        enPath = "/en/ncc-bari";
+    }
+    else if (path.Contains("/ncc-basilicata", StringComparison.OrdinalIgnoreCase))
+    {
+        itPath = "/ncc-basilicata";
+        enPath = "/en/ncc-basilicata";
+    }
+    else if (path.Contains("/ncc-puglia", StringComparison.OrdinalIgnoreCase))
+    {
+        itPath = "/ncc-puglia";
+        enPath = "/en/ncc-puglia";
+    }
+    else if (path.Contains("/transfer-aeroporto-bari-matera", StringComparison.OrdinalIgnoreCase) || path.Contains("/transfer-bari-airport-matera", StringComparison.OrdinalIgnoreCase))
+    {
+        itPath = "/transfer-aeroporto-bari-matera";
+        enPath = "/en/transfer-bari-airport-matera";
+    }
+    else if (path.Contains("/servizi", StringComparison.OrdinalIgnoreCase) || path.Contains("/services", StringComparison.OrdinalIgnoreCase))
+    {
+        itPath = "/servizi";
+        enPath = "/en/services";
+    }
+    else if (path.Contains("/flotta", StringComparison.OrdinalIgnoreCase) || path.Contains("/fleet", StringComparison.OrdinalIgnoreCase))
+    {
+        itPath = "/flotta";
+        enPath = "/en/fleet";
+    }
+    else if (path.Contains("/contatti", StringComparison.OrdinalIgnoreCase) || path.Contains("/contact", StringComparison.OrdinalIgnoreCase))
+    {
+        itPath = "/contatti";
+        enPath = "/en/contact";
+    }
+    else if (path.Contains("/note-legali", StringComparison.OrdinalIgnoreCase) || path.Contains("/legal", StringComparison.OrdinalIgnoreCase))
+    {
+        itPath = "/note-legali";
+        enPath = "/en/legal";
+    }
+    else if (path.StartsWith("/tour/", StringComparison.OrdinalIgnoreCase) || path.StartsWith("/en/tours/", StringComparison.OrdinalIgnoreCase))
+    {
+        var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        var slug = segments.LastOrDefault() ?? "";
+        itPath = $"/tour/{slug}";
+        enPath = $"/en/tours/{slug}";
+    }
+    else if (path.Contains("/tour", StringComparison.OrdinalIgnoreCase) || path.Contains("/tours", StringComparison.OrdinalIgnoreCase))
+    {
+        itPath = "/tour";
+        enPath = "/en/tours";
+    }
+
+    var baseUrl = "https://www.liancc.it";
+    var currentUrl = baseUrl + (currentCulture == "en" ? enPath : itPath);
+    var itUrl = baseUrl + itPath;
+    var enUrl = baseUrl + enPath;
+    var xDefaultUrl = baseUrl + "/";
 }
 <!DOCTYPE html>
 <html class="dark scroll-smooth" lang="@currentCulture">
@@ -13,6 +86,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/x-icon" href="~/img/favicon_io/favicon.ico" />
     <title>@ViewData["Title"] - LIA NCC</title>
+
+    <link rel="canonical" href="@currentUrl" />
+    <link rel="alternate" hreflang="it" href="@itUrl" />
+    <link rel="alternate" hreflang="en" href="@enUrl" />
+    <link rel="alternate" hreflang="x-default" href="@xDefaultUrl" />
+    <meta name="robots" content="@(ViewData["Robots"] ?? "index, follow")" />
+
     @if (ViewData["MetaDescription"] != null && !string.IsNullOrWhiteSpace(ViewData["MetaDescription"]?.ToString()))
     {
         <meta name="description" content="@ViewData["MetaDescription"]" />
@@ -28,6 +108,18 @@
             <meta name="description" content="LIA NCC - Premium Chauffeur and Private Driver Service. Luxury car rental with private driver for transfers, tours, and events in total comfort and safety." />
         }
     }
+
+    <meta property="og:title" content="@(ViewData["Title"] ?? "LIA NCC - Chauffeur Service")" />
+    <meta property="og:description" content="@(ViewData["MetaDescription"] ?? "Premium Chauffeur & Private Driver Service in Basilicata & Puglia")" />
+    <meta property="og:url" content="@currentUrl" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="@(ViewData["OGImage"] ?? "https://www.liancc.it/img/LiaNcc_logo.jpeg")" />
+    <meta property="og:site_name" content="LIA NCC" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@(ViewData["Title"] ?? "LIA NCC - Chauffeur Service")" />
+    <meta name="twitter:description" content="@(ViewData["MetaDescription"] ?? "Premium Chauffeur & Private Driver Service in Basilicata & Puglia")" />
+    <meta name="twitter:image" content="@(ViewData["OGImage"] ?? "https://www.liancc.it/img/LiaNcc_logo.jpeg")" />
 
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -253,12 +345,22 @@
 
         var phone = contacts.FirstOrDefault(c => c.Type == "Phone")?.Value ?? "+39 333 715 9308";
         var phone2 = contacts.Skip(1).FirstOrDefault(c => c.Type == "Phone")?.Value ?? "+39 350 576 3433";
+        var whatsappContact = contacts.FirstOrDefault(c => c.Type == "WhatsApp")?.Value;
+        var rawPhone = !string.IsNullOrWhiteSpace(whatsappContact) ? whatsappContact : phone;
+        var cleanDigits = System.Text.RegularExpressions.Regex.Replace(rawPhone, @"[^\d]", "");
+        if (!cleanDigits.StartsWith("39") && cleanDigits.StartsWith("3")) cleanDigits = "39" + cleanDigits;
+        var whatsappNumber = cleanDigits;
+
         var email = contacts.FirstOrDefault(c => c.Type == "Email")?.Value ?? "liamoto@alice.it";
         var address = company?.Address ?? "Via della Rimembranza, 108";
         var cityZip = $"{(company?.City ?? "Grassano")} - {(company?.ZipCode ?? "75014")}".Trim();
         var country = company?.Country ?? "Italia";
         var isItalian = System.Threading.Thread.CurrentThread.CurrentCulture.TwoLetterISOLanguageName == "it";
-        
+
+        var waMessage = isItalian
+            ? "Salve LIA NCC, vorrei informazioni sui vostri servizi di noleggio con conducente."
+            : "Hello LIA NCC, I would like information about your chauffeur services.";
+        var waUrl = $"https://wa.me/{whatsappNumber}?text={Uri.EscapeDataString(waMessage)}";
     }
 
     <script type="application/ld+json">
@@ -316,24 +418,24 @@
 
     <header class="fixed top-0 w-full z-40 bg-black/90 backdrop-blur-xl border-b border-[#1A1A1A]">
         <div class="flex justify-between items-center px-6 md:px-16 py-4 md:py-6 relative z-50">
-            <a asp-action="Index" asp-controller="Home" class="text-2xl font-bold text-[#D4AF37] tracking-tighter">
+            <a href="@(isItalian ? "/" : "/en")" class="text-2xl font-bold text-[#D4AF37] tracking-tighter">
                 <img alt="LIA NCC Logo" class="h-12 md:h-16 w-auto object-contain" src="~/img/LiaNcc_logo.jpeg" />
             </a>
 
             <nav class="hidden md:flex gap-12 font-semibold tracking-widest uppercase text-[10px] items-center">
-                <a asp-action="Index" asp-controller="Home" class="@(ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "text-[#D4AF37] border-b border-[#D4AF37] pb-1" : "text-gray-500 hover:text-[#D4AF37] transition-colors duration-300")">@Localizer["Home"]</a>
-                <a asp-action="Fleet" asp-controller="Home" class="@(ViewContext.RouteData.Values["Action"]?.ToString() == "Fleet" ? "text-[#D4AF37] border-b border-[#D4AF37] pb-1" : "text-gray-500 hover:text-[#D4AF37] transition-colors duration-300")">@Localizer["Fleet"]</a>
-                <a href="/Home/Index#servizi" class="text-gray-500 hover:text-[#D4AF37] transition-colors duration-300">@Localizer["Services"]</a>
-                <a asp-action="Tours" asp-controller="Home" class="@(ViewContext.RouteData.Values["Action"]?.ToString() == "Tours" || ViewContext.RouteData.Values["Action"]?.ToString() == "TourDetail" ? "text-[#D4AF37] border-b border-[#D4AF37] pb-1" : "text-gray-500 hover:text-[#D4AF37] transition-colors duration-300")">@Localizer["Tours"]</a>
-                <a asp-controller="Home" asp-action="Index" asp-fragment="contatti" class="text-gray-500 hover:text-[#D4AF37] transition-colors duration-300">@Localizer["Contacts"]</a>
+                <a href="@(isItalian ? "/" : "/en")" class="@(path == "/" || path == "/en" || path == "/en/" ? "text-[#D4AF37] border-b border-[#D4AF37] pb-1" : "text-gray-500 hover:text-[#D4AF37] transition-colors duration-300")">@Localizer["Home"]</a>
+                <a href="@(isItalian ? "/flotta" : "/en/fleet")" class="@(path.Contains("/flotta") || path.Contains("/fleet") ? "text-[#D4AF37] border-b border-[#D4AF37] pb-1" : "text-gray-500 hover:text-[#D4AF37] transition-colors duration-300")">@Localizer["Fleet"]</a>
+                <a href="@(isItalian ? "/servizi" : "/en/services")" class="@(path.Contains("/servizi") || path.Contains("/services") ? "text-[#D4AF37] border-b border-[#D4AF37] pb-1" : "text-gray-500 hover:text-[#D4AF37] transition-colors duration-300")">@Localizer["Services"]</a>
+                <a href="@(isItalian ? "/tour" : "/en/tours")" class="@(path.Contains("/tour") || path.Contains("/tours") ? "text-[#D4AF37] border-b border-[#D4AF37] pb-1" : "text-gray-500 hover:text-[#D4AF37] transition-colors duration-300")">@Localizer["Tours"]</a>
+                <a href="@(isItalian ? "/contatti" : "/en/contact")" class="@(path.Contains("/contatti") || path.Contains("/contact") ? "text-[#D4AF37] border-b border-[#D4AF37] pb-1" : "text-gray-500 hover:text-[#D4AF37] transition-colors duration-300")">@Localizer["Contacts"]</a>
 
                 <div class="flex gap-2">
-                    <a href="?culture=it&ui-culture=it" class="@(isItalian ? "text-[#D4AF37]" : "text-gray-500 hover:text-[#D4AF37]")">IT</a>
+                    <a href="@itPath" class="@(isItalian ? "text-[#D4AF37] font-bold border-b border-[#D4AF37] pb-0.5" : "text-gray-500 hover:text-[#D4AF37] transition-colors")">IT</a>
                     <span class="text-gray-500">|</span>
-                    <a href="?culture=en&ui-culture=en" class="@(!isItalian ? "text-[#D4AF37]" : "text-gray-500 hover:text-[#D4AF37]")">EN</a>
+                    <a href="@enPath" class="@(!isItalian ? "text-[#D4AF37] font-bold border-b border-[#D4AF37] pb-0.5" : "text-gray-500 hover:text-[#D4AF37] transition-colors")">EN</a>
                 </div>
 
-                <a href="/Home/Index#booking-form" class="btn-secondary !text-[10px] !py-3">@Localizer["BookNow"]</a>
+                <a href="@(isItalian ? "/contatti" : "/en/contact")" class="btn-secondary !text-[10px] !py-3">@Localizer["BookNow"]</a>
             </nav>
 
             <button id="mobile-menu-btn" class="md:hidden text-[#D4AF37] focus:outline-none">
@@ -343,30 +445,30 @@
 
         <nav id="mobile-menu" class="fixed inset-0 h-screen w-screen bg-[#050505] flex-col hidden z-45 transition-all duration-300 pt-28 pb-8 overflow-y-auto">
             <div class="flex flex-col items-center justify-center gap-8 font-semibold tracking-[0.2em] uppercase flex-grow">
-                <a asp-action="Index" asp-controller="Home" class="mobile-link text-white hover:text-[#D4AF37] text-lg">@Localizer["Home"]</a>
-                <a asp-action="Fleet" asp-controller="Home" class="mobile-link text-white hover:text-[#D4AF37] text-lg">@Localizer["Fleet"]</a>
-                <a href="/Home/Index#servizi" class="mobile-link text-white hover:text-[#D4AF37] text-lg">@Localizer["Services"]</a>
-                <a asp-action="Tours" asp-controller="Home" class="mobile-link text-white hover:text-[#D4AF37] text-lg">@Localizer["Tours"]</a>
-                <a href="/Home/Index#contatti" class="mobile-link text-white hover:text-[#D4AF37] text-lg">@Localizer["Contacts"]</a>
+                <a href="@(isItalian ? "/" : "/en")" class="mobile-link text-white hover:text-[#D4AF37] text-lg">@Localizer["Home"]</a>
+                <a href="@(isItalian ? "/flotta" : "/en/fleet")" class="mobile-link text-white hover:text-[#D4AF37] text-lg">@Localizer["Fleet"]</a>
+                <a href="@(isItalian ? "/servizi" : "/en/services")" class="mobile-link text-white hover:text-[#D4AF37] text-lg">@Localizer["Services"]</a>
+                <a href="@(isItalian ? "/tour" : "/en/tours")" class="mobile-link text-white hover:text-[#D4AF37] text-lg">@Localizer["Tours"]</a>
+                <a href="@(isItalian ? "/contatti" : "/en/contact")" class="mobile-link text-white hover:text-[#D4AF37] text-lg">@Localizer["Contacts"]</a>
 
                 <div class="flex gap-6 mt-4 border-t border-[#1A1A1A] pt-8 w-[60%] justify-center">
-                    <a href="?culture=it&ui-culture=it" class="@(isItalian ? "text-[#D4AF37]" : "text-gray-500") text-xl">IT</a>
+                    <a href="@itPath" class="@(isItalian ? "text-[#D4AF37] font-bold" : "text-gray-500") text-xl">IT</a>
                     <span class="text-gray-500 text-xl">|</span>
-                    <a href="?culture=en&ui-culture=en" class="@(!isItalian ? "text-[#D4AF37]" : "text-gray-500") text-xl">EN</a>
+                    <a href="@enPath" class="@(!isItalian ? "text-[#D4AF37] font-bold" : "text-gray-500") text-xl">EN</a>
                 </div>
 
-                <a href="/Home/Index#booking-form" class="mobile-link bg-[#D4AF37] text-black px-10 py-5 mt-6 text-xs font-bold tracking-[0.3em]">@Localizer["BookNow"]</a>
+                <a href="@(isItalian ? "/contatti" : "/en/contact")" class="mobile-link bg-[#D4AF37] text-black px-10 py-5 mt-6 text-xs font-bold tracking-[0.3em]">@Localizer["BookNow"]</a>
             </div>
 
             <div class="mt-12 border-t border-[#1A1A1A] pt-8 w-full px-8 pb-4">
                 <div class="grid grid-cols-2 gap-4 w-full">
                     <div class="flex flex-col gap-4 items-start text-left">
                         <span class="text-[#D4AF37] font-bold text-[9px] tracking-widest uppercase mb-1">@Localizer["Contacts"]</span>
-                        @foreach (var contact in contacts.Where(c => c.Type == "Phone" || c.Type == "WhatsApp"))
+                        @foreach (var contact in contacts.Where(c => c != null && (c.Type == "Phone" || c.Type == "WhatsApp")))
                         {
-                            <a href="tel:@contact.Value.Replace(" ", "")" class="font-bold text-[10px] tracking-[0.1em] uppercase text-white hover:text-[#D4AF37] transition-all">@contact.Value</a>
+                            <a href="tel:@(contact.Value?.Replace(" ", "") ?? "")" class="font-bold text-[10px] tracking-[0.1em] uppercase text-white hover:text-[#D4AF37] transition-all">@contact.Value</a>
                         }
-                        @foreach (var contact in contacts.Where(c => c.Type == "Email"))
+                        @foreach (var contact in contacts.Where(c => c != null && c.Type == "Email"))
                         {
                             <a href="mailto:@contact.Value" class="font-bold text-[10px] tracking-[0.1em] uppercase text-gray-400 hover:text-[#D4AF37] transition-all break-all sm:break-normal">@contact.Value</a>
                         }
@@ -444,15 +546,15 @@
 
                     <div class="flex flex-col gap-4">
 
-                        @foreach (var contact in contacts.Where(c => c.Type == "Phone" || c.Type == "WhatsApp"))
+                        @foreach (var contact in contacts.Where(c => c != null && (c.Type == "Phone" || c.Type == "WhatsApp")))
                         {
-                            <a href="tel:@contact.Value.Replace(" ", "")"
+                            <a href="tel:@(contact.Value?.Replace(" ", "") ?? "")"
                                class="font-bold text-[12px] tracking-[0.14em] uppercase text-gray-500 hover:text-[#D4AF37] transition-all">
                                 @contact.Value
                             </a>
                         }
 
-                        @foreach (var contact in contacts.Where(c => c.Type == "Email"))
+                        @foreach (var contact in contacts.Where(c => c != null && c.Type == "Email"))
                         {
                             <a href="mailto:@contact.Value"
                                class="font-bold text-[12px] tracking-[0.14em] uppercase text-gray-500 hover:text-[#D4AF37] transition-all break-all">
@@ -482,16 +584,12 @@
                             </p>
                         }
 
-                        <a asp-controller="Home"
-                           asp-action="Legal"
-                           asp-fragment="privacy"
+                        <a href="@(isItalian ? "/note-legali#privacy" : "/en/legal#privacy")"
                            class="font-bold text-[10px] tracking-[0.25em] uppercase text-gray-600 hover:text-[#D4AF37] transition-all">
                             @Localizer["PrivacyPolicy"]
                         </a>
 
-                        <a asp-controller="Home"
-                           asp-action="Legal"
-                           asp-fragment="termini"
+                        <a href="@(isItalian ? "/note-legali#termini" : "/en/legal#termini")"
                            class="font-bold text-[10px] tracking-[0.25em] uppercase text-gray-600 hover:text-[#D4AF37] transition-all">
                             @Localizer["TermsConditions"]
                         </a>
@@ -504,6 +602,20 @@
         </div>
     </footer>
     
+
+    <!-- Floating WhatsApp Contact Button (Left Side, Circular Black & Gold, Accessible) -->
+    <a href="@waUrl"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="@(isItalian ? "Contatta LIA NCC su WhatsApp" : "Contact LIA NCC on WhatsApp")"
+       class="fixed left-4 md:left-6 bottom-6 md:bottom-8 z-40 w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-full bg-black/85 backdrop-blur-md border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:ring-offset-2 focus:ring-offset-black transition-all duration-300 group"
+       style="bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));"
+       title="@(isItalian ? "Contatta LIA NCC su WhatsApp" : "Contact LIA NCC on WhatsApp")">
+
+        <svg class="w-6 h-6 md:w-7 md:h-7 fill-current shrink-0 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.87 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.99c-.002 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.738 1.482h.005c6.554 0 11.89-5.335 11.893-11.893 0-3.178-1.236-6.167-3.483-8.414"/>
+        </svg>
+    </a>
 
     <div id="scroll-controls" class="fixed bottom-8 right-6 md:right-10 z-[90] flex flex-col gap-3 opacity-0 translate-y-4 transition-all duration-500 pointer-events-none">
 
